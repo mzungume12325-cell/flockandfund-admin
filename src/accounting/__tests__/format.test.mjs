@@ -88,3 +88,12 @@ test("localDay turns the server's UTC time into the day it was here", () => {
   assert.equal(localDay("2026-12-14T15:00:00.000Z").slice(0, 8), "2026-12-");
   assert.equal(localDay("nonsense"), "nonsense");
 });
+
+test("a first row that is already a bank line is spotted", async () => {
+  const { firstRowIsData } = await import("../format.ts");
+  assert.equal(firstRowIsData(["Date", "Description", "Amount"]), false);
+  assert.equal(firstRowIsData(["Posting Date", "Check Number", "Debit", "Credit"]), false);
+  assert.equal(firstRowIsData(["10/20/2026", "CARD PAYMENT", "-40.00"]), true);
+  assert.equal(firstRowIsData(["2026-10-20", "DEPOSIT", "$1,262.00"]), true);
+  assert.equal(firstRowIsData(["DEPOSIT", "(15.00)"]), true);
+});

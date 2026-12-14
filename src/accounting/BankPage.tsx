@@ -1,6 +1,6 @@
 import React from "react";
 import { acctGet, acctPost, type BankItem, type BankLine, type BankLines, type Chart, type Status } from "./api";
-import { csvHeader, guessMapping, money, shortDate, type BankMapping } from "./format";
+import { csvHeader, firstRowIsData, guessMapping, money, shortDate, type BankMapping } from "./format";
 import { access } from "./access";
 import { ErrorNote, Field, Loading, Money, PageTop, useLoad } from "./ui";
 import { ReconcileCard } from "./ReconcileCard";
@@ -78,6 +78,10 @@ export const BankPage: React.FC = () => {
     const headers = csvHeader(text).filter(Boolean);
     if (headers.length < 2) {
       setError("That doesn't look like a CSV file from a bank. Download the account activity as CSV (sometimes called \"spreadsheet\" or \"Excel\") and choose that file.");
+      return;
+    }
+    if (firstRowIsData(headers)) {
+      setError("This file has no row of column names at the top: its first row is already a bank line, and it would be lost. Open the file in a spreadsheet, add a first row such as Date, Description, Amount, save it and choose it again.");
       return;
     }
     const guess = guessMapping(headers);
@@ -267,7 +271,9 @@ const Line: React.FC<LineProps> = ({ line, open, chart, generalFundId, mayEdit, 
         )}
       </div>
       <span className="state">
-        {mayEdit && matched && <button className="fhg-link small" disabled={busy} onClick={() => post("unmatch", {}, "Match undone.")}>Undo</button>}
+        {mayEdit && matched && (line.matches.some((x) => x.sourceType === "bank_line")
+          ? <button className="fhg-link small" disabled={busy} onClick={() => post("unpost", {}, "Taken back off the books. Add it again with the right category.")}>Take it back</button>
+          : <button className="fhg-link small" disabled={busy} onClick={() => post("unmatch", {}, "Match undone.")}>Undo</button>)}
         {mayEdit && !matched && line.ignoredReason && <button className="fhg-link small" disabled={busy} onClick={() => post("ignore", { reason: null }, "Line is back on the list.")}>Bring back</button>}
       </span>
     </div>

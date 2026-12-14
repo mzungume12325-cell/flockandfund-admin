@@ -116,6 +116,11 @@ export function csvHeader(text: string): string[] {
  * Work out which column is which from the names banks usually use. Returns what it could find;
  * `complete` is false when the treasurer has to pick (no date, no description, or no amount).
  */
+/** True when a file's first row is already a bank line (a date or an amount in it) rather than column names. */
+export function firstRowIsData(cells: string[]): boolean {
+  return cells.some((c) => { const v = c.trim(); return /^\d{1,4}[/.-]\d{1,2}[/.-]\d{1,4}$/.test(v) || /^[-+(]?\$?\d[\d,]*\.\d{2}\)?-?$/.test(v); });
+}
+
 export function guessMapping(headers: string[]): { mapping: Partial<BankMapping>; complete: boolean } {
   const find = (...patterns: RegExp[]) => {
     for (const p of patterns) { const h = headers.find((x) => p.test(x.trim())); if (h) return h; }
