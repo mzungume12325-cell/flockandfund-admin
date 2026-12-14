@@ -4,6 +4,7 @@ import React, { useEffect, useMemo } from "react";
 import { SecondaryMenuHelper } from "../helpers/SecondaryMenuHelper";
 import { canRecordAttendance, hasPlansEditAccess } from "../helpers";
 import { canSeeBatches } from "../donations/batchAccess";
+import { canSeeAccounting } from "../accounting/access";
 import { canImportMissingGifts } from "../donations/stripeGateway";
 import { useQuery } from "@tanstack/react-query";
 import type { GroupInterface, MemberPermissionInterface } from "@churchapps/helpers";
@@ -51,6 +52,8 @@ export const Header: React.FC = () => {
     else if (formPermission || isFormMember) menuItems.push({ url: "/forms", icon: "person", label: Locale.label("components.wrapper.ppl") });
     if (UserHelper.checkAccess(Permissions.givingApi.donations.viewSummary)) menuItems.push({ url: "/donations", label: Locale.label("components.wrapper.don"), icon: donationIcon });
     else if (canSeeBatches()) menuItems.push({ url: "/donations/batches", label: Locale.label("components.wrapper.don"), icon: donationIcon });
+    // Flock & Fund: fund accounting, for roles that include Accounting.
+    if (canSeeAccounting()) menuItems.push({ url: "/accounting", label: "Accounting", icon: "account_balance" });
 
     const canViewPlans = hasPlansEditAccess() || isMinistryMember;
     if (canViewPlans) menuItems.push({ url: "/serving", label: Locale.label("components.wrapper.serving"), icon: "assignment" });
@@ -82,6 +85,7 @@ export const Header: React.FC = () => {
     else if (path.startsWith("/groups")) result = Locale.label("components.wrapper.ppl");
     else if (path.startsWith("/forms")) result = Locale.label("components.wrapper.ppl");
     else if (path.startsWith("/donations")) result = Locale.label("components.wrapper.don");
+    else if (path.startsWith("/accounting")) result = "Accounting";
     else if (path.startsWith("/serving") || location.search.indexOf("tag=") > -1) result = Locale.label("components.wrapper.serving");
     else if (path.startsWith("/sermons")) result = Locale.label("common.sermons");
     else if (path.startsWith("/calendars") || path.startsWith("/registrations")) result = Locale.label("helpers.secondaryMenuHelper.calendars");

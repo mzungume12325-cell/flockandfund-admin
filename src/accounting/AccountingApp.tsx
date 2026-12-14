@@ -1,0 +1,43 @@
+import React from "react";
+import { NavLink, Navigate, Route, Routes } from "react-router-dom";
+import "./accounting.css";
+import { acctGet, type Status } from "./api";
+import { canSeeAccounting } from "./access";
+import { ErrorNote, Loading, useLoad } from "./ui";
+import { SetupPage } from "./SetupPage";
+import { HomePage } from "./HomePage";
+import { DepositPage } from "./DepositPage";
+import { BankPage } from "./BankPage";
+import { ClosePage } from "./ClosePage";
+
+/** Flock & Fund's fund accounting, inside the staff app. Everything under /accounting. */
+export const AccountingApp: React.FC = () => {
+  const status = useLoad(() => acctGet<Status>("/status"));
+  if (!canSeeAccounting()) return <Navigate to="/" replace />;
+  if (status.error) return <div className="fhg"><div className="fhg-body"><ErrorNote error={status.error} /></div></div>;
+  if (!status.data) return <div className="fhg"><Loading what="Opening the books" /></div>;
+
+  const ready = status.data.enabled && status.data.openingDone;
+  if (!ready) return <div className="fhg"><SetupPage status={status.data} onDone={status.reload} /></div>;
+
+  const link = ({ isActive }: { isActive: boolean }) => (isActive ? "on" : "");
+  return (
+    <div className="fhg">
+      <nav className="fhg-nav" aria-label="Accounting">
+        <NavLink to="/accounting" end className={link}>Home</NavLink>
+        <NavLink to="/accounting/deposit" className={link}>Deposits</NavLink>
+        <NavLink to="/accounting/bank" className={link}>Bank</NavLink>
+        <NavLink to="/accounting/close" className={link}>Close the month</NavLink>
+      </nav>
+      <Routes>
+        <Route path="" element={<HomePage />} />
+        <Route path="deposit" element={<DepositPage />} />
+        <Route path="bank" element={<BankPage />} />
+        <Route path="close" element={<ClosePage />} />
+        <Route path="*" element={<Navigate to="/accounting" replace />} />
+      </Routes>
+    </div>
+  );
+};
+
+export default AccountingApp;

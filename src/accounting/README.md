@@ -1,0 +1,33 @@
+# Flock & Fund accounting screens
+
+Our addition to B1Admin (the rest of this app is stock B1 Church, MIT). Everything lives in
+this folder and under the `/accounting` address; the only edits outside it are one route in
+`src/Authenticated.tsx`, one menu item in `src/components/Header.tsx` and two font links in
+`index.html`.
+
+| Screen | File | Figma (file S23WgzTc4HP8IZ5PVdm2vx, page Treasurer) |
+| --- | --- | --- |
+| Switch on accounting, start day | `SetupPage.tsx` | 42:100 |
+| Home | `HomePage.tsx` | 6:2 |
+| Record a deposit | `DepositPage.tsx` | 9:56 |
+| Match bank lines, statement check | `BankPage.tsx`, `ReconcileCard.tsx` | 10:62 |
+| Close the month | `ClosePage.tsx` | 14:83 |
+
+- The screens talk to the Api's `/accounting` routes (`src/modules/accounting` in the Api fork)
+  with the same login as giving. Who sees what: `access.ts` (Accounting / View, Edit, Close).
+- Colours, spacing and corners are the Figma variables as `--fhg-…` tokens in `accounting.css`,
+  scoped under `.fhg` so nothing leaks into B1's own screens. Light and dark.
+- `format.ts` holds the money, date and bank-column helpers. Money is whole cents everywhere.
+
+## Checks
+
+```sh
+node --test src/accounting/__tests__/format.test.mjs   # helpers
+node src/accounting/__tests__/e2e.cjs                   # the whole treasurer flow in Chrome
+npx tsc --noEmit -p tsconfig.app.json
+npx eslint src/accounting
+```
+
+The end-to-end run needs the local demo stack (Api on :8084 with `ACCOUNTING_CONNECTION_STRING`,
+this app on :3101, B1's demo data). It empties the local accounting database first and refuses to
+run against anything that isn't localhost. Screenshots land in `test-results/accounting`.
