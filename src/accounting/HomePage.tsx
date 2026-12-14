@@ -59,7 +59,12 @@ export const HomePage: React.FC = () => {
       <div className="fhg-body">
         {note && <div className="fhg-note ok" role="status" style={{ marginTop: 0 }}>{note}</div>}
         <ErrorNote error={error} />
-        {h.alerts.map((a) => <div key={a.id} className="fhg-note warn" style={{ marginTop: 0 }}>{a.message}</div>)}
+        {h.alerts.map((a) => (
+          <div key={a.id} className="fhg-note warn" style={{ marginTop: 0 }}>
+            {a.message}
+            {may.edit && <>{"  "}<button className="fhg-link small" disabled={busy} onClick={() => acctPost(`/alerts/${a.id}/resolve`).then(() => home.reload()).catch((e: Error) => setError(e.message))}>Seen it, clear this</button></>}
+          </div>
+        ))}
 
         <div className="fhg-stats">
           {h.money.map((m) => (

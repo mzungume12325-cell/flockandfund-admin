@@ -11,6 +11,7 @@ import { MoneyOutPage } from "./MoneyOutPage";
 import { BankPage } from "./BankPage";
 import { TransferPage } from "./TransferPage";
 import { HistoryPage } from "./HistoryPage";
+import { FundsPage } from "./FundsPage";
 import { ReportsPage } from "./ReportsPage";
 import { ClosePage } from "./ClosePage";
 
@@ -36,6 +37,7 @@ export const AccountingApp: React.FC = () => {
         <NavLink to="/accounting/close" className={link}>Close the month</NavLink>
         <NavLink to="/accounting/reports" className={link}>Reports</NavLink>
         <NavLink to="/accounting/history" className={link}>History</NavLink>
+        <NavLink to="/accounting/funds" className={link}>Funds</NavLink>
       </nav>
       <Routes>
         <Route path="" element={<HomePage />} />
@@ -46,6 +48,7 @@ export const AccountingApp: React.FC = () => {
         <Route path="move" element={<TransferPage />} />
         <Route path="reports" element={<ReportsPage />} />
         <Route path="history" element={<HistoryPage />} />
+        <Route path="funds" element={<FundsPage />} />
         <Route path="*" element={<Navigate to="/accounting" replace />} />
       </Routes>
     </div>

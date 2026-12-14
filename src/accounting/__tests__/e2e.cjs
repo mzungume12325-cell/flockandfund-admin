@@ -381,14 +381,48 @@ async function seedGifts() {
       await popup.close();
     });
 
+    await step("add a fund and a bank account; a fund with money can't be switched off", async () => {
+      await fhg.getByRole("link", { name: "Funds", exact: true }).click();
+      await fhg.getByRole("heading", { name: "Funds and accounts" }).waitFor();
+      await fhg.getByLabel("Fund name").fill("Summer camp");
+      await fhg.getByLabel("What kind of money").selectOption("with_donor");
+      await fhg.getByRole("button", { name: "Add fund" }).click();
+      await fhg.getByRole("alert").filter({ hasText: "what the money was given for" }).waitFor();
+      await fhg.getByLabel("What it was given for").fill("Camp fees, summer 2027");
+      await fhg.getByRole("button", { name: "Add fund" }).click();
+      await fhg.getByRole("status").filter({ hasText: "Summer camp added." }).waitFor();
+      await fhg.locator("tr").filter({ hasText: "Summer camp" }).getByText("Given for one purpose").waitFor();
+      await fhg.getByRole("button", { name: "Stop using Youth Ministry" }).click();
+      await fhg.getByRole("alert").filter({ hasText: "Youth Ministry still holds money" }).waitFor();
+      await fhg.getByRole("button", { name: "Stop using Food Pantry" }).click();
+      await fhg.locator("tr").filter({ hasText: "Food Pantry" }).getByText("No longer used").waitFor();
+      await fhg.getByRole("button", { name: "Use Food Pantry again" }).click();
+      await fhg.locator("tr").filter({ hasText: "Food Pantry" }).getByText("Free to use").waitFor();
+      await fhg.getByLabel("Account name").fill("Savings");
+      await fhg.getByLabel("Last 4 digits (optional)").fill("90");
+      await fhg.getByRole("button", { name: "Add account" }).click();
+      await fhg.getByRole("alert").filter({ hasText: "four numbers" }).waitFor();
+      await fhg.getByLabel("Last 4 digits (optional)").fill("9020");
+      await fhg.getByRole("button", { name: "Add account" }).click();
+      await fhg.getByRole("status").filter({ hasText: "Savings added." }).waitFor();
+      await fhg.getByText("Savings ••9020").waitFor();
+      await shot("10h-funds");
+      await fhg.getByRole("link", { name: "Move money" }).click();
+      await fhg.getByLabel("To account").selectOption({ label: "Savings" });
+      await fhg.getByLabel("Amount").fill("1000");
+      await fhg.getByLabel("Why").fill("Start the reserve");
+      await fhg.getByRole("button", { name: "Move money" }).click();
+      await fhg.getByRole("status").filter({ hasText: "$1,000.00 moved" }).waitFor();
+    });
+
     await step("home after the month: balances add up, nothing waiting; fits a phone", async () => {
       await fhg.getByRole("link", { name: "Home", exact: true }).click();
-      // 10,500 opening + 1,312 deposit − 12 fee − 231.40 power = 11,568.60
-      await fhg.locator(".fhg-stat").filter({ hasText: "Midland checking" }).getByText("$11,568.60").waitFor();
+      // 10,500 opening + 1,312 deposit − 12 fee − 231.40 power − 1,000 moved to Savings = 10,568.60
+      await fhg.locator(".fhg-stat").filter({ hasText: "Midland checking" }).getByText("$10,568.60").waitFor();
       await fhg.getByText("closed up to Nov 30").waitFor();
       await shot("11-home-after");
       await page.setViewportSize({ width: 390, height: 844 });
-      for (const p of ["", "/deposit", "/pay", "/bank", "/close", "/move", "/reports", "/history"]) {
+      for (const p of ["", "/deposit", "/pay", "/bank", "/close", "/move", "/reports", "/history", "/funds"]) {
         await page.goto(`${ADMIN}/accounting${p}`);
         await fhg.locator(".fhg-title").waitFor();
         const over = await page.evaluate(() => document.documentElement.scrollWidth - window.innerWidth);
