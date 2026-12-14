@@ -21,6 +21,7 @@ import { DeveloperSection } from "./components/DeveloperSection";
 import { SupportContactSettingsEdit } from "./components/SupportContactSettingsEdit";
 import { GivingSettingsEdit } from "./components/GivingSettingsEdit";
 import { TextingSettingsEdit } from "./components/TextingSettingsEdit";
+import { TextingNumberLink } from "../texting/TextingNumberLink";
 import { StorageSettingsEdit } from "./components/StorageSettingsEdit";
 import { DomainSettingsEdit } from "./components/DomainSettingsEdit";
 import { GradePromotionSettingsEdit } from "./components/GradePromotionSettingsEdit";
@@ -241,7 +242,7 @@ export const ManageChurch = () => {
             headerText={Locale.label("settings.churchSettingsEdit.textingTitle")}
             headerIcon="sms"
             data-testid="settings-texting"
-            view={<SettingsRow label={Locale.label("settings.textingSettingsEdit.provider")} value={textingSubtitle} />}
+            view={<><SettingsRow label={Locale.label("settings.textingSettingsEdit.provider")} value={textingSubtitle} /><TextingNumberLink /></>}
             renderEdit={(saveTrigger, onSaveComplete) => <TextingSettingsEdit churchId={churchId} saveTrigger={saveTrigger} onSaveComplete={onSaveComplete} />}
             onSaved={handleSaved}
           />
