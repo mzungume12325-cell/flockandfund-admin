@@ -183,6 +183,7 @@ export const TextingNumberPage: React.FC = () => {
               <section className="fhg-card" style={{ display: "grid", gap: 16 }}>
                 <h2>Get a texting number</h2>
                 <p className="fhg-muted" style={{ margin: 0 }}>Your church gets its own toll-free number. People see the same number every time you text them.</p>
+                <p className="fhg-muted" data-testid="number-price" style={{ margin: 0 }}>The number is $5 a month. Each text costs what the phone carriers charge us, about 1 cent.</p>
                 <Step n={1} title="Check a short form">We fill in what we already know about your church.</Step>
                 <Step n={2} title="Wait for the phone carriers">They approve every new number. It takes a few days.</Step>
                 <Step n={3} title="Start texting">One person, a group, or everyone.</Step>
