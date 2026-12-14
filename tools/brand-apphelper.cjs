@@ -15,3 +15,6 @@ if (fs.existsSync(dir)) {
     if (after !== before) { JSON.parse(after); fs.writeFileSync(file, after); }
   }
 }
+
+// Flock & Fund: Connect giving needs the form to name the church's Stripe account.
+require("./connect-giving-form.cjs");
