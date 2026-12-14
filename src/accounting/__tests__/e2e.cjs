@@ -312,6 +312,18 @@ async function seedGifts() {
       await shot("10c-payment-undone");
     });
 
+    await step("a deposit the bank statement already proved can't be undone, and says why", async () => {
+      await fhg.getByRole("link", { name: "Deposits" }).click();
+      const row = fhg.locator(".fhg-card").filter({ has: page.getByRole("heading", { name: "Recent deposits" }) }).locator("tr").filter({ hasText: "$1,312.00" });
+      await row.getByRole("button", { name: "Undo" }).click();
+      await fhg.getByRole("button", { name: "Undo this deposit" }).click();
+      await fhg.getByRole("alert").filter({ hasText: "why this deposit is being undone" }).waitFor();
+      await fhg.getByLabel("Why is it being undone?").fill("Testing");
+      await fhg.getByRole("button", { name: "Undo this deposit" }).click();
+      await fhg.getByRole("alert").filter({ hasText: /finished statement ending/ }).waitFor();
+      await shot("10a-deposit-undo-refused");
+    });
+
     await step("next month's power bill is offered the same way as last time; take it back", async () => {
       await fhg.getByRole("link", { name: "Bank", exact: true }).click();
       await fhg.getByLabel("Bank file").setInputFiles(csv("dec.csv", "Date,Description,Amount\n12/03/2026,CITY POWER & LIGHT 1203,-10.00\n"));

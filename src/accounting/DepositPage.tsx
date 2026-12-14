@@ -7,13 +7,14 @@ import { ErrorNote, Field, FundBadge, Loading, Money, PageTop, useLoad } from ".
 
 // Figma: Treasurer / "Record a deposit — desktop" (9:56).
 
+interface Past { id: string; depositedOn: string; totalCents: number; memo: string | null; voidEntryId: string | null; voidReason: string | null; accountName: string }
 interface OtherLine { key: string; accountId: string; fundId: string; amount: string; memo: string }
 
 export const DepositPage: React.FC = () => {
   const navigate = useNavigate();
   const data = useLoad(async () => {
-    const [status, chart, waiting] = await Promise.all([acctGet<Status>("/status"), acctGet<Chart>("/chart"), acctGet<Waiting>("/deposits/waiting")]);
-    return { status, chart, waiting };
+    const [status, chart, waiting, past] = await Promise.all([acctGet<Status>("/status"), acctGet<Chart>("/chart"), acctGet<Waiting>("/deposits/waiting"), acctGet<Past[]>("/deposits")]);
+    return { status, chart, waiting, past };
   });
   // One id for this deposit, made once: a double click or a retry records it once.
   const [depositId, setDepositId] = React.useState(newId);
@@ -28,6 +29,7 @@ export const DepositPage: React.FC = () => {
   const [error, setError] = React.useState<string | null>(null);
   const [saved, setSaved] = React.useState<string | null>(null);
   const [busy, setBusy] = React.useState(false);
+  const [undoing, setUndoing] = React.useState<{ id: string; reason: string } | null>(null);
   const may = access();
 
   React.useEffect(() => {
@@ -38,7 +40,7 @@ export const DepositPage: React.FC = () => {
 
   if (data.error) return <div className="fhg-body"><ErrorNote error={data.error} /></div>;
   if (!data.data) return <Loading />;
-  const { chart, waiting } = data.data;
+  const { chart, waiting, past } = data.data;
   const fundOf = new Map(chart.funds.map((f) => [f.id, f]));
   const incomeAccounts = chart.accounts.filter((a) => a.type === "income" && a.active && !a.systemRole);
   const activeFunds = chart.funds.filter((f) => f.active);
@@ -93,6 +95,20 @@ export const DepositPage: React.FC = () => {
       setOther([]);
       setSlip("");
       setDepositId(newId());
+      data.reload();
+    } catch (e) { setError((e as Error).message); }
+    setBusy(false);
+  };
+
+  const undo = async () => {
+    if (!undoing) return;
+    setError(null);
+    if (!undoing.reason.trim()) { setError("Say in a few words why this deposit is being undone."); return; }
+    setBusy(true);
+    try {
+      await acctPost(`/deposits/${undoing.id}/void`, { reason: undoing.reason.trim() });
+      setSaved("Deposit undone. Its gifts are waiting to be deposited again, and both the deposit and its undo stay in the history.");
+      setUndoing(null);
       data.reload();
     } catch (e) { setError((e as Error).message); }
     setBusy(false);
@@ -205,6 +221,43 @@ export const DepositPage: React.FC = () => {
                 <span className="fhg-muted fhg-small">   for money that isn't a gift already entered</span>
               </p>
             </section>
+
+            {past.length > 0 && (
+              <section className="fhg-card">
+                <h2 className="fhg-h2" style={{ marginBottom: 8 }}>Recent deposits</h2>
+                <table className="fhg-table">
+                  <thead><tr><th>Date</th><th>Into</th><th>Note</th><th className="r">Amount</th><th /></tr></thead>
+                  <tbody>
+                    {past.slice(0, 12).map((p) => (
+                      <React.Fragment key={p.id}>
+                        <tr>
+                          <td className="fhg-muted">{shortDate(String(p.depositedOn).slice(0, 10))}</td>
+                          <td className="strong">{p.accountName}</td>
+                          <td className="fhg-muted">{p.memo ?? ""}</td>
+                          <td className="r strong">{p.voidEntryId ? <s><Money cents={Number(p.totalCents)} /></s> : <Money cents={Number(p.totalCents)} />}</td>
+                          <td className="r">
+                            {p.voidEntryId
+                              ? <span className="fhg-muted fhg-small" title={p.voidReason ?? undefined}>Undone</span>
+                              : may.close && <button className="fhg-link small" disabled={busy} onClick={() => setUndoing({ id: p.id, reason: "" })}>Undo</button>}
+                          </td>
+                        </tr>
+                        {undoing?.id === p.id && (
+                          <tr>
+                            <td colSpan={5}>
+                              <div className="choices">
+                                <input className="fhg-input tight" style={{ maxWidth: 360 }} aria-label="Why is it being undone?" placeholder="Why? (wrong amount, counted twice…)" maxLength={200} value={undoing.reason} onChange={(e) => setUndoing({ id: p.id, reason: e.target.value })} />
+                                <button className="fhg-btn small" disabled={busy} onClick={undo}>Undo this deposit</button>
+                                <button className="fhg-link small" onClick={() => setUndoing(null)}>Cancel</button>
+                              </div>
+                            </td>
+                          </tr>
+                        )}
+                      </React.Fragment>
+                    ))}
+                  </tbody>
+                </table>
+              </section>
+            )}
           </div>
 
           <aside className="fhg-stack">
