@@ -5,7 +5,8 @@ import "../accounting/accounting.css";
 import { Badge, ErrorNote, Loading, PageTop, useLoad } from "../accounting/ui";
 
 // Flock & Fund: "Online giving". The church opens its own Stripe account through Stripe's sign-up page and comes back
-// here. Figma: page "Online giving (staff)" (80:9): not started 81:6, details needed 81:53, in review 81:87, ready 81:121.
+// here. Figma: page "Online giving (staff)" (80:9): not started 81:6, details needed 81:53, in review 81:87, ready 81:121,
+// ready with balance and payouts 90:7 (loading 90:61, could not load 90:115; see PayoutsCard).
 // The server answers available: false until our Stripe platform keys are set, and then this page sends people back
 // to Settings.
 
@@ -37,6 +38,9 @@ export async function givingCall<T>(method: "GET" | "POST", path: string): Promi
 }
 
 export const things = (n: number) => (n === 0 ? "Nothing" : n === 1 ? "1 thing" : `${n} things`);
+// Stripe's embedded components are only fetched once a church is ready and opens this page.
+const PayoutsCard = React.lazy(() => import("./PayoutsCard"));
+
 const SUB = "Take card and bank gifts on your church's own Stripe account.";
 
 const Step: React.FC<{ n: number; title: string; children?: React.ReactNode }> = ({ n, title, children }) => (
@@ -146,6 +150,11 @@ export const OnlineGivingPage: React.FC = () => {
                 )}
               </div>
             </section>
+            {ready && (
+              <React.Suspense fallback={<section className="fhg-card"><p className="fhg-muted" role="status" style={{ margin: 0 }}>Getting your balance from Stripe…</p></section>}>
+                <PayoutsCard />
+              </React.Suspense>
+            )}
           </div>
           <aside className="fhg-stack"><GoodToKnow /></aside>
         </div>

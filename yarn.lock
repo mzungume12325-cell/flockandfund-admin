@@ -2110,6 +2110,24 @@ __metadata:
   languageName: node
   linkType: hard
 
+"@stripe/connect-js@npm:^3.5.1":
+  version: 3.5.1
+  resolution: "@stripe/connect-js@npm:3.5.1"
+  checksum: 10c0/cf05f1730d41cdbb66382e99d04f47534594ac913645df36d2e6764de7ab34dd3bdb7ca0ff25f1d691053121387ce6a5d0ceeee47fffbb1784819d941c2d331d
+  languageName: node
+  linkType: hard
+
+"@stripe/react-connect-js@npm:^3.5.2":
+  version: 3.5.2
+  resolution: "@stripe/react-connect-js@npm:3.5.2"
+  peerDependencies:
+    "@stripe/connect-js": ">=3.5.1"
+    react: ">=16.8.0"
+    react-dom: ">=16.8.0"
+  checksum: 10c0/9dc1000f00fa7351ca3496259df9c57e998f15148f1ae1faaace3925696fd673d0b6add27bafdcee42fc20d57895a96aed0e77af5beb82e263bbbdc8a3addf0f
+  languageName: node
+  linkType: hard
+
 "@stripe/react-stripe-js@npm:^6.6.0":
   version: 6.6.0
   resolution: "@stripe/react-stripe-js@npm:6.6.0"
@@ -2509,6 +2527,8 @@ __metadata:
     "@rolldown/plugin-babel": "npm:^0.2.3"
     "@sentry/react": "npm:^10.52.0"
     "@sentry/vite-plugin": "npm:^5.3.0"
+    "@stripe/connect-js": "npm:^3.5.1"
+    "@stripe/react-connect-js": "npm:^3.5.2"
     "@stripe/react-stripe-js": "npm:^6.6.0"
     "@stripe/stripe-js": "npm:^9.8.0"
     "@tanstack/react-query": "npm:^5.100.9"
