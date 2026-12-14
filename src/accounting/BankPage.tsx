@@ -18,7 +18,8 @@ const KIND: Record<string, string> = {
   gift: "Gift",
   bank_line: "Bank line",
   opening_balance: "From before the books started",
-  payout: "Stripe payout"
+  payout: "Stripe payout",
+  import: "From ChurchTrac"
 };
 
 export const BankPage: React.FC = () => {

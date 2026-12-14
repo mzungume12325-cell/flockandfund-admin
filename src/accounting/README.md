@@ -18,6 +18,7 @@ this folder and under the `/accounting` address; the only edits outside it are o
 | Budget for the year, beside what has come in and gone out | `BudgetPage.tsx` | 71:107 |
 | Match bank lines, statement check | `BankPage.tsx`, `ReconcileCard.tsx` | 10:62 |
 | Close the month | `ClosePage.tsx` | 14:83 |
+| Bring in ChurchTrac books (`/accounting/import-books`, also before the books start) | `ImportBooksPage.tsx` | 106:110 to 108:399 |
 
 - The screens talk to the Api's `/accounting` routes (`src/modules/accounting` in the Api fork)
   with the same login as giving. Who sees what: `access.ts` (Accounting / View, Edit, Close).
@@ -30,6 +31,7 @@ this folder and under the `/accounting` address; the only edits outside it are o
 ```sh
 node --test src/accounting/__tests__/format.test.mjs   # helpers
 node src/accounting/__tests__/e2e.cjs                   # the whole treasurer flow in Chrome
+node ../../scripts/check-churchtrac-books-import.cjs    # ChurchTrac books import in Chrome (no local data touched)
 npx tsc --noEmit -p tsconfig.app.json
 npx eslint src/accounting
 ```

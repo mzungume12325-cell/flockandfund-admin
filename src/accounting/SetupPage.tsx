@@ -1,4 +1,5 @@
 import React from "react";
+import { Link } from "react-router-dom";
 import { acctGet, acctPost, type Chart, type GivingFund, type Status } from "./api";
 import { firstOfMonth, longDate, money, parseMoney } from "./format";
 import { access } from "./access";
@@ -220,6 +221,7 @@ const StartStep: React.FC<{ status: Status; onDone: () => void }> = ({ status, o
             <section className="fhg-card">
               <h2 className="fhg-h2" style={{ marginBottom: 8 }}>Good to know</h2>
               <p className="fhg-muted">This can't be changed afterwards, so the first of a month is the easy choice. {dayBefore ? `The books are closed up to ${longDate(dayBefore)}; nothing can be dated earlier.` : "Nothing can be dated before the start day."}</p>
+              <p className="fhg-muted" style={{ marginTop: 8 }}>Kept your books in ChurchTrac? <Link to="/accounting/import-books">Bring them in</Link>: the start day and every balance come from its reports.</p>
               {mode === "balances" && <p className="fhg-muted" style={{ marginTop: 8 }}>Checks written but not yet cashed, a second bank account or a loan? Tell us before you start: this screen only takes the one bank balance.</p>}
             </section>
             <button className="fhg-btn primary wide" onClick={save} disabled={busy || !mayClose || !dateOk}>{busy ? "Starting…" : dateOk ? `Start the books on ${longDate(startDate)}` : "Choose the start day"}</button>

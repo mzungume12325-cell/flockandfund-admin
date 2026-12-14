@@ -1,4 +1,5 @@
 import React from "react";
+import { Link } from "react-router-dom";
 import { acctGet, type EntryRow } from "./api";
 import { localDay, longDate, shortDate } from "./format";
 import { ErrorNote, Loading, Money, PageTop, useLoad } from "./ui";
@@ -7,7 +8,7 @@ import { ErrorNote, Loading, Money, PageTop, useLoad } from "./ui";
 
 interface Detail { entry: { entryNumber: number; postedBy: string; postedAt: string }; lines: { lineNo: number; amountCents: number; memo: string | null; accountName: string; fundName: string }[] }
 
-const KIND: Record<string, string> = { deposit: "Deposit", money_out: "Payment", transfer: "Money moved", gift: "Gift", bank_line: "Added from the bank", opening_balance: "Starting balances", payout: "Stripe payout" };
+const KIND: Record<string, string> = { deposit: "Deposit", money_out: "Payment", transfer: "Money moved", gift: "Gift", bank_line: "Added from the bank", opening_balance: "Starting balances", payout: "Stripe payout", import: "From ChurchTrac" };
 const kind = (e: EntryRow) => (e.reversesEntryId ? "Undo" : KIND[e.sourceType] ?? "Entry");
 const STEP = 50;
 
@@ -32,7 +33,9 @@ export const HistoryPage: React.FC = () => {
 
   return (
     <>
-      <PageTop title="History" back={{ to: "/accounting", label: "Home" }} sub="Everything that has gone into the books, newest first. Nothing here can be changed or deleted; a mistake is fixed by an entry that undoes it." />
+      <PageTop title="History" back={{ to: "/accounting", label: "Home" }} sub="Everything that has gone into the books, newest first. Nothing here can be changed or deleted; a mistake is fixed by an entry that undoes it.">
+        <Link className="fhg-btn small" to="/accounting/import-books">Bring in ChurchTrac books</Link>
+      </PageTop>
       <div className="fhg-body">
         <section className="fhg-card">
           {entries.length === 0 && <p className="fhg-muted">Nothing in the books yet.</p>}

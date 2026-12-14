@@ -17,6 +17,7 @@ const SOURCE: Record<string, string> = {
   bank_line: "From the bank file",
   opening_balance: "Opening balances",
   payout: "Stripe payout",
+  import: "From ChurchTrac",
   stripe_txn: "Stripe",
   release: "Restriction released",
   reversal: "Undo"

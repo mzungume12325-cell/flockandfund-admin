@@ -1,5 +1,5 @@
 import React from "react";
-import { NavLink, Navigate, Route, Routes } from "react-router-dom";
+import { NavLink, Navigate, Route, Routes, useLocation } from "react-router-dom";
 import "./accounting.css";
 import { acctGet, type Status } from "./api";
 import { canSeeAccounting } from "./access";
@@ -15,15 +15,21 @@ import { FundsPage } from "./FundsPage";
 import { BudgetPage } from "./BudgetPage";
 import { ReportsPage } from "./ReportsPage";
 import { ClosePage } from "./ClosePage";
+import { ImportBooksPage } from "./ImportBooksPage";
 
 /** Flock & Fund's fund accounting, inside the staff app. Everything under /accounting. */
 export const AccountingApp: React.FC = () => {
   const status = useLoad(() => acctGet<Status>("/status"));
+  const path = useLocation().pathname;
   if (!canSeeAccounting()) return <Navigate to="/" replace />;
   if (status.error) return <div className="fhg"><div className="fhg-body"><ErrorNote error={status.error} /></div></div>;
   if (!status.data) return <div className="fhg"><Loading what="Opening the books" /></div>;
 
   const ready = status.data.enabled && status.data.openingDone;
+  // Before the books start, ChurchTrac's books can be brought in from the start step: that screen sets the start day itself.
+  if (!ready && status.data.enabled && status.data.setupDone !== false && path.endsWith("/import-books")) {
+    return <div className="fhg"><ImportBooksPage status={status.data} onOpened={status.reload} /></div>;
+  }
   if (!ready) return <div className="fhg"><SetupPage status={status.data} onDone={status.reload} /></div>;
 
   const link = ({ isActive }: { isActive: boolean }) => (isActive ? "on" : "");
@@ -51,6 +57,7 @@ export const AccountingApp: React.FC = () => {
         <Route path="history" element={<HistoryPage />} />
         <Route path="funds" element={<FundsPage />} />
         <Route path="budget" element={<BudgetPage />} />
+        <Route path="import-books" element={<ImportBooksPage status={status.data} />} />
         <Route path="*" element={<Navigate to="/accounting" replace />} />
       </Routes>
     </div>
