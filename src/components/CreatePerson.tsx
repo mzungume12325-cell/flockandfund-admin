@@ -4,7 +4,7 @@ import React from "react";
 import { UserHelper, ApiHelper, Locale } from "../helpers";
 import { Permissions } from "@churchapps/helpers";
 import type { PersonInterface, HouseholdInterface } from "@churchapps/helpers";
-import { Autocomplete, Button, Dialog, DialogActions, DialogContent, DialogTitle, FormControl, Grid, InputLabel, MenuItem, Select, TextField, Typography } from "@mui/material";
+import { Autocomplete, Button, Checkbox, Dialog, DialogActions, DialogContent, DialogTitle, FormControl, FormControlLabel, Grid, InputLabel, MenuItem, Select, TextField, Typography } from "@mui/material";
 import { ErrorMessages } from "@churchapps/apphelper";
 import { useMountedState } from "@churchapps/apphelper";
 import { DuplicateDialog } from "../people/components/DuplicateDialog";
@@ -33,6 +33,10 @@ export function CreatePerson({ onCreate = () => {}, showInModal = false, showHou
   const [householdRole, setHouseholdRole] = React.useState("Other");
   const isMounted = useMountedState();
   const churchId = UserHelper.currentUserChurch?.church?.id || "";
+  // Flock & Fund: text the new person a link to sign in to the app with their phone (needs working texting).
+  const [inviteByText, setInviteByText] = React.useState(true);
+  const textingStatus = useQuery<{ enabled?: boolean }>({ queryKey: ["/texting/status", "MessagingApi"], enabled: !!churchId });
+  const canInviteByText = !!textingStatus.data?.enabled;
   const publicSettings = useQuery<Record<string, string>>({ queryKey: ["/settings/public/" + churchId, "MembershipApi"], enabled: !!churchId });
   const titleOptions = React.useMemo(() => parseTitleOptions(publicSettings.data?.titleOptions), [publicSettings.data]);
   // Inputs a church adds to "Add person" (person.create fields.extra); saved once the person exists.
@@ -113,6 +117,9 @@ export function CreatePerson({ onCreate = () => {}, showInModal = false, showHou
         .then(async (data: PersonInterface[]) => {
           newPerson.id = data[0].id;
           await extra.save(newPerson.id).catch(() => { /* the person is saved; custom values are best effort */ });
+          if (canInviteByText && inviteByText && newPerson.contactInfo?.mobilePhone) {
+            await ApiHelper.post("/texting/invite", { personId: newPerson.id }, "MessagingApi").catch(() => { /* the person is saved; staff can resend from their page */ });
+          }
           extra.reset();
           onCreate(showHouseholdRole ? { ...newPerson, householdRole } : newPerson);
           setPerson({ name: { first: "", last: "" }, contactInfo: { email: "" } });
@@ -169,6 +176,13 @@ export function CreatePerson({ onCreate = () => {}, showInModal = false, showHou
       value={person.contactInfo.mobilePhone || ""}
       onChange={handleChange}
       onKeyDown={(e: React.KeyboardEvent<HTMLInputElement>) => e.key === "Enter" && !isSubmitting && handleSubmit()}
+    />
+  );
+
+  const inviteField = canInviteByText && !!person.contactInfo.mobilePhone?.trim() && (
+    <FormControlLabel
+      control={<Checkbox checked={inviteByText} onChange={(e) => setInviteByText(e.target.checked)} inputProps={{ "data-testid": "create-person-invite" } as React.InputHTMLAttributes<HTMLInputElement>} />}
+      label={Locale.label("createPerson.inviteByText", "Text them an invite to the app")}
     />
   );
 
@@ -238,6 +252,7 @@ export function CreatePerson({ onCreate = () => {}, showInModal = false, showHou
               />
             )}
             {phoneField()}
+            {inviteField}
             {roleField}
             <CustomSlot screenId="person.create" slot="fields.extra" layout="grid" context={extra.slotContext} wrap={(c) => <Grid container spacing={2} sx={{ mt: 0.5 }}>{c}</Grid>} />
           </DialogContent>
@@ -316,6 +331,7 @@ export function CreatePerson({ onCreate = () => {}, showInModal = false, showHou
           )}
         </Grid>
         <Grid size={{ xs: 12, md: 5 }}>{phoneField("small")}</Grid>
+        {inviteField && <Grid size={12}>{inviteField}</Grid>}
         <CustomSlot screenId="person.create" slot="fields.extra" layout="grid" context={extra.slotContext} wrap={(c) => <Grid size={12}><Grid container spacing={3}>{c}</Grid></Grid>} />
         <Grid size={12}>
           <Button type="submit" fullWidth variant="contained" disabled={isSubmitting} onClick={handleSubmit}>

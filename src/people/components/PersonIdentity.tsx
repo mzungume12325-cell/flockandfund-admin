@@ -3,9 +3,10 @@ import { useQuery } from "@tanstack/react-query";
 import { type HouseholdInterface, type PersonInterface } from "@churchapps/helpers";
 import { ApiHelper, DateHelper, Locale, Permissions, PersonAvatar, PersonHelper, UserHelper } from "@churchapps/apphelper";
 import { Box, Button, ButtonBase, Link, Stack, Tooltip, Typography } from "@mui/material";
-import { ChatBubbleOutline as TextIcon, ErrorOutline as BouncedIcon, MailOutline as MailIcon, WarningAmber as WarningIcon } from "@mui/icons-material";
+import { ChatBubbleOutline as TextIcon, PhoneIphone as InviteIcon, ErrorOutline as BouncedIcon, MailOutline as MailIcon, WarningAmber as WarningIcon } from "@mui/icons-material";
 import { SendEmailDialog } from "../../groups/components/SendEmailDialog";
 import { SendTextDialog } from "../../groups/components/SendTextDialog";
+import { InviteByTextDialog } from "./InviteByTextDialog";
 import { useCampuses } from "../../hooks/useCampuses";
 import { AddToWorkflowDialog } from "./AddToWorkflowDialog";
 import CopyableText from "./CopyTextContainer";
@@ -44,6 +45,7 @@ export const PersonIdentity: React.FC<Props> = (props) => {
   const [textRemindersError, setTextRemindersError] = React.useState(false);
   const [showEmailDialog, setShowEmailDialog] = React.useState(false);
   const [showTextDialog, setShowTextDialog] = React.useState(false);
+  const [showInviteDialog, setShowInviteDialog] = React.useState(false);
   const [showWorkflowDialog, setShowWorkflowDialog] = React.useState(false);
   const [exporting, setExporting] = React.useState(false);
   const campuses = useCampuses();
@@ -241,6 +243,7 @@ export const PersonIdentity: React.FC<Props> = (props) => {
             {canEdit && <Button variant="contained" onClick={props.onEdit} data-testid="edit-person-button">{Locale.label("common.edit")}</Button>}
             {contact.email && <Button variant="outlined" {...(canEmail ? { onClick: () => setShowEmailDialog(true) } : { href: "mailto:" + contact.email })} startIcon={<MailIcon />} data-testid="email-person-button" aria-label={Locale.label("people.personBanner.emailPerson")}>{Locale.label("people.personRecord.email", "Email")}</Button>}
             {canSendText && <Button variant="outlined" onClick={() => setShowTextDialog(true)} startIcon={<TextIcon />} aria-label={Locale.label("people.personBanner.sendTextMessage")}>{Locale.label("people.personRecord.text", "Text")}</Button>}
+            {canSendText && canEdit && <Button variant="outlined" onClick={() => setShowInviteDialog(true)} startIcon={<InviteIcon />} data-testid="invite-by-text-button">{Locale.label("people.inviteByText.button", "Invite to the app")}</Button>}
             {hasSlot("identity.actions") && <CustomSlot screenId="person.overview" slot="identity.actions" layout="row" context={slotContext} />}
           </>}>
           {canEdit && <TextAction small onClick={() => setShowWorkflowDialog(true)} data-testid="add-to-workflow-button">{Locale.label("people.personRecord.workflow", "Workflow")}</TextAction>}
@@ -268,6 +271,9 @@ export const PersonIdentity: React.FC<Props> = (props) => {
       )}
       {showTextDialog && contact.mobilePhone && (
         <SendTextDialog personId={person.id} personName={person.name?.display} phoneNumber={contact.mobilePhone} onClose={() => setShowTextDialog(false)} />
+      )}
+      {showInviteDialog && contact.mobilePhone && (
+        <InviteByTextDialog personId={person.id} firstName={person.name?.nick || person.name?.first || ""} phoneNumber={contact.mobilePhone} onClose={() => setShowInviteDialog(false)} />
       )}
       {showWorkflowDialog && person.id && <AddToWorkflowDialog person={person} onClose={() => setShowWorkflowDialog(false)} />}
     </Box>
