@@ -5,4 +5,4 @@ import { UserHelper } from "@churchapps/apphelper";
 const can = (action: "View" | "Edit" | "Close") => UserHelper.checkAccess({ api: "GivingApi", contentType: "Accounting", action });
 
 export const canSeeAccounting = () => can("View") || can("Edit") || can("Close");
-export const access = () => ({ edit: can("Edit") || can("Close"), close: can("Close") });
+export const access = () => ({ edit: can("Edit"), close: can("Close") });

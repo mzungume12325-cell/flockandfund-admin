@@ -154,13 +154,15 @@ const StartStep: React.FC<{ status: Status; onDone: () => void }> = ({ status, o
 
   const checking = chart.data.accounts.find((a) => a.code === "1000");
   const funds = chart.data.funds.filter((f) => f.active);
-  const dayBefore = (() => { const d = new Date(`${startDate}T00:00:00Z`); d.setUTCDate(d.getUTCDate() - 1); return d.toISOString().slice(0, 10); })();
+  const dateOk = /^\d{4}-\d{2}-\d{2}$/.test(startDate) && !Number.isNaN(new Date(`${startDate}T00:00:00Z`).getTime());
+  const dayBefore = (() => { if (!dateOk) return ""; const d = new Date(`${startDate}T00:00:00Z`); d.setUTCDate(d.getUTCDate() - 1); return d.toISOString().slice(0, 10); })();
   const parsed = funds.map((f) => ({ fund: f, text: (amounts[f.id] ?? "").trim(), cents: parseMoney(amounts[f.id] ?? "") }));
   const total = parsed.reduce((sum, p) => sum + (p.cents ?? 0), 0);
 
   const save = async () => {
     setError(null);
-    if (!/^\d{4}-\d{2}-\d{2}$/.test(startDate)) { setError("Choose the day the books start."); return; }
+    if (!dateOk) { setError("Choose the day the books start."); return; }
+    if (startDate > today) { setError("The books can't start on a day that hasn't come yet. Check the year."); return; }
     let body: Record<string, unknown> = { startDate };
     if (mode === "balances") {
       const bad = parsed.find((p) => p.text && (p.cents === null || p.cents < 0));
@@ -192,7 +194,7 @@ const StartStep: React.FC<{ status: Status; onDone: () => void }> = ({ status, o
             </section>
             {mode === "balances" && (
               <section className="fhg-card">
-                <div className="fhg-head"><h2 className="fhg-h2">In {checking?.name ?? "checking"} at the end of {longDate(dayBefore)}</h2></div>
+                <div className="fhg-head"><h2 className="fhg-h2">In {checking?.name ?? "checking"} at the end of {dayBefore ? longDate(dayBefore) : "the day before"}</h2></div>
                 <p className="fhg-muted fhg-small" style={{ marginBottom: 12 }}>Split the bank balance by whose money it was. Use your old records or last report. Leave a fund empty if it had nothing.</p>
                 <table className="fhg-table">
                   <thead><tr><th>Fund</th><th className="r">Amount</th></tr></thead>
@@ -212,10 +214,10 @@ const StartStep: React.FC<{ status: Status; onDone: () => void }> = ({ status, o
           <aside className="fhg-stack">
             <section className="fhg-card">
               <h2 className="fhg-h2" style={{ marginBottom: 8 }}>Good to know</h2>
-              <p className="fhg-muted">This can't be changed afterwards, so the first of a month is the easy choice. The books are closed up to {longDate(dayBefore)}; nothing can be dated earlier.</p>
+              <p className="fhg-muted">This can't be changed afterwards, so the first of a month is the easy choice. {dayBefore ? `The books are closed up to ${longDate(dayBefore)}; nothing can be dated earlier.` : "Nothing can be dated before the start day."}</p>
               {mode === "balances" && <p className="fhg-muted" style={{ marginTop: 8 }}>Checks written but not yet cashed, a second bank account or a loan? Tell us before you start: this screen only takes the one bank balance.</p>}
             </section>
-            <button className="fhg-btn primary wide" onClick={save} disabled={busy || !mayClose}>{busy ? "Starting…" : `Start the books on ${longDate(startDate)}`}</button>
+            <button className="fhg-btn primary wide" onClick={save} disabled={busy || !mayClose || !dateOk}>{busy ? "Starting…" : dateOk ? `Start the books on ${longDate(startDate)}` : "Choose the start day"}</button>
             {!mayClose && <p className="fhg-small fhg-muted">Your role can look at the books but can't start them. Ask a church admin.</p>}
             <ErrorNote error={error} />
           </aside>

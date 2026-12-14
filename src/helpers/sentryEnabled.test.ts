@@ -21,8 +21,14 @@ describe("sentryEnabled", () => {
     assert.equal(sentryEnabled("prod", "app.localhost"), false);
   });
 
+  it("is off for Flock & Fund's own sites, which are not ChurchApps'", () => {
+    assert.equal(sentryEnabled("dev", "admin.flockandfund.com"), false);
+    assert.equal(sentryEnabled("prod", "flockandfund-admin.pages.dev"), false);
+    assert.equal(sentryEnabled("prod", "notb1.church"), false);
+  });
+
   it("tolerates a missing hostname", () => {
-    assert.equal(sentryEnabled("prod", undefined), true);
+    assert.equal(sentryEnabled("prod", undefined), false);
     assert.equal(sentryEnabled(undefined, "admin.b1.church"), true);
   });
 });

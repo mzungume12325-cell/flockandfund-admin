@@ -229,7 +229,7 @@ const Line: React.FC<LineProps> = ({ line, open, chart, generalFundId, mayEdit, 
               <div className="choices">
                 {suggestion && <button className="fhg-btn small primary" disabled={busy} onClick={() => post("match", { items: [itemRef(suggestion)] }, "Matched.")}>Yes, match</button>}
                 {open.length > 0 && <button className="fhg-link small" onClick={() => setMode("pick")}>{suggestion ? "Pick another" : "Match to something in the books"}</button>}
-                <button className="fhg-link small" onClick={() => { setAccountId(accounts[0]?.id ?? ""); setMode("add"); }}>Add it to the books</button>
+                <button className="fhg-link small" onClick={() => { setAccountId(""); setMode("add"); }}>Add it to the books</button>
                 <button className="fhg-link small" onClick={() => setMode("ignore")}>Ignore</button>
               </div>
             )}
@@ -246,6 +246,7 @@ const Line: React.FC<LineProps> = ({ line, open, chart, generalFundId, mayEdit, 
             {mode === "add" && (
               <div className="choices">
                 <select className="fhg-input tight" style={{ maxWidth: 240 }} aria-label={moneyIn ? "Counts as" : "Spent on"} value={accountId} onChange={(e) => setAccountId(e.target.value)}>
+                  <option value="">{moneyIn ? "Counts as…" : "Spent on…"}</option>
                   {accounts.map((a) => <option key={a.id} value={a.id}>{a.name}</option>)}
                 </select>
                 <select className="fhg-input tight" style={{ maxWidth: 200 }} aria-label="Fund" value={fundId} onChange={(e) => setFundId(e.target.value)}>

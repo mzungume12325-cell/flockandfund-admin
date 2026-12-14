@@ -114,7 +114,7 @@ export const DepositPage: React.FC = () => {
           <div className="fhg-stack">
             <section className="fhg-card">
               <div className="fhg-fields">
-                <Field label="Date"><input type="date" value={date} onChange={(e) => setDate(e.target.value)} /></Field>
+                <Field label="Date"><input type="date" value={date} max={data.data?.status.today ?? undefined} onChange={(e) => setDate(e.target.value)} /></Field>
                 <Field label="Into">
                   <select value={bankId} onChange={(e) => setBankId(e.target.value)}>
                     {chart.bankAccounts.map((b) => <option key={b.id} value={b.accountId}>{b.name}{b.last4 ? ` ••${b.last4}` : ""}</option>)}

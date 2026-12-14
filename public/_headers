@@ -1,3 +1,7 @@
-# Flock & Fund: the staff app is not for search engines.
+# Flock & Fund: the staff app is not for search engines, is https only,
+# and can't be put inside another site's frame.
 /*
   X-Robots-Tag: noindex
+  Strict-Transport-Security: max-age=31536000
+  X-Frame-Options: DENY
+  Content-Security-Policy: frame-ancestors 'none'
