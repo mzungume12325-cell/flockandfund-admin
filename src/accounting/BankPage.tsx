@@ -207,9 +207,14 @@ const Line: React.FC<LineProps> = ({ line, open, chart, generalFundId, mayEdit, 
   const byCheck = line.checkNumber ? sameAmount.find((i) => i.checkNumber === line.checkNumber) : undefined;
   const suggestion = byCheck ?? (sameAmount.length === 1 ? sameAmount[0] : undefined);
   const post = (path: string, body: unknown, after: string) => run(() => acctPost(`/bank/lines/${line.id}/${path}`, body), after);
+  // What this church chose last time for the same payee, if that category and fund still exist.
+  const lastAccount = line.lastTime ? accounts.find((a) => a.id === line.lastTime!.accountId) : undefined;
+  const lastFund = line.lastTime ? funds.find((f) => f.id === line.lastTime!.fundId) : undefined;
+  const again = !suggestion && lastAccount && lastFund ? { accountId: lastAccount.id, fundId: lastFund.id, label: `${lastAccount.name} · ${lastFund.name}` } : null;
   const hint = suggestion
     ? "Same amount, still waiting for the bank."
-    : moneyIn ? "Is this a deposit you haven't recorded, or other income?" : "Is this a payment you haven't recorded? Add it here.";
+    : again ? `Last time this went to ${again.label}.`
+      : moneyIn ? "Is this a deposit you haven't recorded, or other income?" : "Is this a payment you haven't recorded? Add it here.";
 
   return (
     <div className={"fhg-line" + (!matched && !line.ignoredReason ? " todo" : "")}>
@@ -233,7 +238,8 @@ const Line: React.FC<LineProps> = ({ line, open, chart, generalFundId, mayEdit, 
               <div className="choices">
                 {suggestion && <button className="fhg-btn small primary" disabled={busy} onClick={() => post("match", { items: [itemRef(suggestion)] }, "Matched.")}>Yes, match</button>}
                 {open.length > 0 && <button className="fhg-link small" onClick={() => setMode("pick")}>{suggestion ? "Pick another" : "Match to something in the books"}</button>}
-                <button className="fhg-link small" onClick={() => { setAccountId(""); setMode("add"); }}>Add it to the books</button>
+                {again && <button className="fhg-btn small primary" disabled={busy} onClick={() => post("post", { accountId: again.accountId, fundId: again.fundId }, `Added ${money(line.amountCents, { sign: true })} as ${again.label}, same as last time.`)}>Same as last time</button>}
+                <button className="fhg-link small" onClick={() => { setAccountId(""); setMode("add"); }}>{again ? "Something else" : "Add it to the books"}</button>
                 <button className="fhg-link small" onClick={() => setMode("ignore")}>Ignore</button>
               </div>
             )}

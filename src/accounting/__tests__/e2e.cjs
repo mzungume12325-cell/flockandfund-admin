@@ -312,6 +312,24 @@ async function seedGifts() {
       await shot("10c-payment-undone");
     });
 
+    await step("next month's power bill is offered the same way as last time; take it back", async () => {
+      await fhg.getByRole("link", { name: "Bank", exact: true }).click();
+      await fhg.getByLabel("Bank file").setInputFiles(csv("dec.csv", "Date,Description,Amount\n12/03/2026,CITY POWER & LIGHT 1203,-10.00\n"));
+      await fhg.getByRole("status").filter({ hasText: "dec.csv: 1 new line." }).waitFor();
+      const line = fhg.locator(".fhg-line").filter({ hasText: "CITY POWER & LIGHT 1203" });
+      await line.getByText(/Last time this went to .+ · General/).waitFor();
+      await shot("10d-same-as-last-time");
+      await line.getByRole("button", { name: "Same as last time" }).click();
+      await fhg.getByRole("status").filter({ hasText: "same as last time" }).waitFor();
+      await fhg.getByRole("button", { name: "Show matched and ignored too" }).click();
+      await line.getByRole("button", { name: "Take it back" }).click();
+      await fhg.getByRole("status").filter({ hasText: "Taken back off the books" }).waitFor();
+      await line.getByRole("button", { name: "Ignore" }).click();
+      await line.getByLabel("Why ignore this line").fill("Test line");
+      await line.getByRole("button", { name: "Ignore", exact: true }).click();
+      await line.getByText("Ignored").waitFor();
+    });
+
     await step("home after the month: balances add up, nothing waiting; fits a phone", async () => {
       await fhg.getByRole("link", { name: "Home", exact: true }).click();
       // 10,500 opening + 1,312 deposit − 12 fee − 231.40 power = 11,568.60
