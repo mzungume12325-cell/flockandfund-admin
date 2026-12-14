@@ -15,6 +15,7 @@ this folder and under the `/accounting` address; the only edits outside it are o
 | History: every entry, with its lines | `HistoryPage.tsx` | 69:174 |
 | Reports: funds, in and out, board report | `ReportsPage.tsx` | 69:248 |
 | Funds and bank accounts: add, rename, stop using | `FundsPage.tsx` | 70:107 |
+| Budget for the year, beside what has come in and gone out | `BudgetPage.tsx` | 71:107 |
 | Match bank lines, statement check | `BankPage.tsx`, `ReconcileCard.tsx` | 10:62 |
 | Close the month | `ClosePage.tsx` | 14:83 |
 

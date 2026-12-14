@@ -415,6 +415,24 @@ async function seedGifts() {
       await fhg.getByRole("status").filter({ hasText: "$1,000.00 moved" }).waitFor();
     });
 
+    await step("set a budget for the year and see what is left", async () => {
+      await fhg.getByRole("link", { name: "Reports" }).click();
+      await fhg.getByRole("link", { name: "Budget" }).click();
+      await fhg.getByRole("heading", { name: "Budget for 2026" }).waitFor();
+      await fhg.getByLabel("Budget for Bank fees").fill("abc");
+      await fhg.getByRole("button", { name: "Save budget" }).click();
+      await fhg.getByRole("alert").filter({ hasText: "Bank fees isn't a dollar amount" }).waitFor();
+      await fhg.getByLabel("Budget for Bank fees").fill("100");
+      await fhg.getByLabel("Budget for Tithes and offerings").fill("20000");
+      await fhg.getByRole("button", { name: "Save budget" }).click();
+      await fhg.getByRole("status").filter({ hasText: "Budget for 2026 saved." }).waitFor();
+      // 100 budgeted for bank fees, 12 spent: 88 left.
+      await fhg.locator("tr").filter({ hasText: "Bank fees" }).getByText("$88.00").waitFor();
+      await page.waitForFunction(() => document.querySelector("[aria-label='Budget for Bank fees']")?.value === "100.00");
+      await fhg.locator(".fhg-kv.total").getByText("$19,900.00").waitFor();
+      await shot("10i-budget");
+    });
+
     await step("home after the month: balances add up, nothing waiting; fits a phone", async () => {
       await fhg.getByRole("link", { name: "Home", exact: true }).click();
       // 10,500 opening + 1,312 deposit − 12 fee − 231.40 power − 1,000 moved to Savings = 10,568.60
@@ -422,7 +440,7 @@ async function seedGifts() {
       await fhg.getByText("closed up to Nov 30").waitFor();
       await shot("11-home-after");
       await page.setViewportSize({ width: 390, height: 844 });
-      for (const p of ["", "/deposit", "/pay", "/bank", "/close", "/move", "/reports", "/history", "/funds"]) {
+      for (const p of ["", "/deposit", "/pay", "/bank", "/close", "/move", "/reports", "/history", "/funds", "/budget"]) {
         await page.goto(`${ADMIN}/accounting${p}`);
         await fhg.locator(".fhg-title").waitFor();
         const over = await page.evaluate(() => document.documentElement.scrollWidth - window.innerWidth);

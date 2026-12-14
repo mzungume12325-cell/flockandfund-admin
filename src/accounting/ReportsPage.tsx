@@ -2,6 +2,7 @@ import React from "react";
 import { UserHelper } from "@churchapps/apphelper";
 import { acctGet, type FundBalances, type Status } from "./api";
 import { endOfMonth, firstOfMonth, fiscalPeriod, monthName, monthsBetween } from "./format";
+import { Link } from "react-router-dom";
 import { ErrorNote, Field, FundBadge, Loading, Money, PageTop, useLoad } from "./ui";
 
 // Figma: Treasurer / "Reports — desktop (1280)" (69:248).
@@ -74,6 +75,7 @@ export const ReportsPage: React.FC = () => {
             </select>
           </Field>
           {period !== "year" && <button className="fhg-btn" disabled={busy} onClick={print}>{busy ? "Preparing…" : "Board report to print"}</button>}
+          <Link className="fhg-btn" to="/accounting/budget">Budget</Link>
         </div>
         <ErrorNote error={error ?? report.error} />
         {!report.data && !report.error && <p className="fhg-muted" role="status">Loading…</p>}
