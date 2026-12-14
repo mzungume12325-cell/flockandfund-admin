@@ -2,6 +2,7 @@ import React, { memo } from "react";
 import { Permissions, Locale } from "@churchapps/apphelper";
 import { Box, Stack, Typography } from "@mui/material";
 import { YouTubeImport, VimeoImport, PodcastImport } from "./components";
+import { Link } from "react-router-dom";
 import { SermonChrome } from "./components/SermonChrome";
 import { useRequirePermission } from "../hooks";
 import { PillTabs, Surface, TextAction } from "../components/ui";
@@ -40,6 +41,12 @@ export const BulkImportPage = memo(() => {
         ? renderImport()
         : (
           <Surface sx={{ maxWidth: 720 }}>
+            {/* Flock & Fund: the automatic way first (Figma 86:65). */}
+            <Box data-testid="bulk-youtube-auto" sx={{ mb: 3, p: 2, borderRadius: 2, bgcolor: "action.hover" }}>
+              <Typography variant="body1" sx={{ fontWeight: 600 }}>New YouTube videos, automatically</Typography>
+              <Typography variant="body2" color="text.secondary" sx={{ mt: 0.5 }}>Keep posting on YouTube; new videos show up in Sermons by themselves.</Typography>
+              <Box sx={{ mt: 1 }}><Link to="/sermons/youtube">Set it up</Link></Box>
+            </Box>
             <Typography variant="h3" component="h2" sx={{ mb: 2 }}>{Locale.label("sermons.bulkImport.chooseSource")}</Typography>
             <PillTabs
               options={sources.map((s) => ({ value: s.key, label: s.title, "data-testid": s.testId }))}

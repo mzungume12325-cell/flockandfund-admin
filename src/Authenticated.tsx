@@ -71,6 +71,7 @@ const DeviceAuthPage = React.lazy(() => import("./device/DeviceAuthPage").then((
 const SermonsPage = React.lazy(() => import("./sermons/SermonsPage").then((module) => ({ default: module.SermonsPage })));
 const LiveStreamTimesPage = React.lazy(() => import("./sermons/LiveStreamTimesPage").then((module) => ({ default: module.LiveStreamTimesPage })));
 const StreamSettingsPage = React.lazy(() => import("./sermons/StreamSettingsPage").then((module) => ({ default: module.StreamSettingsPage })));
+const YouTubeAutoImportPage = React.lazy(() => import("./sermons/YouTubeAutoImportPage"));
 const BulkImportPage = React.lazy(() => import("./sermons/BulkImportPage").then((module) => ({ default: module.BulkImportPage })));
 const CalendarsPage = React.lazy(() => import("./calendars/CalendarsPage").then((module) => ({ default: module.CalendarsPage })));
 const CalendarPage = React.lazy(() => import("./calendars/CalendarPage").then((module) => ({ default: module.CalendarPage })));
@@ -222,6 +223,7 @@ export const Authenticated: React.FC = () => {
           <Route path="/sermons/times" element={<LiveStreamTimesPage />} />
           <Route path="/sermons/settings" element={<StreamSettingsPage />} />
           <Route path="/sermons/bulk" element={<BulkImportPage />} />
+          <Route path="/sermons/youtube" element={<YouTubeAutoImportPage />} />
           <Route path="/sermons" element={<SermonsPage />} />
           <Route path="/registrations/:eventId" element={<RegistrationDetailsPage />} />
           <Route path="/registrations" element={<RegistrationsPage />} />
