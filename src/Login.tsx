@@ -57,6 +57,8 @@ export const Login: React.FC = () => {
 
   return (
     <div className="split-login-page" style={{ display: "flex", minHeight: "100vh" }}>
+      {/* Flock & Fund: churches join through the pilot list for now, so the "Register" line under the form is hidden. */}
+      <style>{"#login-links > div:last-child { display: none; }"}</style>
       <LoginHeroPanel />
       <div style={{ flex: 1, display: "flex", flexDirection: "column", backgroundColor: "var(--b1-surface)" }}>
         {process.env.REACT_APP_STAGE === "demo" && (
@@ -79,7 +81,7 @@ export const Login: React.FC = () => {
           handleRedirect={handleRedirect}
           defaultEmail={process.env.REACT_APP_STAGE === "demo" ? "demo@b1.church" : undefined}
           defaultPassword={process.env.REACT_APP_STAGE === "demo" ? "password" : undefined}
-          showFooter={true}
+          showFooter={false}
           containerStyle={{ minHeight: "auto", flex: 1 }}
         />
       </div>

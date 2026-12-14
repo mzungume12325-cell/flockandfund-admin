@@ -268,7 +268,7 @@ export const b1Tokens = {
 
 export type B1Tokens = { [K in keyof typeof b1Tokens.soft.light]: string };
 
-export const DEFAULT_BRAND = "#1765C1";
+export const DEFAULT_BRAND = "#2B4C7E"; // Flock & Fund navy (B1 default was #1765C1)
 
 const hexRgb = (hex: string) => {
   const h = hex.replace("#", "");

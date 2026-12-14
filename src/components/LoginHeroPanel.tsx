@@ -33,7 +33,7 @@ export const LoginHeroPanel: React.FC = () => {
     <Box sx={classic ? classicPanelSx : { ...panelSx, backgroundColor: "var(--b1-sidebar)", borderRight: "1px solid var(--b1-border)", color: "text.primary" }}>
       <Box sx={{ position: "relative", zIndex: 1, textAlign: "center", maxWidth: 420 }}>
         <Box sx={{ mb: 4 }}>
-          <Box component="img" src={classic ? "/images/logo-white.png" : "/images/logo-login.png"} alt="B1.church" sx={{ maxWidth: 280, height: "auto" }} />
+          <Box component="img" src={classic ? "/images/logo-white.png" : "/images/logo-login.png"} alt="Flock &amp; Fund" sx={{ maxWidth: 280, height: "auto" }} />
         </Box>
         <Typography component="h1" variant="h2" sx={{ mt: 0, mb: 2, ...(classic && { fontSize: "2.125rem", lineHeight: 1.2, color: "inherit" }) }}>
           {Locale.label("components.loginHeroPanel.title")}
