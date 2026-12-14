@@ -58,6 +58,18 @@ export const TextingSettingsEdit: React.FC<Props> = (props) => {
         </>
       );
     }
+    if (provider === "Telnyx") {
+      return (
+        <>
+          <Grid size={{ xs: 12, md: 6 }}>
+            <TextField fullWidth name="apiKey" label={Locale.label("settings.textingSettingsEdit.apiKey")} value={apiKey} onChange={handleChange} type="password" data-testid="texting-telnyx-key" />
+          </Grid>
+          <Grid size={{ xs: 12, md: 6 }}>
+            <TextField fullWidth name="fromNumber" label={Locale.label("settings.textingSettingsEdit.fromNumber")} value={fromNumber} onChange={handleChange} placeholder="+18335551234" data-testid="texting-telnyx-from" />
+          </Grid>
+        </>
+      );
+    }
     if (provider === "Twilio") {
       return (
         <>
@@ -95,7 +107,7 @@ export const TextingSettingsEdit: React.FC<Props> = (props) => {
         tp.provider = provider;
         if (apiKey !== "" && apiKey !== "********") tp.apiKey = apiKey;
         if (apiSecret !== "" && apiSecret !== "********") tp.apiSecret = apiSecret;
-        tp.fromNumber = (provider === "Nalo" || provider === "Twilio") ? fromNumber : textingProvider?.fromNumber;
+        tp.fromNumber = (provider === "Nalo" || provider === "Twilio" || provider === "Telnyx") ? fromNumber : textingProvider?.fromNumber;
         tp.enabled = true;
         await ApiHelper.post("/texting/providers", [tp], "MessagingApi");
       }
@@ -158,6 +170,7 @@ export const TextingSettingsEdit: React.FC<Props> = (props) => {
               <MenuItem value="TextInChurch">{Locale.label("settings.textingSettingsEdit.textInChurch")}</MenuItem>
               <MenuItem value="Nalo">{Locale.label("settings.textingSettingsEdit.nalo")}</MenuItem>
               <MenuItem value="Twilio">{Locale.label("settings.textingSettingsEdit.twilio")}</MenuItem>
+              <MenuItem value="Telnyx">{Locale.label("settings.textingSettingsEdit.telnyx")}</MenuItem>
             </Select>
           </FormControl>
         </Grid>
@@ -196,6 +209,13 @@ export const TextingSettingsEdit: React.FC<Props> = (props) => {
           <Grid size={{ xs: 12 }}>
             <Typography variant="body2" color="textSecondary" component="div">
               {Locale.label("settings.textingSettingsEdit.twilioHelper")} <a href="https://console.twilio.com" target="_blank" rel="noopener noreferrer">{Locale.label("settings.textingSettingsEdit.twilioHelperLink")}</a> {Locale.label("settings.textingSettingsEdit.twilioHelperSuffix")}
+            </Typography>
+          </Grid>
+        )}
+        {provider === "Telnyx" && (
+          <Grid size={{ xs: 12 }}>
+            <Typography variant="body2" color="textSecondary" component="div">
+              {Locale.label("settings.textingSettingsEdit.telnyxHelper")} <a href="https://portal.telnyx.com" target="_blank" rel="noopener noreferrer">{Locale.label("settings.textingSettingsEdit.telnyxHelperLink")}</a> {Locale.label("settings.textingSettingsEdit.telnyxHelperSuffix")}
             </Typography>
           </Grid>
         )}
