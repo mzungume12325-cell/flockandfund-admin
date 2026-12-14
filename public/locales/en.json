@@ -20,7 +20,7 @@
       "promptAccess": "Would you like to access the following data from {churchName} in the above application?",
       "returnTo": "After you choose, you will be sent back to {host}.",
       "scopes": {
-        "all": "Everything your B1 account can access",
+        "all": "Everything your Flock & Fund account can access",
         "attendance_read": "View attendance",
         "attendance_write": "Record attendance and check-ins",
         "content_read": "View registrations",
@@ -42,7 +42,7 @@
         "workflows_read": "View workflows and tasks",
         "workflows_write": "Run and edit workflows, which can send email and texts"
       },
-      "selfRegisteredNote": "This app registered itself with B1. It can never do more than your own B1 account can, and you can disconnect it at any time under Settings › Developer › Connected Apps."
+      "selfRegisteredNote": "This app registered itself with Flock & Fund. It can never do more than your own Flock & Fund account can, and you can disconnect it at any time under Settings › Developer › Connected Apps."
     }
   },
   "attendance": {
@@ -526,7 +526,7 @@
     "all": "All",
     "amount": "Amount",
     "appTheme": "App Theme",
-    "b1CheckIn": "B1 CheckIn",
+    "b1CheckIn": "Check-in",
     "b1Mobile": "Member portal",
     "back": "Back",
     "backTo": "Back to {name}",
@@ -635,7 +635,7 @@
       "ariaSend": "Send message",
       "errorAnswer": "I couldn't find an answer to that.",
       "errorGeneric": "Something went wrong reaching Bez. Please try again.",
-      "intro": "Hi, I'm Bez! I can help you navigate B1 Admin. Try asking me:",
+      "intro": "Hi, I'm Bez! I can help you navigate Flock & Fund. Try asking me:",
       "placeholderInput": "Ask a question...",
       "sampleCsv": "\"How do I import members from a CSV?\"",
       "sampleGiving": "\"How do I set up online giving?\"",
@@ -648,7 +648,7 @@
       "composing": "Composing answer...",
       "errorAnswer": "I couldn't find an answer to that.",
       "errorGeneric": "Something went wrong reaching the docs assistant. Please try again.",
-      "intro": "Ask any question about B1 Admin. For example:",
+      "intro": "Ask any question about Flock & Fund. For example:",
       "placeholderInput": "Ask a question...",
       "sampleCsv": "\"How do I import members from a CSV?\"",
       "sampleGiving": "\"How do I set up online giving?\"",
@@ -696,7 +696,7 @@
       "ariaSend": "Send message",
       "errorAnswer": "I couldn't find an answer to that.",
       "errorGeneric": "Something went wrong reaching SuperBee. Please try again.",
-      "intro": "Hey there, champ! I'm SuperBee — your B1 Admin powerhouse. Hit me with your toughest questions!",
+      "intro": "Hey there, champ! I'm SuperBee — your Flock & Fund powerhouse. Hit me with your toughest questions!",
       "placeholderInput": "Ask a question...",
       "sampleCsv": "\"How do I import members from a CSV?\"",
       "sampleGiving": "\"How do I set up online giving?\"",
@@ -1254,7 +1254,7 @@
       "alreadyImported": "Already Imported",
       "alreadyImportedLabel": "Already Imported:",
       "clickImportMissing": "Click \"Import Missing\" to import {count} new transaction(s).",
-      "dateRangeDescription": "Choose the date range to check for gifts your payment gateway received but B1 is missing. Gifts already recorded are skipped automatically.",
+      "dateRangeDescription": "Choose the date range to check for gifts your payment gateway received but Flock & Fund is missing. Gifts already recorded are skipped automatically.",
       "dateRequired": "Please select both start and end dates",
       "error": "Error",
       "errorsLabel": "Errors:",
@@ -1274,7 +1274,7 @@
       "skipped": "Skipped",
       "skippedLabel": "Skipped:",
       "status": "Status",
-      "subtitle": "Import gifts your payment gateway received that weren't recorded in B1",
+      "subtitle": "Import gifts your payment gateway received that weren't recorded in Flock & Fund",
       "title": "Import Missing Gifts",
       "totalLabel": "Total:",
       "type": "Type"
@@ -1673,7 +1673,7 @@
         "templates": "Templates",
         "welcome_volunteers": {
           "heading": "Welcome Volunteers",
-          "message": "Welcome Thank you for volunteering.\n\nPlease download the B1.Church app and login to manage your schedule. https://support.churchapps.org/docs/b1-mobile/getting-started/installing"
+          "message": "Welcome! Thank you for volunteering.\n\nPlease sign in on your church's site to manage your schedule."
         }
       },
       "unknown": "Unknown"
@@ -1825,7 +1825,7 @@
       "reviewRequestedBody": "Thanks! Our team has been notified and will turn on group email for your church shortly. You can close this window.",
       "reviewRequestedTitle": "Review requested",
       "reviewTitle": "Group email needs a quick review",
-      "reviewWhy": "Emails from B1 share one sending reputation, so this step protects your messages from being flagged as spam.",
+      "reviewWhy": "Emails from Flock & Fund share one sending reputation, so this step protects your messages from being flagged as spam.",
       "send": "Send Email",
       "sendCopy": "Send me a copy ({email})",
       "sendDefault": "This will send an email to eligible group members.",
@@ -2096,8 +2096,8 @@
       "registrationUrl": "Registration link",
       "removePhoto": "Remove",
       "saveToActivate": "Save your changes to activate this link.",
-      "subtitle": "Configure settings for the B1 CheckIn kiosk app",
-      "title": "B1 CheckIn"
+      "subtitle": "Configure settings for the Check-in kiosk app",
+      "title": "Check-in"
     },
     "pushNotifications": {
       "audience": "Audience",
@@ -4669,7 +4669,7 @@
       "rollbackTo": "Rollback to v{version}",
       "rolledBack": "Restored {name} to v{from} (saved as v{version}).",
       "safeMode": "Safe Mode",
-      "safeModeHelp": "Pause every customization in this browser to troubleshoot a screen. Nothing is deleted, and other staff are not affected. You can also add ?safeMode=1 to any B1Admin address.",
+      "safeModeHelp": "Pause every customization in this browser to troubleshoot a screen. Nothing is deleted, and other staff are not affected. You can also add ?safeMode=1 to any Flock & Fund address.",
       "safeModeOn": "Safe Mode is on: packs are paused in this browser. Turn it off below to see them again.",
       "showJson": "Show JSON",
       "title": "Customizations",
@@ -4717,7 +4717,7 @@
       "errorInvalid": "Invalid format. Enter domain only (e.g., yoursite.com or sub.yoursite.org). Do not include http://, paths, or trailing slashes."
     },
     "domainSettingsEdit": {
-      "domMsg": "You can make your B1 website answer for any custom domain you wish.  Enter the associated domain name here and then add the following record to your DNS:",
+      "domMsg": "You can make your Flock & Fund website answer for any custom domain you wish.  Enter the associated domain name here and then add the following record to your DNS:",
       "domMsg2": "If your DNS provider will not allow you to add a CNAME record you can alternatively use an A record:",
       "domain": "Domain",
       "domains": "Domains",
@@ -4902,7 +4902,7 @@
     },
     "regionSettingsEdit": {
       "dateFormat": "Date format",
-      "helperText": "Dates and times across B1 follow this region's format.",
+      "helperText": "Dates and times across Flock & Fund follow this region's format.",
       "phoneFormat": "Phone numbers",
       "phoneHelperText": "Local saves numbers exactly as typed (like 0701 234 5678). Texting works best when numbers include the country code.",
       "phoneInternational": "International (with country code)",
@@ -4977,7 +4977,7 @@
       "helper": "Adds the legal receipt block your country requires to printed giving statements.",
       "memberYears": "Member Giving History",
       "memberYearsAll": "All years",
-      "memberYearsHelper": "Which years members can see in their giving history and print statements for in B1. Staff statements are not affected.",
+      "memberYearsHelper": "Which years members can see in their giving history and print statements for in Flock & Fund. Staff statements are not affected.",
       "memberYearsOff": "Hidden",
       "memberYearsThrough": "Through {}",
       "newZealand": "New Zealand",
@@ -6009,7 +6009,7 @@
       "errSave": "Failed to save redirect.",
       "fromPath": "From Path",
       "ga4": "GA4 Measurement ID",
-      "ga4Hint": "Format: G-XXXXXXXXXX. Also tracks your B1 app (display_mode: installed or browser).",
+      "ga4Hint": "Format: G-XXXXXXXXXX. Also tracks your Flock & Fund app (display_mode: installed or browser).",
       "normalizeHint": "Paths are normalized: lowercased, with a leading slash and no trailing slash.",
       "title": "Redirects & analytics",
       "toPath": "To Path"
@@ -6252,7 +6252,7 @@
       "empty": "No additional websites yet.",
       "name": "Name",
       "subDomain": "Subdomain",
-      "subDomainHint": "Lowercase letters and numbers only. Becomes {subdomain}.b1.church",
+      "subDomainHint": "Lowercase letters and numbers only. Becomes {subdomain}.flockandfund.com",
       "title": "Websites"
     },
     "socialIconsEdit": {
@@ -6894,7 +6894,7 @@
       "noPerson": "No person selected",
       "noTextingProvider": "No texting provider is set up. Add one in Settings → Texting or texts will not send.",
       "note": "Note",
-      "notifyHint": "They get an email and a B1 notification with the person's name and a link to the card.",
+      "notifyHint": "They get an email and a Flock & Fund notification with the person's name and a link to the card.",
       "notifyMessage": "Message (optional)",
       "pickAssignee": "Pick assignee",
       "pickGroup": "Pick group",

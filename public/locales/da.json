@@ -20,7 +20,7 @@
       "promptAccess": "Vil du have adgang til følgende data fra {churchName} i ovenstående applikation?",
       "returnTo": "Når du har valgt, sendes du tilbage til {host}.",
       "scopes": {
-        "all": "Alt, hvad din B1-konto har adgang til",
+        "all": "Alt, hvad din Flock & Fund-konto har adgang til",
         "attendance_read": "Se fremmøde",
         "attendance_write": "Registrere fremmøde og check-ins",
         "content_read": "Se tilmeldinger",
@@ -42,7 +42,7 @@
         "workflows_read": "Se arbejdsgange og opgaver",
         "workflows_write": "Køre og redigere arbejdsgange, som kan sende e-mails og sms'er"
       },
-      "selfRegisteredNote": "Denne app har selv registreret sig hos B1. Den kan aldrig gøre mere, end din egen B1-konto kan, og du kan til enhver tid afbryde forbindelsen under Indstillinger › Udvikler › Forbundne apps."
+      "selfRegisteredNote": "Denne app har selv registreret sig hos Flock & Fund. Den kan aldrig gøre mere, end din egen Flock & Fund-konto kan, og du kan til enhver tid afbryde forbindelsen under Indstillinger › Udvikler › Forbundne apps."
     }
   },
   "attendance": {
@@ -526,8 +526,8 @@
     "all": "Alle",
     "amount": "Beløb",
     "appTheme": "App-tema",
-    "b1CheckIn": "B1 CheckIn",
-    "b1Mobile": "B1 Mobile",
+    "b1CheckIn": "Check-in",
+    "b1Mobile": "Flock & Fund Mobile",
     "back": "Tilbage",
     "backTo": "Tilbage til {name}",
     "bottom": "Bund",
@@ -635,7 +635,7 @@
       "ariaSend": "Send besked",
       "errorAnswer": "Jeg kunne ikke finde et svar på det.",
       "errorGeneric": "Der opstod en fejl ved forbindelse til Bez. Prøv igen.",
-      "intro": "Hej, jeg er Bez! Jeg kan hjælpe dig med at navigere i B1 Admin. Prøv at spørge mig:",
+      "intro": "Hej, jeg er Bez! Jeg kan hjælpe dig med at navigere i Flock & Fund. Prøv at spørge mig:",
       "placeholderInput": "Stil et spørgsmål...",
       "sampleCsv": "\"Hvordan importerer jeg medlemmer fra en CSV?\"",
       "sampleGiving": "\"Hvordan opsætter jeg online giving?\"",
@@ -648,7 +648,7 @@
       "composing": "Sammensætter svar...",
       "errorAnswer": "Jeg kunne ikke finde et svar på det.",
       "errorGeneric": "Der opstod en fejl ved forbindelse til dokumentationsassistenten. Prøv igen.",
-      "intro": "Stil ethvert spørgsmål om B1 Admin. For eksempel:",
+      "intro": "Stil ethvert spørgsmål om Flock & Fund. For eksempel:",
       "placeholderInput": "Stil et spørgsmål...",
       "sampleCsv": "\"Hvordan importerer jeg medlemmer fra en CSV?\"",
       "sampleGiving": "\"Hvordan opsætter jeg online giving?\"",
@@ -696,7 +696,7 @@
       "ariaSend": "Send besked",
       "errorAnswer": "Jeg kunne ikke finde et svar på det.",
       "errorGeneric": "Der opstod en fejl ved forbindelse til SuperBee. Prøv igen.",
-      "intro": "Hejsa, mester! Jeg er SuperBee — din B1 Admin-kraftstation. Kast dine sværeste spørgsmål mod mig!",
+      "intro": "Hejsa, mester! Jeg er SuperBee — din Flock & Fund-kraftstation. Kast dine sværeste spørgsmål mod mig!",
       "placeholderInput": "Stil et spørgsmål...",
       "sampleCsv": "\"Hvordan importerer jeg medlemmer fra en CSV?\"",
       "sampleGiving": "\"Hvordan opsætter jeg online giving?\"",
@@ -1254,7 +1254,7 @@
       "alreadyImported": "Allerede importeret",
       "alreadyImportedLabel": "Allerede importeret:",
       "clickImportMissing": "Klik på \"Importer manglende\" for at importere {count} nye transaktion(er).",
-      "dateRangeDescription": "Vælg den periode, der skal tjekkes for gaver, som din betalingsudbyder har modtaget, men som mangler i B1. Gaver, der allerede er registreret, springes automatisk over.",
+      "dateRangeDescription": "Vælg den periode, der skal tjekkes for gaver, som din betalingsudbyder har modtaget, men som mangler i Flock & Fund. Gaver, der allerede er registreret, springes automatisk over.",
       "dateRequired": "Vælg venligst både start- og slutdato",
       "error": "Fejl",
       "errorsLabel": "Fejl:",
@@ -1274,7 +1274,7 @@
       "skipped": "Sprunget over",
       "skippedLabel": "Sprunget over:",
       "status": "Status",
-      "subtitle": "Importér gaver, som din betalingsudbyder har modtaget, men som ikke blev registreret i B1",
+      "subtitle": "Importér gaver, som din betalingsudbyder har modtaget, men som ikke blev registreret i Flock & Fund",
       "title": "Importér manglende gaver",
       "totalLabel": "Total:",
       "type": "Type"
@@ -1663,7 +1663,7 @@
         "templates": "Skabeloner",
         "welcome_volunteers": {
           "heading": "Velkommen frivillige",
-          "message": "Velkommen og tak fordi du melder dig frivilligt.\n\nDownload venligst B1.Church-appen og log ind for at administrere din tidsplan. https://support.churchapps.org/docs/b1-mobile/getting-started/installing"
+          "message": "Velkommen og tak fordi du melder dig frivilligt.\n\nDownload venligst Flock & Fund-appen og log ind for at administrere din tidsplan."
         }
       },
       "unknown": "Ukendt"
@@ -1815,7 +1815,7 @@
       "reviewRequestedBody": "Tak! Vores team har fået besked og aktiverer snart gruppe-e-mail for din kirke. Du kan lukke dette vindue.",
       "reviewRequestedTitle": "Gennemgang anmodet",
       "reviewTitle": "Gruppe-e-mail kræver en hurtig gennemgang",
-      "reviewWhy": "E-mails fra B1 deler ét afsenderomdømme, så dette trin beskytter dine beskeder mod at blive markeret som spam.",
+      "reviewWhy": "E-mails fra Flock & Fund deler ét afsenderomdømme, så dette trin beskytter dine beskeder mod at blive markeret som spam.",
       "send": "Send e-mail",
       "sendCopy": "Send mig en kopi ({email})",
       "sendDefault": "Dette vil sende en e-mail til berettigede gruppemedlemmer.",
@@ -2009,7 +2009,7 @@
       "signInPromptPlaceholder": "Log ind for at se dine grupper, gaver og mere.",
       "signInPromptText": "Tekst til login-opfordring",
       "signInPromptTitle": "Login-opfordring på startskærmen",
-      "subtitle": "Konfigurer indstillinger for B1 Mobile-appen",
+      "subtitle": "Konfigurer indstillinger for Flock & Fund Mobile-appen",
       "tileLayout": "Layout",
       "tileLayoutAutoScroll": "Rullende (automatisk)",
       "tileLayoutAutoScrollList": "Rullende (automatisk) og liste",
@@ -2019,7 +2019,7 @@
       "tileLayoutList": "Liste",
       "tileLayoutScroll": "Rullende række",
       "tileLayoutTitle": "Fliser på startskærmen",
-      "title": "B1 Mobile"
+      "title": "Flock & Fund Mobile"
     },
     "checkInPage": {
       "addToGroup": "Tilføj nye gæster til gruppe",
@@ -2083,8 +2083,8 @@
       "registrationUrl": "Tilmeldingslink",
       "removePhoto": "Fjern",
       "saveToActivate": "Gem dine ændringer for at aktivere dette link.",
-      "subtitle": "Konfigurer indstillinger for B1 CheckIn-kioskappen",
-      "title": "B1 CheckIn"
+      "subtitle": "Konfigurer indstillinger for Check-in-kioskappen",
+      "title": "Check-in"
     },
     "pushNotifications": {
       "audience": "Målgruppe",
@@ -4656,7 +4656,7 @@
       "rollbackTo": "Gendan til v{version}",
       "rolledBack": "{name} gendannet til v{from} (gemt som v{version}).",
       "safeMode": "Sikker tilstand",
-      "safeModeHelp": "Sæt alle tilpasninger på pause i denne browser for at fejlfinde en side. Intet slettes, og andre medarbejdere påvirkes ikke. Du kan også tilføje ?safeMode=1 til enhver B1Admin-adresse.",
+      "safeModeHelp": "Sæt alle tilpasninger på pause i denne browser for at fejlfinde en side. Intet slettes, og andre medarbejdere påvirkes ikke. Du kan også tilføje ?safeMode=1 til enhver Flock & Fund-adresse.",
       "safeModeOn": "Sikker tilstand er slået til: pakker er sat på pause i denne browser. Slå den fra nedenfor for at se dem igen.",
       "showJson": "Vis JSON",
       "title": "Tilpasninger",
@@ -4704,7 +4704,7 @@
       "errorInvalid": "Ugyldigt format. Indtast kun domæne (f.eks. ditsite.dk eller sub.ditsite.org). Inkluder ikke http://, stier eller afsluttende skråstreger."
     },
     "domainSettingsEdit": {
-      "domMsg": "Du kan få dit B1-websted til at svare for ethvert ønsket tilpasset domæne. Indtast det tilknyttede domænenavn her, og tilføj derefter følgende post til din DNS:",
+      "domMsg": "Du kan få dit Flock & Fund-websted til at svare for ethvert ønsket tilpasset domæne. Indtast det tilknyttede domænenavn her, og tilføj derefter følgende post til din DNS:",
       "domMsg2": "Hvis din DNS-udbyder ikke tillader dig at tilføje en CNAME-post, kan du alternativt bruge en A-post:",
       "domain": "Domæne",
       "domains": "Domæner",
@@ -4889,7 +4889,7 @@
     },
     "regionSettingsEdit": {
       "dateFormat": "Datoformat",
-      "helperText": "Datoer og klokkeslæt i hele B1 følger denne regions format.",
+      "helperText": "Datoer og klokkeslæt i hele Flock & Fund følger denne regions format.",
       "phoneFormat": "Telefonnumre",
       "phoneHelperText": "Lokal gemmer numre præcis som de er indtastet (f.eks. 0701 234 5678). SMS fungerer bedst, når numrene indeholder landekoden.",
       "phoneInternational": "International (med landekode)",
@@ -4964,7 +4964,7 @@
       "helper": "Adds the legal receipt block your country requires to printed giving statements.",
       "memberYears": "Medlemmers giverhistorik",
       "memberYearsAll": "Alle år",
-      "memberYearsHelper": "Hvilke år medlemmer kan se i deres giverhistorik og udskrive opgørelser for i B1. Personalets opgørelser påvirkes ikke.",
+      "memberYearsHelper": "Hvilke år medlemmer kan se i deres giverhistorik og udskrive opgørelser for i Flock & Fund. Personalets opgørelser påvirkes ikke.",
       "memberYearsOff": "Skjult",
       "memberYearsThrough": "Til og med {}",
       "newZealand": "New Zealand",
@@ -6850,7 +6850,7 @@
       "noPerson": "Ingen person valgt",
       "noTextingProvider": "Der er ikke opsat nogen sms-udbyder. Tilføj en under Indstillinger → Sms, ellers bliver beskeder ikke sendt.",
       "note": "Note",
-      "notifyHint": "De får en e-mail og en B1-notifikation med personens navn og et link til kortet.",
+      "notifyHint": "De får en e-mail og en Flock & Fund-notifikation med personens navn og et link til kortet.",
       "notifyMessage": "Besked (valgfri)",
       "pickAssignee": "Vælg ansvarlig",
       "pickGroup": "Vælg gruppe",

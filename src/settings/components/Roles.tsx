@@ -130,7 +130,7 @@ export const AddRoleMenu: React.FC<AddRoleProps> = ({ churchId, onAddCustom }) =
       },
       {
         name: Locale.label("settings.roles.churchStaff"),
-        description: Locale.label("settings.roles.canEdit") + "B1.church," + Locale.label("settings.roles.churchDesc"),
+        description: Locale.label("settings.roles.canEdit") + "Flock & Fund," + Locale.label("settings.roles.churchDesc"),
         permissions: [
           Permissions.membershipApi.people.view,
           Permissions.membershipApi.people.edit,

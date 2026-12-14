@@ -526,8 +526,8 @@
     "all": "Alle",
     "amount": "Betrag",
     "appTheme": "App-Design",
-    "b1CheckIn": "B1 CheckIn",
-    "b1Mobile": "B1 Mobile",
+    "b1CheckIn": "Check-in",
+    "b1Mobile": "Flock & Fund Mobile",
     "back": "Zurück",
     "backTo": "Zurück zu {name}",
     "bottom": "Unten",
@@ -635,7 +635,7 @@
       "ariaSend": "Nachricht senden",
       "errorAnswer": "Darauf konnte ich keine Antwort finden.",
       "errorGeneric": "Bei der Verbindung mit Bez ist ein Fehler aufgetreten. Bitte versuche es erneut.",
-      "intro": "Hallo, ich bin Bez! Ich kann Ihnen helfen, durch B1 Admin zu navigieren. Versuchen Sie, mich zu fragen:",
+      "intro": "Hallo, ich bin Bez! Ich kann Ihnen helfen, durch Flock & Fund zu navigieren. Versuchen Sie, mich zu fragen:",
       "placeholderInput": "Stelle eine Frage...",
       "sampleCsv": "\"Wie importiere ich Mitglieder aus einer CSV-Datei?\"",
       "sampleGiving": "\"Wie richte ich Online-Spenden ein?\"",
@@ -648,7 +648,7 @@
       "composing": "Antwort wird verfasst...",
       "errorAnswer": "Darauf konnte ich keine Antwort finden.",
       "errorGeneric": "Bei der Verbindung mit dem Dokumentationsassistenten ist ein Fehler aufgetreten. Bitte versuche es erneut.",
-      "intro": "Stellen Sie eine beliebige Frage zu B1 Admin. Zum Beispiel:",
+      "intro": "Stellen Sie eine beliebige Frage zu Flock & Fund. Zum Beispiel:",
       "placeholderInput": "Stelle eine Frage...",
       "sampleCsv": "\"Wie importiere ich Mitglieder aus einer CSV-Datei?\"",
       "sampleGiving": "\"Wie richte ich Online-Spenden ein?\"",
@@ -696,7 +696,7 @@
       "ariaSend": "Nachricht senden",
       "errorAnswer": "Darauf konnte ich keine Antwort finden.",
       "errorGeneric": "Bei der Verbindung mit SuperBee ist ein Fehler aufgetreten. Bitte versuche es erneut.",
-      "intro": "Hey, Champion! Ich bin SuperBee — Ihre B1-Admin-Powerstation. Stellen Sie mir Ihre schwierigsten Fragen!",
+      "intro": "Hey, Champion! Ich bin SuperBee — Ihre Flock & Fund-Admin-Powerstation. Stellen Sie mir Ihre schwierigsten Fragen!",
       "placeholderInput": "Stelle eine Frage...",
       "sampleCsv": "\"Wie importiere ich Mitglieder aus einer CSV-Datei?\"",
       "sampleGiving": "\"Wie richte ich Online-Spenden ein?\"",
@@ -1254,7 +1254,7 @@
       "alreadyImported": "Bereits importiert",
       "alreadyImportedLabel": "Bereits importiert:",
       "clickImportMissing": "Klicken Sie auf \"Fehlende importieren\", um {count} neue Transaktion(en) zu importieren.",
-      "dateRangeDescription": "Wählen Sie den Zeitraum, in dem nach Spenden gesucht werden soll, die Ihr Zahlungsanbieter erhalten hat, die aber in B1 fehlen. Bereits erfasste Spenden werden automatisch übersprungen.",
+      "dateRangeDescription": "Wählen Sie den Zeitraum, in dem nach Spenden gesucht werden soll, die Ihr Zahlungsanbieter erhalten hat, die aber in Flock & Fund fehlen. Bereits erfasste Spenden werden automatisch übersprungen.",
       "dateRequired": "Bitte wählen Sie sowohl das Start- als auch das Enddatum aus",
       "error": "Fehler",
       "errorsLabel": "Fehler:",
@@ -1274,7 +1274,7 @@
       "skipped": "Übersprungen",
       "skippedLabel": "Übersprungen:",
       "status": "Status",
-      "subtitle": "Spenden importieren, die Ihr Zahlungsanbieter erhalten hat, die aber nicht in B1 erfasst wurden",
+      "subtitle": "Spenden importieren, die Ihr Zahlungsanbieter erhalten hat, die aber nicht in Flock & Fund erfasst wurden",
       "title": "Fehlende Spenden importieren",
       "totalLabel": "Gesamt:",
       "type": "Typ"
@@ -1663,7 +1663,7 @@
         "templates": "Vorlagen",
         "welcome_volunteers": {
           "heading": "Willkommen Freiwillige",
-          "message": "Willkommen Vielen Dank für Ihre Freiwilligenarbeit.\n\nBitte laden Sie die B1.Church-App herunter und melden Sie sich an, um Ihren Zeitplan zu verwalten. https://support.churchapps.org/docs/b1-mobile/getting-started/installing"
+          "message": "Willkommen Vielen Dank für Ihre Freiwilligenarbeit.\n\nBitte laden Sie die Flock & Fund-App herunter und melden Sie sich an, um Ihren Zeitplan zu verwalten."
         }
       },
       "unknown": "Unbekannt"
@@ -1815,7 +1815,7 @@
       "reviewRequestedBody": "Danke! Unser Team wurde benachrichtigt und wird den Gruppen-E-Mail-Versand für Ihre Kirche in Kürze aktivieren. Sie können dieses Fenster schließen.",
       "reviewRequestedTitle": "Prüfung angefordert",
       "reviewTitle": "Gruppen-E-Mail benötigt eine kurze Prüfung",
-      "reviewWhy": "E-Mails von B1 nutzen eine gemeinsame Absenderreputation. Dieser Schritt schützt Ihre Nachrichten davor, als Spam eingestuft zu werden.",
+      "reviewWhy": "E-Mails von Flock & Fund nutzen eine gemeinsame Absenderreputation. Dieser Schritt schützt Ihre Nachrichten davor, als Spam eingestuft zu werden.",
       "send": "E-Mail senden",
       "sendCopy": "Mir eine Kopie senden ({email})",
       "sendDefault": "Dies sendet eine E-Mail an berechtigte Gruppenmitglieder.",
@@ -2009,7 +2009,7 @@
       "signInPromptPlaceholder": "Melde dich an, um deine Gruppen, Spenden und mehr zu sehen.",
       "signInPromptText": "Text des Anmeldehinweises",
       "signInPromptTitle": "Anmeldehinweis auf dem Startbildschirm",
-      "subtitle": "Einstellungen für die B1 Mobile App konfigurieren",
+      "subtitle": "Einstellungen für die Flock & Fund Mobile App konfigurieren",
       "tileLayout": "Kachel-Layout",
       "tileLayoutAutoScroll": "Automatisches Scrollen",
       "tileLayoutAutoScrollList": "Liste mit automatischem Scrollen",
@@ -2019,7 +2019,7 @@
       "tileLayoutList": "Liste",
       "tileLayoutScroll": "Scroll-Ansicht",
       "tileLayoutTitle": "Layout des Startbildschirms",
-      "title": "B1 Mobile"
+      "title": "Flock & Fund Mobile"
     },
     "checkInPage": {
       "addToGroup": "Zur Gruppe hinzufügen",
@@ -2083,8 +2083,8 @@
       "registrationUrl": "Registrierungslink",
       "removePhoto": "Foto entfernen",
       "saveToActivate": "Speichern Sie Ihre Änderungen, um diesen Link zu aktivieren.",
-      "subtitle": "Einstellungen für die B1 CheckIn Kiosk-App konfigurieren",
-      "title": "B1 CheckIn"
+      "subtitle": "Einstellungen für die Check-in Kiosk-App konfigurieren",
+      "title": "Check-in"
     },
     "pushNotifications": {
       "audience": "Zielgruppe",
@@ -4656,7 +4656,7 @@
       "rollbackTo": "Auf v{version} zurücksetzen",
       "rolledBack": "{name} auf v{from} zurückgesetzt (gespeichert als v{version}).",
       "safeMode": "Abgesicherter Modus",
-      "safeModeHelp": "Pausieren Sie alle Anpassungen in diesem Browser, um Probleme auf einer Seite zu untersuchen. Nichts wird gelöscht, und andere Mitarbeiter sind nicht betroffen. Sie können auch ?safeMode=1 an jede B1Admin-Adresse anhängen.",
+      "safeModeHelp": "Pausieren Sie alle Anpassungen in diesem Browser, um Probleme auf einer Seite zu untersuchen. Nichts wird gelöscht, und andere Mitarbeiter sind nicht betroffen. Sie können auch ?safeMode=1 an jede Flock & Fund-Adresse anhängen.",
       "safeModeOn": "Der abgesicherte Modus ist aktiv: Pakete sind in diesem Browser pausiert. Schalten Sie ihn unten aus, um sie wieder zu sehen.",
       "showJson": "JSON anzeigen",
       "title": "Anpassungen",
@@ -4704,7 +4704,7 @@
       "errorInvalid": "Ungültiges Format. Geben Sie nur die Domain ein (z.B. ihreseite.de oder sub.ihreseite.org). Kein http://, Pfade oder Schrägstriche."
     },
     "domainSettingsEdit": {
-      "domMsg": "Sie können Ihre B1-Website so einrichten, dass sie für jede gewünschte benutzerdefinierte Domain antwortet. Geben Sie hier den zugehörigen Domainnamen ein und fügen Sie dann den folgenden Eintrag zu Ihrem DNS hinzu:",
+      "domMsg": "Sie können Ihre Flock & Fund-Website so einrichten, dass sie für jede gewünschte benutzerdefinierte Domain antwortet. Geben Sie hier den zugehörigen Domainnamen ein und fügen Sie dann den folgenden Eintrag zu Ihrem DNS hinzu:",
       "domMsg2": "Wenn Ihr DNS-Anbieter Ihnen nicht erlaubt, einen CNAME-Eintrag hinzuzufügen, können Sie alternativ einen A-Eintrag verwenden:",
       "domain": "Domain",
       "domains": "Domains",
@@ -4889,7 +4889,7 @@
     },
     "regionSettingsEdit": {
       "dateFormat": "Datumsformat",
-      "helperText": "Datums- und Zeitangaben in ganz B1 folgen dem Format dieser Region.",
+      "helperText": "Datums- und Zeitangaben in ganz Flock & Fund folgen dem Format dieser Region.",
       "phoneFormat": "Telefonnummern",
       "phoneHelperText": "Lokal speichert Nummern genau so, wie sie eingegeben wurden (z. B. 0701 234 5678). SMS funktionieren am besten, wenn die Nummern die Ländervorwahl enthalten.",
       "phoneInternational": "International (mit Ländervorwahl)",
@@ -6225,7 +6225,7 @@
       "empty": "Keine weiteren Webseiten.",
       "name": "Name",
       "subDomain": "Subdomain",
-      "subDomainHint": "Nur Kleinbuchstaben und Zahlen. Wird zu {subdomain}.b1.church",
+      "subDomainHint": "Nur Kleinbuchstaben und Zahlen. Wird zu {subdomain}.flockandfund.com",
       "title": "Webseiten"
     },
     "socialIconsEdit": {

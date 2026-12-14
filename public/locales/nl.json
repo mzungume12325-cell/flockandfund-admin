@@ -20,7 +20,7 @@
       "promptAccess": "Wilt u de volgende gegevens van {churchName} in de bovenstaande applicatie openen?",
       "returnTo": "Nadat u een keuze hebt gemaakt, wordt u teruggestuurd naar {host}.",
       "scopes": {
-        "all": "Alles waartoe uw B1-account toegang heeft",
+        "all": "Alles waartoe uw Flock & Fund-account toegang heeft",
         "attendance_read": "Aanwezigheid bekijken",
         "attendance_write": "Aanwezigheid en incheckacties registreren",
         "content_read": "Inschrijvingen bekijken",
@@ -42,7 +42,7 @@
         "workflows_read": "Workflows en taken bekijken",
         "workflows_write": "Workflows uitvoeren en bewerken, die e-mails en sms'jes kunnen verzenden"
       },
-      "selfRegisteredNote": "Deze app heeft zichzelf bij B1 geregistreerd. Hij kan nooit meer dan uw eigen B1-account, en u kunt hem op elk moment loskoppelen via Instellingen › Ontwikkelaar › Verbonden apps."
+      "selfRegisteredNote": "Deze app heeft zichzelf bij Flock & Fund geregistreerd. Hij kan nooit meer dan uw eigen Flock & Fund-account, en u kunt hem op elk moment loskoppelen via Instellingen › Ontwikkelaar › Verbonden apps."
     }
   },
   "attendance": {
@@ -526,8 +526,8 @@
     "all": "Alle",
     "amount": "Bedrag",
     "appTheme": "App-thema",
-    "b1CheckIn": "B1 CheckIn",
-    "b1Mobile": "B1 Mobile",
+    "b1CheckIn": "Check-in",
+    "b1Mobile": "Flock & Fund Mobile",
     "back": "Terug",
     "backTo": "Terug naar {name}",
     "bottom": "Onder",
@@ -635,7 +635,7 @@
       "ariaSend": "Bericht verzenden",
       "errorAnswer": "Ik kon daar geen antwoord op vinden.",
       "errorGeneric": "Er ging iets mis bij het bereiken van Bez. Probeer het opnieuw.",
-      "intro": "Hoi, ik ben Bez! Ik kan je helpen B1 Admin te navigeren. Probeer me te vragen:",
+      "intro": "Hoi, ik ben Bez! Ik kan je helpen Flock & Fund te navigeren. Probeer me te vragen:",
       "placeholderInput": "Stel een vraag...",
       "sampleCsv": "\"Hoe importeer ik leden uit een CSV?\"",
       "sampleGiving": "\"Hoe stel ik online geven in?\"",
@@ -648,7 +648,7 @@
       "composing": "Antwoord opstellen...",
       "errorAnswer": "Ik kon daar geen antwoord op vinden.",
       "errorGeneric": "Er ging iets mis bij het bereiken van de documentatie-assistent. Probeer het opnieuw.",
-      "intro": "Stel een vraag over B1 Admin. Bijvoorbeeld:",
+      "intro": "Stel een vraag over Flock & Fund. Bijvoorbeeld:",
       "placeholderInput": "Stel een vraag...",
       "sampleCsv": "\"Hoe importeer ik leden uit een CSV?\"",
       "sampleGiving": "\"Hoe stel ik online geven in?\"",
@@ -696,7 +696,7 @@
       "ariaSend": "Bericht verzenden",
       "errorAnswer": "Ik kon daar geen antwoord op vinden.",
       "errorGeneric": "Er ging iets mis bij het bereiken van SuperBee. Probeer het opnieuw.",
-      "intro": "Hé kampioen! Ik ben SuperBee — jouw B1 Admin krachtpatser. Stel me je moeilijkste vragen!",
+      "intro": "Hé kampioen! Ik ben SuperBee — jouw Flock & Fund krachtpatser. Stel me je moeilijkste vragen!",
       "placeholderInput": "Stel een vraag...",
       "sampleCsv": "\"Hoe importeer ik leden uit een CSV?\"",
       "sampleGiving": "\"Hoe stel ik online geven in?\"",
@@ -1254,7 +1254,7 @@
       "alreadyImported": "Al geïmporteerd",
       "alreadyImportedLabel": "Al geïmporteerd:",
       "clickImportMissing": "Klik op \"Ontbrekende importeren\" om {count} nieuwe transactie(s) te importeren.",
-      "dateRangeDescription": "Kies de periode waarin gecontroleerd wordt op giften die je betalingsgateway heeft ontvangen maar die in B1 ontbreken. Giften die al zijn vastgelegd, worden automatisch overgeslagen.",
+      "dateRangeDescription": "Kies de periode waarin gecontroleerd wordt op giften die je betalingsgateway heeft ontvangen maar die in Flock & Fund ontbreken. Giften die al zijn vastgelegd, worden automatisch overgeslagen.",
       "dateRequired": "Selecteer zowel begin- als einddatum",
       "error": "Fout",
       "errorsLabel": "Fouten:",
@@ -1274,7 +1274,7 @@
       "skipped": "Overgeslagen",
       "skippedLabel": "Overgeslagen:",
       "status": "Status",
-      "subtitle": "Importeer giften die je betalingsgateway heeft ontvangen maar die niet in B1 zijn vastgelegd",
+      "subtitle": "Importeer giften die je betalingsgateway heeft ontvangen maar die niet in Flock & Fund zijn vastgelegd",
       "title": "Ontbrekende giften importeren",
       "totalLabel": "Totaal:",
       "type": "Type"
@@ -1663,7 +1663,7 @@
         "templates": "Sjablonen",
         "welcome_volunteers": {
           "heading": "Welkom vrijwilligers",
-          "message": "Welkom en bedankt voor uw vrijwilligerswerk.\n\nDownload de B1.Church-app en log in om uw rooster te beheren. https://support.churchapps.org/docs/b1-mobile/getting-started/installing"
+          "message": "Welkom en bedankt voor uw vrijwilligerswerk.\n\nDownload de Flock & Fund-app en log in om uw rooster te beheren."
         }
       },
       "unknown": "Onbekend"
@@ -1815,7 +1815,7 @@
       "reviewRequestedBody": "Bedankt! Ons team is op de hoogte gebracht en schakelt groeps-e-mail binnenkort in voor uw kerk. U kunt dit venster sluiten.",
       "reviewRequestedTitle": "Beoordeling aangevraagd",
       "reviewTitle": "Groeps-e-mail heeft een korte beoordeling nodig",
-      "reviewWhy": "E-mails van B1 delen één verzendreputatie, dus deze stap voorkomt dat uw berichten als spam worden gemarkeerd.",
+      "reviewWhy": "E-mails van Flock & Fund delen één verzendreputatie, dus deze stap voorkomt dat uw berichten als spam worden gemarkeerd.",
       "send": "E-mail verzenden",
       "sendCopy": "Stuur mij een kopie ({email})",
       "sendDefault": "Dit verstuurt een e-mail naar in aanmerking komende groepsleden.",
@@ -2009,7 +2009,7 @@
       "signInPromptPlaceholder": "Meld je aan om je groepen, giften en meer te zien.",
       "signInPromptText": "Tekst van aanmeldmelding",
       "signInPromptTitle": "Aanmeldmelding op startscherm",
-      "subtitle": "Configureer instellingen voor de B1 Mobile-app",
+      "subtitle": "Configureer instellingen voor de Flock & Fund Mobile-app",
       "tileLayout": "Indeling",
       "tileLayoutAutoScroll": "Scrollend (automatisch)",
       "tileLayoutAutoScrollList": "Scrollend (automatisch) en lijst",
@@ -2019,7 +2019,7 @@
       "tileLayoutList": "Lijst",
       "tileLayoutScroll": "Scrollende rij",
       "tileLayoutTitle": "Tegels op startscherm",
-      "title": "B1 Mobile"
+      "title": "Flock & Fund Mobile"
     },
     "checkInPage": {
       "addToGroup": "Nieuwe gasten aan groep toevoegen",
@@ -2083,8 +2083,8 @@
       "registrationUrl": "Registratielink",
       "removePhoto": "Verwijderen",
       "saveToActivate": "Sla uw wijzigingen op om deze link te activeren.",
-      "subtitle": "Configureer instellingen voor de B1 CheckIn kioskapp",
-      "title": "B1 CheckIn"
+      "subtitle": "Configureer instellingen voor de Check-in kioskapp",
+      "title": "Check-in"
     },
     "pushNotifications": {
       "audience": "Ontvangers",
@@ -4656,7 +4656,7 @@
       "rollbackTo": "Terugdraaien naar v{version}",
       "rolledBack": "{name} hersteld naar v{from} (opgeslagen als v{version}).",
       "safeMode": "Veilige modus",
-      "safeModeHelp": "Pauzeer alle aanpassingen in deze browser om een scherm te onderzoeken. Er wordt niets verwijderd en andere medewerkers merken er niets van. Je kunt ook ?safeMode=1 toevoegen aan elk B1Admin-adres.",
+      "safeModeHelp": "Pauzeer alle aanpassingen in deze browser om een scherm te onderzoeken. Er wordt niets verwijderd en andere medewerkers merken er niets van. Je kunt ook ?safeMode=1 toevoegen aan elk Flock & Fund-adres.",
       "safeModeOn": "Veilige modus staat aan: pakketten zijn gepauzeerd in deze browser. Zet hem hieronder uit om ze weer te zien.",
       "showJson": "JSON tonen",
       "title": "Aanpassingen",
@@ -4704,7 +4704,7 @@
       "errorInvalid": "Ongeldig formaat. Voer alleen domein in (bijv. uwsite.nl of sub.uwsite.org). Neem geen http://, paden of slashes aan het einde op."
     },
     "domainSettingsEdit": {
-      "domMsg": "U kunt uw B1-website laten reageren op elk gewenst aangepast domein. Voer de bijbehorende domeinnaam in en voeg de volgende record toe aan uw DNS:",
+      "domMsg": "U kunt uw Flock & Fund-website laten reageren op elk gewenst aangepast domein. Voer de bijbehorende domeinnaam in en voeg de volgende record toe aan uw DNS:",
       "domMsg2": "Als uw DNS-provider u geen CNAME-record laat toevoegen, kunt u in plaats daarvan een A-record gebruiken:",
       "domain": "Domein",
       "domains": "Domeinen",
@@ -4889,7 +4889,7 @@
     },
     "regionSettingsEdit": {
       "dateFormat": "Datumnotatie",
-      "helperText": "Datums en tijden in heel B1 volgen de notatie van deze regio.",
+      "helperText": "Datums en tijden in heel Flock & Fund volgen de notatie van deze regio.",
       "phoneFormat": "Telefoonnummers",
       "phoneHelperText": "Lokaal slaat nummers precies op zoals ingevoerd (zoals 0701 234 5678). Sms'en werkt het best als nummers de landcode bevatten.",
       "phoneInternational": "Internationaal (met landcode)",
@@ -4964,7 +4964,7 @@
       "helper": "Adds the legal receipt block your country requires to printed giving statements.",
       "memberYears": "Giftengeschiedenis voor leden",
       "memberYearsAll": "Alle jaren",
-      "memberYearsHelper": "Welke jaren leden in hun giftengeschiedenis kunnen zien en waarvoor ze in B1 overzichten kunnen afdrukken. Overzichten door medewerkers worden niet beïnvloed.",
+      "memberYearsHelper": "Welke jaren leden in hun giftengeschiedenis kunnen zien en waarvoor ze in Flock & Fund overzichten kunnen afdrukken. Overzichten door medewerkers worden niet beïnvloed.",
       "memberYearsOff": "Verborgen",
       "memberYearsThrough": "Tot en met {}",
       "newZealand": "New Zealand",
@@ -6850,7 +6850,7 @@
       "noPerson": "Geen persoon geselecteerd",
       "noTextingProvider": "Er is geen sms-provider ingesteld. Voeg er een toe via Instellingen → Sms, anders worden berichten niet verzonden.",
       "note": "Notitie",
-      "notifyHint": "Zij ontvangen een e-mail en een B1-melding met de naam van de persoon en een link naar de kaart.",
+      "notifyHint": "Zij ontvangen een e-mail en een Flock & Fund-melding met de naam van de persoon en een link naar de kaart.",
       "notifyMessage": "Bericht (optioneel)",
       "pickAssignee": "Kies toegewezen persoon",
       "pickGroup": "Kies groep",

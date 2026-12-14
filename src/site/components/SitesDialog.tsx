@@ -5,6 +5,7 @@ import DeleteOutlineIcon from "@mui/icons-material/DeleteOutline";
 import { AppIconButton } from "../../components/ui/AppIconButton";
 import { useConfirmDelete } from "../../hooks";
 import type { SiteInterface } from "../../helpers";
+import { EnvironmentHelper } from "../../helpers/EnvironmentHelper";
 
 type Props = {
   open: boolean;
@@ -58,7 +59,7 @@ export function SitesDialog(props: Props) {
             <Box key={s.id} sx={{ display: "flex", alignItems: "center", justifyContent: "space-between", border: "1px solid", borderColor: "divider", borderRadius: "var(--b1-radius-control)", px: 2, py: 1 }}>
               <Box>
                 <Typography variant="body1" sx={{ fontWeight: 600 }}>{s.name}</Typography>
-                <Typography variant="body2" color="text.secondary">{s.subDomain}.b1.church</Typography>
+                <Typography variant="body2" color="text.secondary">{EnvironmentHelper.siteHost(s.subDomain)}</Typography>
               </Box>
               <AppIconButton label={Locale.label("common.delete")} icon={<DeleteOutlineIcon />} intent="remove" onClick={() => handleDelete(s)} data-testid={`delete-site-${s.subDomain}`} />
             </Box>

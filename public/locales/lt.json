@@ -20,7 +20,7 @@
       "promptAccess": "Ar norite pasiekti šiuos {churchName} duomenis aukščiau esančioje programoje?",
       "returnTo": "Pasirinkus būsite grąžinti į {host}.",
       "scopes": {
-        "all": "Viskas, kas pasiekiama jūsų B1 paskyrai",
+        "all": "Viskas, kas pasiekiama jūsų Flock & Fund paskyrai",
         "attendance_read": "Peržiūrėti lankomumą",
         "attendance_write": "Žymėti lankomumą ir registracijas",
         "content_read": "Peržiūrėti registracijas",
@@ -42,7 +42,7 @@
         "workflows_read": "Peržiūrėti darbo eigas ir užduotis",
         "workflows_write": "Vykdyti ir redaguoti darbo eigas, kurios gali siųsti el. laiškus ir SMS"
       },
-      "selfRegisteredNote": "Ši programėlė užsiregistravo B1 pati. Ji niekada negali padaryti daugiau nei jūsų pačių B1 paskyra, o atjungti ją galite bet kada skiltyje Nustatymai › Kūrėjas › Prijungtos programėlės."
+      "selfRegisteredNote": "Ši programėlė užsiregistravo Flock & Fund pati. Ji niekada negali padaryti daugiau nei jūsų pačių Flock & Fund paskyra, o atjungti ją galite bet kada skiltyje Nustatymai › Kūrėjas › Prijungtos programėlės."
     }
   },
   "attendance": {
@@ -526,8 +526,8 @@
     "all": "Visi",
     "amount": "Amount",
     "appTheme": "App Theme",
-    "b1CheckIn": "B1 CheckIn",
-    "b1Mobile": "B1 Mobile",
+    "b1CheckIn": "Check-in",
+    "b1Mobile": "Flock & Fund Mobile",
     "back": "Back",
     "backTo": "Atgal į {name}",
     "bottom": "Bottom",
@@ -635,7 +635,7 @@
       "ariaSend": "Siųsti žinutę",
       "errorAnswer": "Nepavyko rasti atsakymo į šį klausimą.",
       "errorGeneric": "Jungiantis prie Bez įvyko klaida. Bandykite dar kartą.",
-      "intro": "Sveiki, aš Bez! Galiu padėti naršyti B1 Admin. Pabandykite paklausti:",
+      "intro": "Sveiki, aš Bez! Galiu padėti naršyti Flock & Fund. Pabandykite paklausti:",
       "placeholderInput": "Užduokite klausimą...",
       "sampleCsv": "„Kaip importuoti narius iš CSV?\"",
       "sampleGiving": "„Kaip nustatyti aukojimą internetu?\"",
@@ -648,7 +648,7 @@
       "composing": "Rengiamas atsakymas...",
       "errorAnswer": "Nepavyko rasti atsakymo į šį klausimą.",
       "errorGeneric": "Jungiantis prie dokumentacijos asistento įvyko klaida. Bandykite dar kartą.",
-      "intro": "Užduokite klausimą apie B1 Admin. Pavyzdžiui:",
+      "intro": "Užduokite klausimą apie Flock & Fund. Pavyzdžiui:",
       "placeholderInput": "Užduokite klausimą...",
       "sampleCsv": "„Kaip importuoti narius iš CSV?\"",
       "sampleGiving": "„Kaip nustatyti aukojimą internetu?\"",
@@ -696,7 +696,7 @@
       "ariaSend": "Siųsti žinutę",
       "errorAnswer": "Nepavyko rasti atsakymo į šį klausimą.",
       "errorGeneric": "Jungiantis prie SuperBee įvyko klaida. Bandykite dar kartą.",
-      "intro": "Sveikas, čempione! Aš SuperBee — jūsų B1 Admin galiūnas. Užduokite man sudėtingiausius klausimus!",
+      "intro": "Sveikas, čempione! Aš SuperBee — jūsų Flock & Fund galiūnas. Užduokite man sudėtingiausius klausimus!",
       "placeholderInput": "Užduokite klausimą...",
       "sampleCsv": "„Kaip importuoti narius iš CSV?\"",
       "sampleGiving": "„Kaip nustatyti aukojimą internetu?\"",
@@ -1254,7 +1254,7 @@
       "alreadyImported": "Jau importuota",
       "alreadyImportedLabel": "Jau importuota:",
       "clickImportMissing": "Spustelėkite „Importuoti trūkstamas\", kad importuotumėte {count} naujų operacijų.",
-      "dateRangeDescription": "Pasirinkite laikotarpį, kuriame tikrinti aukas, kurias gavo jūsų mokėjimų tinklų sąsaja, bet kurių trūksta B1. Jau užregistruotos aukos praleidžiamos automatiškai.",
+      "dateRangeDescription": "Pasirinkite laikotarpį, kuriame tikrinti aukas, kurias gavo jūsų mokėjimų tinklų sąsaja, bet kurių trūksta Flock & Fund. Jau užregistruotos aukos praleidžiamos automatiškai.",
       "dateRequired": "Pasirinkite ir pradžios, ir pabaigos datas",
       "error": "Klaida",
       "errorsLabel": "Klaidos:",
@@ -1274,7 +1274,7 @@
       "skipped": "Praleista",
       "skippedLabel": "Praleista:",
       "status": "Būsena",
-      "subtitle": "Importuokite aukas, kurias gavo jūsų mokėjimų tinklų sąsaja, bet kurios nebuvo užregistruotos B1",
+      "subtitle": "Importuokite aukas, kurias gavo jūsų mokėjimų tinklų sąsaja, bet kurios nebuvo užregistruotos Flock & Fund",
       "title": "Importuoti trūkstamas aukas",
       "totalLabel": "Iš viso:",
       "type": "Tipas"
@@ -1663,7 +1663,7 @@
         "templates": "Templates",
         "welcome_volunteers": {
           "heading": "Welcome Volunteers",
-          "message": "Welcome Thank you for volunteering.\n\nPlease download the B1.Church app and login to manage your schedule. https://support.churchapps.org/docs/b1-mobile/getting-started/installing"
+          "message": "Welcome Thank you for volunteering.\n\nPlease download the Flock & Fund app and login to manage your schedule."
         }
       },
       "unknown": "Nežinoma"
@@ -1815,7 +1815,7 @@
       "reviewRequestedBody": "Ačiū! Mūsų komanda informuota ir netrukus įjungs grupinį el. paštą jūsų bažnyčiai. Galite uždaryti šį langą.",
       "reviewRequestedTitle": "Peržiūra paprašyta",
       "reviewTitle": "Grupiniam el. paštui reikia trumpos peržiūros",
-      "reviewWhy": "B1 laiškai turi bendrą siuntėjo reputaciją, todėl šis žingsnis apsaugo jūsų laiškus nuo pažymėjimo šlamštu.",
+      "reviewWhy": "Flock & Fund laiškai turi bendrą siuntėjo reputaciją, todėl šis žingsnis apsaugo jūsų laiškus nuo pažymėjimo šlamštu.",
       "send": "Siųsti el. laišką",
       "sendCopy": "Siųsti man kopiją ({email})",
       "sendDefault": "Tai išsiųs el. laišką tinkamiems grupės nariams.",
@@ -2009,7 +2009,7 @@
       "signInPromptPlaceholder": "Prisijunkite, kad matytumėte savo grupes, aukas ir daugiau.",
       "signInPromptText": "Prisijungimo raginimo tekstas",
       "signInPromptTitle": "Prisijungimo raginimas pagrindiniame ekrane",
-      "subtitle": "Configure settings for the B1 Mobile app",
+      "subtitle": "Configure settings for the Flock & Fund Mobile app",
       "tileLayout": "Išdėstymas",
       "tileLayoutAutoScroll": "Slinkimas (automatinis)",
       "tileLayoutAutoScrollList": "Slinkimas (automatinis) ir sąrašas",
@@ -2019,7 +2019,7 @@
       "tileLayoutList": "Sąrašas",
       "tileLayoutScroll": "Slenkanti eilutė",
       "tileLayoutTitle": "Pradžios ekrano plytelės",
-      "title": "B1 Mobile"
+      "title": "Flock & Fund Mobile"
     },
     "checkInPage": {
       "addToGroup": "Pridėti naujus svečius į grupę",
@@ -2083,8 +2083,8 @@
       "registrationUrl": "Registracijos nuoroda",
       "removePhoto": "Pašalinti",
       "saveToActivate": "Išsaugokite pakeitimus, kad suaktyvintumėte šią nuorodą.",
-      "subtitle": "Configure settings for the B1 CheckIn kiosk app",
-      "title": "B1 CheckIn"
+      "subtitle": "Configure settings for the Check-in kiosk app",
+      "title": "Check-in"
     },
     "pushNotifications": {
       "audience": "Auditorija",
@@ -4656,7 +4656,7 @@
       "rollbackTo": "Atkurti v{version}",
       "rolledBack": "{name} atkurta į v{from} (išsaugota kaip v{version}).",
       "safeMode": "Saugusis režimas",
-      "safeModeHelp": "Sustabdykite visus pritaikymus šioje naršyklėje, kad galėtumėte ištirti ekrano problemą. Niekas nepanaikinama, o kitiems darbuotojams tai neturi įtakos. Taip pat galite pridėti ?safeMode=1 prie bet kurio B1Admin adreso.",
+      "safeModeHelp": "Sustabdykite visus pritaikymus šioje naršyklėje, kad galėtumėte ištirti ekrano problemą. Niekas nepanaikinama, o kitiems darbuotojams tai neturi įtakos. Taip pat galite pridėti ?safeMode=1 prie bet kurio Flock & Fund adreso.",
       "safeModeOn": "Saugusis režimas įjungtas: paketai šioje naršyklėje sustabdyti. Išjunkite jį žemiau, kad vėl juos matytumėte.",
       "showJson": "Rodyti JSON",
       "title": "Pritaikymai",
@@ -4704,7 +4704,7 @@
       "errorInvalid": "Invalid format. Enter domain only (e.g., yoursite.com or sub.yoursite.org). Do not include http://, paths, or trailing slashes."
     },
     "domainSettingsEdit": {
-      "domMsg": "You can make your B1 website answer for any custom domain you wish.  Enter the associated domain name here and then add the following record to your DNS:",
+      "domMsg": "You can make your Flock & Fund website answer for any custom domain you wish.  Enter the associated domain name here and then add the following record to your DNS:",
       "domMsg2": "If your DNS provider will not allow you to add a CNAME record you can alternatively use an A record:",
       "domain": "Domain",
       "domains": "Domains",
@@ -4889,7 +4889,7 @@
     },
     "regionSettingsEdit": {
       "dateFormat": "Datos formatas",
-      "helperText": "Datos ir laikas visoje B1 sistemoje rodomi šio regiono formatu.",
+      "helperText": "Datos ir laikas visoje Flock & Fund sistemoje rodomi šio regiono formatu.",
       "phoneFormat": "Telefono numeriai",
       "phoneHelperText": "Vietinis formatas išsaugo numerius tiksliai taip, kaip įvesti (pvz., 0701 234 5678). SMS žinutės veikia geriausiai, kai numeriuose nurodytas šalies kodas.",
       "phoneInternational": "Tarptautinis (su šalies kodu)",
@@ -4964,7 +4964,7 @@
       "helper": "Adds the legal receipt block your country requires to printed giving statements.",
       "memberYears": "Narių aukojimo istorija",
       "memberYearsAll": "Visi metai",
-      "memberYearsHelper": "Kuriuos metus nariai gali matyti savo aukojimo istorijoje ir už kuriuos gali spausdinti išrašus B1. Darbuotojų išrašams tai įtakos neturi.",
+      "memberYearsHelper": "Kuriuos metus nariai gali matyti savo aukojimo istorijoje ir už kuriuos gali spausdinti išrašus Flock & Fund. Darbuotojų išrašams tai įtakos neturi.",
       "memberYearsOff": "Paslėpta",
       "memberYearsThrough": "Iki {}",
       "newZealand": "New Zealand",
@@ -6850,7 +6850,7 @@
       "noPerson": "Asmuo nepasirinktas",
       "noTextingProvider": "Nenustatytas SMS paslaugų teikėjas. Pridėkite jį skiltyje Nustatymai → SMS, kitaip žinutės nebus išsiųstos.",
       "note": "Pastaba",
-      "notifyHint": "Jie gauna el. laišką ir B1 pranešimą su asmens vardu ir nuoroda į kortelę.",
+      "notifyHint": "Jie gauna el. laišką ir Flock & Fund pranešimą su asmens vardu ir nuoroda į kortelę.",
       "notifyMessage": "Žinutė (neprivaloma)",
       "pickAssignee": "Pasirinkti vykdytoją",
       "pickGroup": "Pasirinkti grupę",

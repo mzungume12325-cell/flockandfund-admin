@@ -20,7 +20,7 @@
       "promptAccess": "Ingabe ungatsandza kungena kulemininingwane lelandzelako kusuka ku-{churchName} kulolusetjentiswa lolungenhla?",
       "returnTo": "Nawucedza kukhetsa, utawubuyiselwa ku-{host}.",
       "scopes": {
-        "all": "Konkhe i-akhawunti yakho ye-B1 lengakufinyelela",
+        "all": "Konkhe i-akhawunti yakho ye-Flock & Fund lengakufinyelela",
         "attendance_read": "Buka bukhona",
         "attendance_write": "Bhala bukhona nekungena",
         "content_read": "Buka kubhaliswa",
@@ -42,7 +42,7 @@
         "workflows_read": "Buka tinchubo temsebenti nemisebenti",
         "workflows_write": "Sebentisa uphindze uhlele tinchubo temsebenti, letingatfumela ema-imeyili nemilayeto"
       },
-      "selfRegisteredNote": "Lolu hlelo lutibhalise lona ku-B1. Angeke lwenta lokwengetiwe kunaloko i-akhawunti yakho ye-B1 lengakwenta, futsi ungaluncamula noma nini ku-Settings › Developer › Connected Apps."
+      "selfRegisteredNote": "Lolu hlelo lutibhalise lona ku-Flock & Fund. Angeke lwenta lokwengetiwe kunaloko i-akhawunti yakho ye-Flock & Fund lengakwenta, futsi ungaluncamula noma nini ku-Settings › Developer › Connected Apps."
     }
   },
   "attendance": {
@@ -521,8 +521,8 @@
     "all": "Konkhe",
     "amount": "Inani",
     "appTheme": "Sitayela Se-App",
-    "b1CheckIn": "B1 CheckIn",
-    "b1Mobile": "B1 Mobile",
+    "b1CheckIn": "Check-in",
+    "b1Mobile": "Flock & Fund Mobile",
     "back": "Emuva",
     "backTo": "Buyela ku-{name}",
     "bottom": "Ngaphansi",
@@ -630,7 +630,7 @@
       "ariaSend": "Tfumela umlayeto",
       "errorAnswer": "Angikhonanga kutfola imphendvulo yaloko.",
       "errorGeneric": "Kukhona lokungahambanga kahle ekufinyeleleni ku-Bez. Sicela uzame futsi.",
-      "intro": "Sawubona, ngingu-Bez! Ngingakusita kuhamba ku-B1 Admin. Zama kungibuta:",
+      "intro": "Sawubona, ngingu-Bez! Ngingakusita kuhamba ku-Flock & Fund. Zama kungibuta:",
       "placeholderInput": "Buta umbuto...",
       "sampleCsv": "\"Ngingawangenisa njani emalunga kusuka ku-CSV?\"",
       "sampleGiving": "\"Ngingakusetha njani kunikela nge-inthanethi?\"",
@@ -643,7 +643,7 @@
       "composing": "Kubhalwa imphendvulo...",
       "errorAnswer": "Angikhonanga kutfola imphendvulo yaloko.",
       "errorGeneric": "Kukhona lokungahambanga kahle ekufinyeleleni kumsiti wemibhalo. Sicela uzame futsi.",
-      "intro": "Buta nawuphi umbuto mayelana ne-B1 Admin. Sibonelo:",
+      "intro": "Buta nawuphi umbuto mayelana ne-Flock & Fund. Sibonelo:",
       "placeholderInput": "Buta umbuto...",
       "sampleCsv": "\"Ngingawangenisa njani emalunga kusuka ku-CSV?\"",
       "sampleGiving": "\"Ngingakusetha njani kunikela nge-inthanethi?\"",
@@ -691,7 +691,7 @@
       "ariaSend": "Tfumela umlayeto",
       "errorAnswer": "Angikhonanga kutfola imphendvulo yaloko.",
       "errorGeneric": "Kukhona lokungahambanga kahle ekufinyeleleni ku-SuperBee. Sicela uzame futsi.",
-      "intro": "Heyi wena, chempion! Ngingu-SuperBee — emandla akho e-B1 Admin. Ngiphe imibuto yakho lenzima kakhulu!",
+      "intro": "Heyi wena, chempion! Ngingu-SuperBee — emandla akho e-Flock & Fund. Ngiphe imibuto yakho lenzima kakhulu!",
       "placeholderInput": "Buta umbuto...",
       "sampleCsv": "\"Ngingawangenisa njani emalunga kusuka ku-CSV?\"",
       "sampleGiving": "\"Ngingakusetha njani kunikela nge-inthanethi?\"",
@@ -1644,7 +1644,7 @@
         "templates": "Tifanekiso",
         "welcome_volunteers": {
           "heading": "Emukela Emavolontiya",
-          "message": "Wemukelekile Siyabonga ngekutivolontiya.\n\nNgicela lulande luhlelo lwe-B1.Church bese ungena kute uphatse shedula yakho. https://support.churchapps.org/docs/b1-mobile/getting-started/installing"
+          "message": "Wemukelekile Siyabonga ngekutivolontiya.\n\nNgicela lulande luhlelo lwe-Flock & Fund bese ungena kute uphatse shedula yakho."
         }
       },
       "unknown": "Akwatiwa"
@@ -1796,7 +1796,7 @@
       "reviewRequestedBody": "Siyabonga! Licembu letfu selatisiwe futsi litayivula masinyane i-imeyili yelicembu yelibandla lakho. Ungalivala leliwindi.",
       "reviewRequestedTitle": "Kubuketwa kuceliwe",
       "reviewTitle": "I-imeyili yelicembu idzinga kubuketwa lokusheshako",
-      "reviewWhy": "Ema-imeyili lavela ku-B1 abelana ngelidvumela linye lekutfumela, ngako lesinyatselo sivikela imilayeto yakho kutsi ingabhalwa njenge-spam.",
+      "reviewWhy": "Ema-imeyili lavela ku-Flock & Fund abelana ngelidvumela linye lekutfumela, ngako lesinyatselo sivikela imilayeto yakho kutsi ingabhalwa njenge-spam.",
       "send": "Tfumela I-imeyili",
       "sendCopy": "Ngitfumelele likhophi ({email})",
       "sendDefault": "Loku kutawutfumela i-imeyili kumalunga elicembu lafanelekile.",
@@ -1989,7 +1989,7 @@
       "signInPromptPlaceholder": "Ngena kute ubone emacembu akho, kunikela kwakho, nalokunye.",
       "signInPromptText": "Umbhalo wesikhutsato sekungena",
       "signInPromptTitle": "Sikhutsato sekungena sesikrini sasekhaya",
-      "subtitle": "Hlela tilungiselelo te-app ye-B1 Mobile",
+      "subtitle": "Hlela tilungiselelo te-app ye-Flock & Fund Mobile",
       "tileLayout": "Umumo",
       "tileLayoutAutoScroll": "Kuskrola (ngekwayo)",
       "tileLayoutAutoScrollList": "Kuskrola (ngekwayo) neluhlu",
@@ -1999,7 +1999,7 @@
       "tileLayoutList": "Luhlu",
       "tileLayoutScroll": "Umugca loskrolako",
       "tileLayoutTitle": "Emathayili esikrini sasekhaya",
-      "title": "B1 Mobile"
+      "title": "Flock & Fund Mobile"
     },
     "checkInPage": {
       "addToGroup": "Faka tivakashi letinsha elicenjini",
@@ -2063,8 +2063,8 @@
       "registrationUrl": "Sixhumanisi Sekubhalisa",
       "removePhoto": "Susa",
       "saveToActivate": "Gcina lushintjo lwakho kute kusebentiswe lesixhumanisi.",
-      "subtitle": "Hlela tilungiselelo te-app yekhiyosk ye-B1 CheckIn",
-      "title": "B1 CheckIn"
+      "subtitle": "Hlela tilungiselelo te-app yekhiyosk ye-Check-in",
+      "title": "Check-in"
     },
     "pushNotifications": {
       "audience": "Labalalele",
@@ -4656,7 +4656,7 @@
       "errorInvalid": "Simo lesingakalungi. Faka idomeni kuphela (sib., yoursite.com nome sub.yoursite.org). Ungafaki http://, tindlela, nome tigaba letigcina ngeslashi."
     },
     "domainSettingsEdit": {
-      "domMsg": "Ungenta liwebhusayithi lakho le-B1 liphendvule nome ngukuphi idomeni lekhetsiwe lofisa kuyisebentisa. Faka libito ledomeni lelihlobene nalo lapha bese wengeta lomlandvo lolandzelako ku-DNS yakho:",
+      "domMsg": "Ungenta liwebhusayithi lakho le-Flock & Fund liphendvule nome ngukuphi idomeni lekhetsiwe lofisa kuyisebentisa. Faka libito ledomeni lelihlobene nalo lapha bese wengeta lomlandvo lolandzelako ku-DNS yakho:",
       "domMsg2": "Uma umhlinzeki wakho we-DNS angakuvumeli kutsi wengete umlandvo we-CNAME ungasebentisa umlandvo we-A esikhundleni:",
       "domain": "Idomeni",
       "domains": "Emadomeni",
@@ -4815,7 +4815,7 @@
     },
     "regionSettingsEdit": {
       "dateFormat": "Indlela yekubhala lusuku",
-      "helperText": "Tinsuku netikhatsi kulo lonkhe B1 kulandzela indlela yalesifundza.",
+      "helperText": "Tinsuku netikhatsi kulo lonkhe Flock & Fund kulandzela indlela yalesifundza.",
       "phoneFormat": "Tinombolo Telucingo",
       "phoneHelperText": "Lokwendzawo kugcina tinombolo njengoba tibhaliwe (njenge-0701 234 5678). Kutfumela imilayeto kusebenta kahle nangabe tinombolo tifaka ikhodi yelive.",
       "phoneInternational": "Kwemave (nekhodi yelive)",
@@ -4890,7 +4890,7 @@
       "helper": "Adds the legal receipt block your country requires to printed giving statements.",
       "memberYears": "Umlandvo Wekunikela Wemalunga",
       "memberYearsAll": "Yonkhe iminyaka",
-      "memberYearsHelper": "Kutsi nguyiphi iminyaka emalunga langayibona emlandvweni wawo wekunikela futsi aphrinte imibiko yayo ku-B1. Imibiko yebasebenti ayitsintseki.",
+      "memberYearsHelper": "Kutsi nguyiphi iminyaka emalunga langayibona emlandvweni wawo wekunikela futsi aphrinte imibiko yayo ku-Flock & Fund. Imibiko yebasebenti ayitsintseki.",
       "memberYearsOff": "Kufihliwe",
       "memberYearsThrough": "Kuze kube ngu-{}",
       "newZealand": "New Zealand",
@@ -6774,7 +6774,7 @@
       "noPerson": "Kute umuntfu lokhetsiwe",
       "noTextingProvider": "Kute umhlinzeki wemilayeto losetiwe. Engeta munye ku-Tilungiselelo → Kutfumela Imiyalezo, ngaphandle kwaloko imilayeto ngeke itfunyelwe.",
       "note": "Umbhalo",
-      "notifyHint": "Batfola i-imeyili nesatiso se-B1 lesinelibito lemuntfu nesixhumanisi selikhadi.",
+      "notifyHint": "Batfola i-imeyili nesatiso se-Flock & Fund lesinelibito lemuntfu nesixhumanisi selikhadi.",
       "notifyMessage": "Umlayeto (akuphoceleli)",
       "pickAssignee": "Khetsa lonikeziwe",
       "pickGroup": "Khetsa licembu",

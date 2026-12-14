@@ -20,7 +20,7 @@
       "promptAccess": "¿Desea acceder a los siguientes datos de {churchName} en la aplicación anterior?",
       "returnTo": "Después de elegir, se le enviará de vuelta a {host}.",
       "scopes": {
-        "all": "Todo lo que su cuenta de B1 puede acceder",
+        "all": "Todo lo que su cuenta de Flock & Fund puede acceder",
         "attendance_read": "Ver asistencia",
         "attendance_write": "Registrar asistencia y check-ins",
         "content_read": "Ver registros",
@@ -42,7 +42,7 @@
         "workflows_read": "Ver flujos de trabajo y tareas",
         "workflows_write": "Ejecutar y editar flujos de trabajo, que pueden enviar correos y mensajes de texto"
       },
-      "selfRegisteredNote": "Esta aplicación se registró por sí misma en B1. Nunca puede hacer más de lo que puede hacer su propia cuenta de B1, y puede desconectarla en cualquier momento en Configuración › Desarrollador › Aplicaciones conectadas."
+      "selfRegisteredNote": "Esta aplicación se registró por sí misma en Flock & Fund. Nunca puede hacer más de lo que puede hacer su propia cuenta de Flock & Fund, y puede desconectarla en cualquier momento en Configuración › Desarrollador › Aplicaciones conectadas."
     }
   },
   "attendance": {
@@ -526,8 +526,8 @@
     "all": "Todos",
     "amount": "Cantidad",
     "appTheme": "Tema de la App",
-    "b1CheckIn": "B1 CheckIn",
-    "b1Mobile": "B1 Mobile",
+    "b1CheckIn": "Check-in",
+    "b1Mobile": "Flock & Fund Mobile",
     "back": "Atrás",
     "backTo": "Volver a {name}",
     "bottom": "Inferior",
@@ -635,7 +635,7 @@
       "ariaSend": "Enviar mensaje",
       "errorAnswer": "No pude encontrar una respuesta a eso.",
       "errorGeneric": "Algo salió mal al conectar con Bez. Inténtalo de nuevo.",
-      "intro": "¡Hola, soy Bez! Puedo ayudarle a navegar B1 Admin. Intente preguntarme:",
+      "intro": "¡Hola, soy Bez! Puedo ayudarle a navegar Flock & Fund. Intente preguntarme:",
       "placeholderInput": "Haz una pregunta...",
       "sampleCsv": "\"¿Cómo importo miembros desde un CSV?\"",
       "sampleGiving": "\"¿Cómo configuro las donaciones en línea?\"",
@@ -648,7 +648,7 @@
       "composing": "Redactando respuesta...",
       "errorAnswer": "No pude encontrar una respuesta a eso.",
       "errorGeneric": "Algo salió mal al conectar con el asistente de documentación. Inténtalo de nuevo.",
-      "intro": "Haga cualquier pregunta sobre B1 Admin. Por ejemplo:",
+      "intro": "Haga cualquier pregunta sobre Flock & Fund. Por ejemplo:",
       "placeholderInput": "Haz una pregunta...",
       "sampleCsv": "\"¿Cómo importo miembros desde un CSV?\"",
       "sampleGiving": "\"¿Cómo configuro las donaciones en línea?\"",
@@ -696,7 +696,7 @@
       "ariaSend": "Enviar mensaje",
       "errorAnswer": "No pude encontrar una respuesta a eso.",
       "errorGeneric": "Algo salió mal al conectar con SuperBee. Inténtalo de nuevo.",
-      "intro": "¡Hola, campeón! Soy SuperBee — su potencia para B1 Admin. ¡Lánceme sus preguntas más difíciles!",
+      "intro": "¡Hola, campeón! Soy SuperBee — su potencia para Flock & Fund. ¡Lánceme sus preguntas más difíciles!",
       "placeholderInput": "Haz una pregunta...",
       "sampleCsv": "\"¿Cómo importo miembros desde un CSV?\"",
       "sampleGiving": "\"¿Cómo configuro las donaciones en línea?\"",
@@ -1254,7 +1254,7 @@
       "alreadyImported": "Ya Importado",
       "alreadyImportedLabel": "Ya Importado:",
       "clickImportMissing": "Haga clic en \"Importar Faltantes\" para importar {count} nueva(s) transacción(es).",
-      "dateRangeDescription": "Elija el rango de fechas para buscar donaciones que su pasarela de pago recibió pero que faltan en B1. Las donaciones ya registradas se omiten automáticamente.",
+      "dateRangeDescription": "Elija el rango de fechas para buscar donaciones que su pasarela de pago recibió pero que faltan en Flock & Fund. Las donaciones ya registradas se omiten automáticamente.",
       "dateRequired": "Por favor, seleccione las fechas de inicio y fin",
       "error": "Error",
       "errorsLabel": "Errores:",
@@ -1274,7 +1274,7 @@
       "skipped": "Omitido",
       "skippedLabel": "Omitido:",
       "status": "Estado",
-      "subtitle": "Importe donaciones que su pasarela de pago recibió pero que no se registraron en B1",
+      "subtitle": "Importe donaciones que su pasarela de pago recibió pero que no se registraron en Flock & Fund",
       "title": "Importar donaciones faltantes",
       "totalLabel": "Total:",
       "type": "Tipo"
@@ -1663,7 +1663,7 @@
         "templates": "Plantillas",
         "welcome_volunteers": {
           "heading": "Bienvenidos Voluntarios",
-          "message": "Bienvenido Gracias por ser voluntario.\n\nPor favor descargue la aplicación B1.Church e inicie sesión para administrar su horario. https://support.churchapps.org/docs/b1-mobile/getting-started/installing"
+          "message": "Bienvenido Gracias por ser voluntario.\n\nPor favor descargue la aplicación Flock & Fund e inicie sesión para administrar su horario."
         }
       },
       "unknown": "Desconocido"
@@ -1815,7 +1815,7 @@
       "reviewRequestedBody": "¡Gracias! Nuestro equipo ha sido notificado y activará pronto el correo grupal para tu iglesia. Puedes cerrar esta ventana.",
       "reviewRequestedTitle": "Revisión solicitada",
       "reviewTitle": "El correo grupal necesita una revisión rápida",
-      "reviewWhy": "Los correos de B1 comparten una misma reputación de envío, así que este paso evita que tus mensajes sean marcados como spam.",
+      "reviewWhy": "Los correos de Flock & Fund comparten una misma reputación de envío, así que este paso evita que tus mensajes sean marcados como spam.",
       "send": "Enviar Correo",
       "sendCopy": "Enviarme una copia ({email})",
       "sendDefault": "Esto enviará un correo a los miembros elegibles del grupo.",
@@ -2009,7 +2009,7 @@
       "signInPromptPlaceholder": "Inicie sesión para ver sus grupos, donaciones y más.",
       "signInPromptText": "Texto del aviso de inicio de sesión",
       "signInPromptTitle": "Aviso de inicio de sesión en la pantalla de inicio",
-      "subtitle": "Configurar los ajustes de la aplicación B1 Mobile",
+      "subtitle": "Configurar los ajustes de la aplicación Flock & Fund Mobile",
       "tileLayout": "Diseño",
       "tileLayoutAutoScroll": "Desplazamiento (automático)",
       "tileLayoutAutoScrollList": "Desplazamiento (automático) y lista",
@@ -2019,7 +2019,7 @@
       "tileLayoutList": "Lista",
       "tileLayoutScroll": "Fila desplazable",
       "tileLayoutTitle": "Mosaicos de la pantalla de inicio",
-      "title": "B1 Mobile"
+      "title": "Flock & Fund Mobile"
     },
     "checkInPage": {
       "addToGroup": "Agregar nuevos visitantes al grupo",
@@ -2083,8 +2083,8 @@
       "registrationUrl": "Enlace de registro",
       "removePhoto": "Quitar",
       "saveToActivate": "Guarde los cambios para activar este enlace.",
-      "subtitle": "Configurar los ajustes de la aplicación de kiosco B1 CheckIn",
-      "title": "B1 CheckIn"
+      "subtitle": "Configurar los ajustes de la aplicación de kiosco Check-in",
+      "title": "Check-in"
     },
     "pushNotifications": {
       "audience": "Audiencia",
@@ -4656,7 +4656,7 @@
       "rollbackTo": "Revertir a v{version}",
       "rolledBack": "Se restauró {name} a v{from} (guardado como v{version}).",
       "safeMode": "Modo seguro",
-      "safeModeHelp": "Pause todas las personalizaciones en este navegador para diagnosticar una pantalla. No se elimina nada y no afecta al resto del personal. También puede agregar ?safeMode=1 a cualquier dirección de B1Admin.",
+      "safeModeHelp": "Pause todas las personalizaciones en este navegador para diagnosticar una pantalla. No se elimina nada y no afecta al resto del personal. También puede agregar ?safeMode=1 a cualquier dirección de Flock & Fund.",
       "safeModeOn": "El modo seguro está activado: los paquetes están en pausa en este navegador. Desactívelo abajo para volver a verlos.",
       "showJson": "Mostrar JSON",
       "title": "Personalizaciones",
@@ -4704,7 +4704,7 @@
       "errorInvalid": "Formato inválido. Ingrese solo el dominio (ej., tusitio.com o sub.tusitio.org). No incluya http://, rutas ni barras."
     },
     "domainSettingsEdit": {
-      "domMsg": "Puede hacer que su sitio web B1 responda a cualquier dominio personalizado que desee. Ingrese el nombre de dominio asociado aquí y luego agregue el siguiente registro a su DNS:",
+      "domMsg": "Puede hacer que su sitio web Flock & Fund responda a cualquier dominio personalizado que desee. Ingrese el nombre de dominio asociado aquí y luego agregue el siguiente registro a su DNS:",
       "domMsg2": "Si su proveedor de DNS no le permite agregar un registro CNAME, alternativamente puede usar un registro A:",
       "domain": "Dominio",
       "domains": "Dominios",
@@ -4889,7 +4889,7 @@
     },
     "regionSettingsEdit": {
       "dateFormat": "Formato de fecha",
-      "helperText": "Las fechas y horas en B1 siguen el formato de esta región.",
+      "helperText": "Las fechas y horas en Flock & Fund siguen el formato de esta región.",
       "phoneFormat": "Números de teléfono",
       "phoneHelperText": "Local guarda los números exactamente como se escriben (por ejemplo, 0701 234 5678). Los mensajes de texto funcionan mejor cuando los números incluyen el código de país.",
       "phoneInternational": "Internacional (con código de país)",
@@ -4964,7 +4964,7 @@
       "helper": "Adds the legal receipt block your country requires to printed giving statements.",
       "memberYears": "Historial de donaciones de miembros",
       "memberYearsAll": "Todos los años",
-      "memberYearsHelper": "Qué años pueden ver los miembros en su historial de donaciones y para cuáles pueden imprimir estados de cuenta en B1. Los estados de cuenta del personal no se ven afectados.",
+      "memberYearsHelper": "Qué años pueden ver los miembros en su historial de donaciones y para cuáles pueden imprimir estados de cuenta en Flock & Fund. Los estados de cuenta del personal no se ven afectados.",
       "memberYearsOff": "Oculto",
       "memberYearsThrough": "Hasta {}",
       "newZealand": "New Zealand",
@@ -6850,7 +6850,7 @@
       "noPerson": "Ninguna persona seleccionada",
       "noTextingProvider": "No hay ningún proveedor de mensajes de texto configurado. Agregue uno en Configuración → Mensajes de texto o los mensajes no se enviarán.",
       "note": "Nota",
-      "notifyHint": "Recibirán un correo y una notificación de B1 con el nombre de la persona y un enlace a la tarjeta.",
+      "notifyHint": "Recibirán un correo y una notificación de Flock & Fund con el nombre de la persona y un enlace a la tarjeta.",
       "notifyMessage": "Mensaje (opcional)",
       "pickAssignee": "Elegir responsable",
       "pickGroup": "Elegir grupo",

@@ -20,7 +20,7 @@
       "promptAccess": "Yukarıdaki uygulamada {churchName} kilisesinden aşağıdaki verilere erişmek ister misiniz?",
       "returnTo": "Seçiminizi yaptıktan sonra {host} adresine geri yönlendirileceksiniz.",
       "scopes": {
-        "all": "B1 hesabınızın erişebildiği her şey",
+        "all": "Flock & Fund hesabınızın erişebildiği her şey",
         "attendance_read": "Katılımı görüntüleme",
         "attendance_write": "Katılım ve check-in kaydetme",
         "content_read": "Kayıtları görüntüleme",
@@ -42,7 +42,7 @@
         "workflows_read": "İş akışlarını ve görevleri görüntüleme",
         "workflows_write": "E-posta ve SMS gönderebilen iş akışlarını çalıştırma ve düzenleme"
       },
-      "selfRegisteredNote": "Bu uygulama kendini B1'e kaydetti. Hiçbir zaman kendi B1 hesabınızın yapabileceğinden fazlasını yapamaz ve bağlantısını istediğiniz zaman Ayarlar › Geliştirici › Bağlı Uygulamalar altından kesebilirsiniz."
+      "selfRegisteredNote": "Bu uygulama kendini Flock & Fund'e kaydetti. Hiçbir zaman kendi Flock & Fund hesabınızın yapabileceğinden fazlasını yapamaz ve bağlantısını istediğiniz zaman Ayarlar › Geliştirici › Bağlı Uygulamalar altından kesebilirsiniz."
     }
   },
   "attendance": {
@@ -526,8 +526,8 @@
     "all": "Tümü",
     "amount": "Amount",
     "appTheme": "App Theme",
-    "b1CheckIn": "B1 CheckIn",
-    "b1Mobile": "B1 Mobile",
+    "b1CheckIn": "Check-in",
+    "b1Mobile": "Flock & Fund Mobile",
     "back": "Geri",
     "backTo": "{name} sayfasına dön",
     "bottom": "Bottom",
@@ -635,7 +635,7 @@
       "ariaSend": "Mesaj gönder",
       "errorAnswer": "Buna bir yanıt bulamadım.",
       "errorGeneric": "Bez ile bağlantı kurulurken bir sorun oluştu. Lütfen tekrar deneyin.",
-      "intro": "Merhaba, ben Bez! B1 Admin'de gezinmenize yardımcı olabilirim. Bana sormayı deneyin:",
+      "intro": "Merhaba, ben Bez! Flock & Fund'de gezinmenize yardımcı olabilirim. Bana sormayı deneyin:",
       "placeholderInput": "Bir soru sorun...",
       "sampleCsv": "\"CSV'den üyeleri nasıl içe aktarırım?\"",
       "sampleGiving": "\"Online bağışı nasıl ayarlarım?\"",
@@ -648,7 +648,7 @@
       "composing": "Cevap oluşturuluyor...",
       "errorAnswer": "Buna bir yanıt bulamadım.",
       "errorGeneric": "Belge asistanına bağlanırken bir sorun oluştu. Lütfen tekrar deneyin.",
-      "intro": "B1 Admin hakkında her türlü soruyu sorun. Örneğin:",
+      "intro": "Flock & Fund hakkında her türlü soruyu sorun. Örneğin:",
       "placeholderInput": "Bir soru sorun...",
       "sampleCsv": "\"CSV'den üyeleri nasıl içe aktarırım?\"",
       "sampleGiving": "\"Online bağışı nasıl ayarlarım?\"",
@@ -696,7 +696,7 @@
       "ariaSend": "Mesaj gönder",
       "errorAnswer": "Buna bir yanıt bulamadım.",
       "errorGeneric": "SuperBee ile bağlantı kurulurken bir sorun oluştu. Lütfen tekrar deneyin.",
-      "intro": "Merhaba şampiyon! Ben SuperBee — senin B1 Admin güç merkezin. Bana en zorlu sorularını sor!",
+      "intro": "Merhaba şampiyon! Ben SuperBee — senin Flock & Fund güç merkezin. Bana en zorlu sorularını sor!",
       "placeholderInput": "Bir soru sorun...",
       "sampleCsv": "\"CSV'den üyeleri nasıl içe aktarırım?\"",
       "sampleGiving": "\"Online bağışı nasıl ayarlarım?\"",
@@ -1254,7 +1254,7 @@
       "alreadyImported": "Zaten İçe Aktarıldı",
       "alreadyImportedLabel": "Zaten İçe Aktarıldı:",
       "clickImportMissing": "{count} yeni işlemi içe aktarmak için \"Eksikleri İçe Aktar\"a tıklayın.",
-      "dateRangeDescription": "Ödeme altyapınızın aldığı ancak B1'de bulunmayan bağışları kontrol etmek için tarih aralığını seçin. Zaten kayıtlı bağışlar otomatik olarak atlanır.",
+      "dateRangeDescription": "Ödeme altyapınızın aldığı ancak Flock & Fund'de bulunmayan bağışları kontrol etmek için tarih aralığını seçin. Zaten kayıtlı bağışlar otomatik olarak atlanır.",
       "dateRequired": "Lütfen hem başlangıç hem de bitiş tarihlerini seçin",
       "error": "Hata",
       "errorsLabel": "Hatalar:",
@@ -1274,7 +1274,7 @@
       "skipped": "Atlandı",
       "skippedLabel": "Atlandı:",
       "status": "Durum",
-      "subtitle": "Ödeme altyapınızın aldığı ancak B1'e kaydedilmemiş bağışları içe aktarın",
+      "subtitle": "Ödeme altyapınızın aldığı ancak Flock & Fund'e kaydedilmemiş bağışları içe aktarın",
       "title": "Eksik Bağışları İçe Aktar",
       "totalLabel": "Toplam:",
       "type": "Tür"
@@ -1663,7 +1663,7 @@
         "templates": "Templates",
         "welcome_volunteers": {
           "heading": "Welcome Volunteers",
-          "message": "Welcome Thank you for volunteering.\n\nPlease download the B1.Church app and login to manage your schedule. https://support.churchapps.org/docs/b1-mobile/getting-started/installing"
+          "message": "Welcome Thank you for volunteering.\n\nPlease download the Flock & Fund app and login to manage your schedule."
         }
       },
       "unknown": "Bilinmiyor"
@@ -1815,7 +1815,7 @@
       "reviewRequestedBody": "Teşekkürler! Ekibimiz bilgilendirildi ve kiliseniz için grup e-postasını kısa süre içinde açacak. Bu pencereyi kapatabilirsiniz.",
       "reviewRequestedTitle": "İnceleme istendi",
       "reviewTitle": "Grup e-postası kısa bir inceleme gerektiriyor",
-      "reviewWhy": "B1'den gönderilen e-postalar ortak bir gönderici itibarını paylaşır; bu adım iletilerinizin spam olarak işaretlenmesini önler.",
+      "reviewWhy": "Flock & Fund'den gönderilen e-postalar ortak bir gönderici itibarını paylaşır; bu adım iletilerinizin spam olarak işaretlenmesini önler.",
       "send": "E-posta Gönder",
       "sendCopy": "Bana bir kopya gönder ({email})",
       "sendDefault": "Bu, uygun grup üyelerine bir e-posta gönderecek.",
@@ -2009,7 +2009,7 @@
       "signInPromptPlaceholder": "Gruplarınızı, bağışlarınızı ve daha fazlasını görmek için oturum açın.",
       "signInPromptText": "Oturum açma istemi metni",
       "signInPromptTitle": "Ana ekran oturum açma istemi",
-      "subtitle": "Configure settings for the B1 Mobile app",
+      "subtitle": "Configure settings for the Flock & Fund Mobile app",
       "tileLayout": "Düzen",
       "tileLayoutAutoScroll": "Kayan (otomatik)",
       "tileLayoutAutoScrollList": "Kayan (otomatik) ve liste",
@@ -2019,7 +2019,7 @@
       "tileLayoutList": "Liste",
       "tileLayoutScroll": "Kayan satır",
       "tileLayoutTitle": "Ana ekran kutucukları",
-      "title": "B1 Mobile"
+      "title": "Flock & Fund Mobile"
     },
     "checkInPage": {
       "addToGroup": "Yeni misafirleri gruba ekle",
@@ -2083,8 +2083,8 @@
       "registrationUrl": "Kayıt bağlantısı",
       "removePhoto": "Kaldır",
       "saveToActivate": "Bu bağlantıyı etkinleştirmek için değişikliklerinizi kaydedin.",
-      "subtitle": "Configure settings for the B1 CheckIn kiosk app",
-      "title": "B1 CheckIn"
+      "subtitle": "Configure settings for the Check-in kiosk app",
+      "title": "Check-in"
     },
     "pushNotifications": {
       "audience": "Hedef kitle",
@@ -4656,7 +4656,7 @@
       "rollbackTo": "v{version} sürümüne geri al",
       "rolledBack": "{name}, v{from} sürümüne geri yüklendi (v{version} olarak kaydedildi).",
       "safeMode": "Güvenli Mod",
-      "safeModeHelp": "Bir ekrandaki sorunu gidermek için bu tarayıcıdaki tüm özelleştirmeleri duraklatın. Hiçbir şey silinmez ve diğer personel etkilenmez. Herhangi bir B1Admin adresine ?safeMode=1 de ekleyebilirsiniz.",
+      "safeModeHelp": "Bir ekrandaki sorunu gidermek için bu tarayıcıdaki tüm özelleştirmeleri duraklatın. Hiçbir şey silinmez ve diğer personel etkilenmez. Herhangi bir Flock & Fund adresine ?safeMode=1 de ekleyebilirsiniz.",
       "safeModeOn": "Güvenli Mod açık: paketler bu tarayıcıda duraklatıldı. Onları tekrar görmek için aşağıdan kapatın.",
       "showJson": "JSON'u Göster",
       "title": "Özelleştirmeler",
@@ -4704,7 +4704,7 @@
       "errorInvalid": "Invalid format. Enter domain only (e.g., yoursite.com or sub.yoursite.org). Do not include http://, paths, or trailing slashes."
     },
     "domainSettingsEdit": {
-      "domMsg": "You can make your B1 website answer for any custom domain you wish.  Enter the associated domain name here and then add the following record to your DNS:",
+      "domMsg": "You can make your Flock & Fund website answer for any custom domain you wish.  Enter the associated domain name here and then add the following record to your DNS:",
       "domMsg2": "If your DNS provider will not allow you to add a CNAME record you can alternatively use an A record:",
       "domain": "Domain",
       "domains": "Domains",
@@ -4889,7 +4889,7 @@
     },
     "regionSettingsEdit": {
       "dateFormat": "Tarih biçimi",
-      "helperText": "B1 genelindeki tarih ve saatler bu bölgenin biçimini izler.",
+      "helperText": "Flock & Fund genelindeki tarih ve saatler bu bölgenin biçimini izler.",
       "phoneFormat": "Telefon numaraları",
       "phoneHelperText": "Yerel seçeneği numaraları tam olarak yazıldığı gibi kaydeder (ör. 0701 234 5678). Kısa mesajlar, numaralar ülke kodunu içerdiğinde en iyi şekilde çalışır.",
       "phoneInternational": "Uluslararası (ülke koduyla)",
@@ -4964,7 +4964,7 @@
       "helper": "Adds the legal receipt block your country requires to printed giving statements.",
       "memberYears": "Üye Bağış Geçmişi",
       "memberYearsAll": "Tüm yıllar",
-      "memberYearsHelper": "Üyelerin B1'de bağış geçmişlerinde görebileceği ve döküm yazdırabileceği yıllar. Personel dökümleri etkilenmez.",
+      "memberYearsHelper": "Üyelerin Flock & Fund'de bağış geçmişlerinde görebileceği ve döküm yazdırabileceği yıllar. Personel dökümleri etkilenmez.",
       "memberYearsOff": "Gizli",
       "memberYearsThrough": "{} yılına kadar",
       "newZealand": "New Zealand",
@@ -6850,7 +6850,7 @@
       "noPerson": "Kişi seçilmedi",
       "noTextingProvider": "Bir SMS sağlayıcısı ayarlanmamış. Ayarlar → SMS bölümünden bir tane ekleyin, aksi takdirde mesajlar gönderilmez.",
       "note": "Not",
-      "notifyHint": "Kişinin adını ve karta bir bağlantıyı içeren bir e-posta ve B1 bildirimi alırlar.",
+      "notifyHint": "Kişinin adını ve karta bir bağlantıyı içeren bir e-posta ve Flock & Fund bildirimi alırlar.",
       "notifyMessage": "Mesaj (isteğe bağlı)",
       "pickAssignee": "Atanan seçin",
       "pickGroup": "Grup seçin",

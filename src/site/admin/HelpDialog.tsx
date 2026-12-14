@@ -85,9 +85,7 @@ export function HelpDialog(props: HelpDialogProps) {
         <Button
           variant="text"
           color="primary"
-          href="https://support.churchapps.org/docs/b1-admin/website/managing-pages"
-          target="_blank"
-          rel="noopener noreferrer"
+          sx={{ visibility: "hidden" }}
           endIcon={<Icon fontSize="small">open_in_new</Icon>}
         >
           {Locale.label("site.helpDialog.fullDocs")}

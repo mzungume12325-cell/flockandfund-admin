@@ -193,6 +193,7 @@ export const CustomizationEditorDialog: React.FC<Props> = ({ pack, packs, onClos
                 variant="text"
                 size="small"
                 startIcon={<MenuBookIcon />}
+                sx={{ display: CUSTOMIZATIONS_DOCS_URL ? undefined : "none" }}
                 href={CUSTOMIZATIONS_DOCS_URL}
                 target="_blank"
                 rel="noopener noreferrer"

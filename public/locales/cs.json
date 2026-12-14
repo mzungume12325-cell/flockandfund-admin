@@ -20,7 +20,7 @@
       "promptAccess": "Chcete přistupovat k následujícím datům z {churchName} ve výše uvedené aplikaci?",
       "returnTo": "Po výběru budete přesměrováni zpět na {host}.",
       "scopes": {
-        "all": "Vše, k čemu má přístup váš účet B1",
+        "all": "Vše, k čemu má přístup váš účet Flock & Fund",
         "attendance_read": "Zobrazit docházku",
         "attendance_write": "Zaznamenávat docházku a přihlášení",
         "content_read": "Zobrazit registrace",
@@ -42,7 +42,7 @@
         "workflows_read": "Zobrazit pracovní postupy a úkoly",
         "workflows_write": "Spouštět a upravovat pracovní postupy, které mohou odesílat e-maily a SMS"
       },
-      "selfRegisteredNote": "Tato aplikace se v B1 zaregistrovala sama. Nikdy nemůže dělat víc než váš vlastní účet B1 a kdykoli ji můžete odpojit v Nastavení › Vývojář › Připojené aplikace."
+      "selfRegisteredNote": "Tato aplikace se v Flock & Fund zaregistrovala sama. Nikdy nemůže dělat víc než váš vlastní účet Flock & Fund a kdykoli ji můžete odpojit v Nastavení › Vývojář › Připojené aplikace."
     }
   },
   "attendance": {
@@ -526,8 +526,8 @@
     "all": "Vše",
     "amount": "Částka",
     "appTheme": "Téma aplikace",
-    "b1CheckIn": "B1 CheckIn",
-    "b1Mobile": "B1 Mobile",
+    "b1CheckIn": "Check-in",
+    "b1Mobile": "Flock & Fund Mobile",
     "back": "Zpět",
     "backTo": "Zpět na {name}",
     "bottom": "Dole",
@@ -635,7 +635,7 @@
       "ariaSend": "Odeslat zprávu",
       "errorAnswer": "Na to jsem nenašel odpověď.",
       "errorGeneric": "Při spojení s Bez se něco pokazilo. Zkuste to prosím znovu.",
-      "intro": "Ahoj, jsem Bez! Mohu vám pomoci s navigací v B1 Admin. Zkuste se mě zeptat:",
+      "intro": "Ahoj, jsem Bez! Mohu vám pomoci s navigací v Flock & Fund. Zkuste se mě zeptat:",
       "placeholderInput": "Zeptejte se...",
       "sampleCsv": "\"Jak importuji členy z CSV?\"",
       "sampleGiving": "\"Jak nastavím online dárcovství?\"",
@@ -648,7 +648,7 @@
       "composing": "Sestavování odpovědi...",
       "errorAnswer": "Na to jsem nenašel odpověď.",
       "errorGeneric": "Při spojení s asistentem dokumentace se něco pokazilo. Zkuste to prosím znovu.",
-      "intro": "Zeptejte se na cokoli o B1 Admin. Například:",
+      "intro": "Zeptejte se na cokoli o Flock & Fund. Například:",
       "placeholderInput": "Zeptejte se...",
       "sampleCsv": "\"Jak importuji členy z CSV?\"",
       "sampleGiving": "\"Jak nastavím online dárcovství?\"",
@@ -696,7 +696,7 @@
       "ariaSend": "Odeslat zprávu",
       "errorAnswer": "Na to jsem nenašel odpověď.",
       "errorGeneric": "Při spojení se SuperBee se něco pokazilo. Zkuste to prosím znovu.",
-      "intro": "Ahoj, šampione! Jsem SuperBee — vaše elektrárna pro B1 Admin. Pošlete mi své nejtěžší otázky!",
+      "intro": "Ahoj, šampione! Jsem SuperBee — vaše elektrárna pro Flock & Fund. Pošlete mi své nejtěžší otázky!",
       "placeholderInput": "Zeptejte se...",
       "sampleCsv": "\"Jak importuji členy z CSV?\"",
       "sampleGiving": "\"Jak nastavím online dárcovství?\"",
@@ -1254,7 +1254,7 @@
       "alreadyImported": "Již importováno",
       "alreadyImportedLabel": "Již importováno:",
       "clickImportMissing": "Klikněte na \"Importovat chybějící\" pro import {count} nových transakcí.",
-      "dateRangeDescription": "Zvolte časové období, ve kterém se mají hledat dary, které vaše platební brána přijala, ale v B1 chybí. Již zaznamenané dary se automaticky přeskočí.",
+      "dateRangeDescription": "Zvolte časové období, ve kterém se mají hledat dary, které vaše platební brána přijala, ale v Flock & Fund chybí. Již zaznamenané dary se automaticky přeskočí.",
       "dateRequired": "Vyberte prosím počáteční i koncové datum",
       "error": "Chyba",
       "errorsLabel": "Chyby:",
@@ -1274,7 +1274,7 @@
       "skipped": "Přeskočeno",
       "skippedLabel": "Přeskočeno:",
       "status": "Stav",
-      "subtitle": "Importujte dary, které vaše platební brána přijala, ale nebyly zaznamenány v B1",
+      "subtitle": "Importujte dary, které vaše platební brána přijala, ale nebyly zaznamenány v Flock & Fund",
       "title": "Importovat chybějící dary",
       "totalLabel": "Celkem:",
       "type": "Typ"
@@ -1663,7 +1663,7 @@
         "templates": "Šablony",
         "welcome_volunteers": {
           "heading": "Vítejte dobrovolníci",
-          "message": "Vítejte! Děkujeme za vaši dobrovolnickou činnost.\n\nStáhněte si prosím aplikaci B1.Church a přihlaste se pro správu svého rozvrhu. https://support.churchapps.org/docs/b1-mobile/getting-started/installing"
+          "message": "Vítejte! Děkujeme za vaši dobrovolnickou činnost.\n\nStáhněte si prosím aplikaci Flock & Fund a přihlaste se pro správu svého rozvrhu."
         }
       },
       "unknown": "Neznámý"
@@ -1815,7 +1815,7 @@
       "reviewRequestedBody": "Děkujeme! Náš tým byl upozorněn a brzy pro vaši církev zapne skupinové e-maily. Toto okno můžete zavřít.",
       "reviewRequestedTitle": "Žádost o kontrolu odeslána",
       "reviewTitle": "Skupinové e-maily vyžadují krátkou kontrolu",
-      "reviewWhy": "E-maily z B1 sdílejí jednu odesílací reputaci, proto tento krok chrání vaše zprávy před označením jako spam.",
+      "reviewWhy": "E-maily z Flock & Fund sdílejí jednu odesílací reputaci, proto tento krok chrání vaše zprávy před označením jako spam.",
       "send": "Odeslat e-mail",
       "sendCopy": "Poslat mi kopii ({email})",
       "sendDefault": "Tímto bude odeslán e-mail oprávněným členům skupiny.",
@@ -2009,7 +2009,7 @@
       "signInPromptPlaceholder": "Přihlaste se a uvidíte své skupiny, dary a další.",
       "signInPromptText": "Text výzvy k přihlášení",
       "signInPromptTitle": "Výzva k přihlášení na domovské obrazovce",
-      "subtitle": "Nakonfigurujte nastavení pro aplikaci B1 Mobile",
+      "subtitle": "Nakonfigurujte nastavení pro aplikaci Flock & Fund Mobile",
       "tileLayout": "Rozložení",
       "tileLayoutAutoScroll": "Posouvání (automatické)",
       "tileLayoutAutoScrollList": "Posouvání (automatické) a seznam",
@@ -2019,7 +2019,7 @@
       "tileLayoutList": "Seznam",
       "tileLayoutScroll": "Posuvný řádek",
       "tileLayoutTitle": "Dlaždice domovské obrazovky",
-      "title": "B1 Mobile"
+      "title": "Flock & Fund Mobile"
     },
     "checkInPage": {
       "addToGroup": "Přidat nové hosty do skupiny",
@@ -2083,8 +2083,8 @@
       "registrationUrl": "Registrační odkaz",
       "removePhoto": "Odebrat",
       "saveToActivate": "Uložte změny pro aktivaci tohoto odkazu.",
-      "subtitle": "Nakonfigurujte nastavení pro kioskovou aplikaci B1 CheckIn",
-      "title": "B1 CheckIn"
+      "subtitle": "Nakonfigurujte nastavení pro kioskovou aplikaci Check-in",
+      "title": "Check-in"
     },
     "pushNotifications": {
       "audience": "Publikum",
@@ -4656,7 +4656,7 @@
       "rollbackTo": "Vrátit na v{version}",
       "rolledBack": "{name} obnoven na v{from} (uloženo jako v{version}).",
       "safeMode": "Nouzový režim",
-      "safeModeHelp": "Pozastavte všechna přizpůsobení v tomto prohlížeči a vyřešte problém na obrazovce. Nic se nesmaže a ostatní pracovníci nejsou ovlivněni. Můžete také přidat ?safeMode=1 k libovolné adrese B1Admin.",
+      "safeModeHelp": "Pozastavte všechna přizpůsobení v tomto prohlížeči a vyřešte problém na obrazovce. Nic se nesmaže a ostatní pracovníci nejsou ovlivněni. Můžete také přidat ?safeMode=1 k libovolné adrese Flock & Fund.",
       "safeModeOn": "Nouzový režim je zapnutý: balíčky jsou v tomto prohlížeči pozastaveny. Vypněte jej níže, abyste je znovu viděli.",
       "showJson": "Zobrazit JSON",
       "title": "Přizpůsobení",
@@ -4704,7 +4704,7 @@
       "errorInvalid": "Neplatný formát. Zadejte pouze doménu (např. vasestranky.cz nebo sub.vasestranky.org). Nezahrnujte http://, cesty ani koncové lomítka."
     },
     "domainSettingsEdit": {
-      "domMsg": "Můžete nastavit svůj B1 web tak, aby odpovídal na jakoukoli vlastní doménu. Zadejte přidružený název domény zde a poté přidejte následující záznam do vašeho DNS:",
+      "domMsg": "Můžete nastavit svůj Flock & Fund web tak, aby odpovídal na jakoukoli vlastní doménu. Zadejte přidružený název domény zde a poté přidejte následující záznam do vašeho DNS:",
       "domMsg2": "Pokud váš poskytovatel DNS neumožňuje přidání záznamu CNAME, můžete alternativně použít záznam A:",
       "domain": "Doména",
       "domains": "Domény",
@@ -4889,7 +4889,7 @@
     },
     "regionSettingsEdit": {
       "dateFormat": "Formát data",
-      "helperText": "Data a časy v celém B1 se řídí formátem tohoto regionu.",
+      "helperText": "Data a časy v celém Flock & Fund se řídí formátem tohoto regionu.",
       "phoneFormat": "Telefonní čísla",
       "phoneHelperText": "Místní formát ukládá čísla přesně tak, jak byla zadána (např. 0701 234 5678). SMS fungují nejlépe, když čísla obsahují předvolbu země.",
       "phoneInternational": "Mezinárodní (s předvolbou země)",
@@ -4964,7 +4964,7 @@
       "helper": "Adds the legal receipt block your country requires to printed giving statements.",
       "memberYears": "Historie darů členů",
       "memberYearsAll": "Všechny roky",
-      "memberYearsHelper": "Které roky mohou členové v B1 vidět v historii darů a tisknout pro ně výpisy. Výpisy pro personál nejsou ovlivněny.",
+      "memberYearsHelper": "Které roky mohou členové v Flock & Fund vidět v historii darů a tisknout pro ně výpisy. Výpisy pro personál nejsou ovlivněny.",
       "memberYearsOff": "Skryto",
       "memberYearsThrough": "Do {}",
       "newZealand": "New Zealand",
@@ -6850,7 +6850,7 @@
       "noPerson": "Není vybrána žádná osoba",
       "noTextingProvider": "Není nastaven žádný poskytovatel SMS. Přidejte ho v Nastavení → SMS, jinak se zprávy neodešlou.",
       "note": "Poznámka",
-      "notifyHint": "Obdrží e-mail a oznámení B1 se jménem osoby a odkazem na kartu.",
+      "notifyHint": "Obdrží e-mail a oznámení Flock & Fund se jménem osoby a odkazem na kartu.",
       "notifyMessage": "Zpráva (nepovinné)",
       "pickAssignee": "Vybrat přiřazeného",
       "pickGroup": "Vybrat skupinu",

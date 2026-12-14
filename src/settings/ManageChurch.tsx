@@ -1,8 +1,9 @@
 import { useCallback, useEffect, useState } from "react";
 import { type CampusInterface, type ChurchInterface, type DomainInterface, type GenericSettingInterface, type TextingProviderInterface } from "@churchapps/helpers";
+import { EnvironmentHelper } from "../helpers/EnvironmentHelper";
 import { type PaymentGatewaysInterface } from "../helpers/Interfaces";
 import { type StorageProviderInterface } from "./components/StorageSettingsEdit";
-import { UserHelper, Permissions, Locale, ApiHelper, Loading, DateHelper } from "@churchapps/apphelper";
+import { UserHelper, Permissions, Locale, Loading, DateHelper } from "@churchapps/apphelper";
 import { useLocation, Link as RouterLink } from "react-router-dom";
 import { PermissionDenied } from "../components";
 import { Box, Link as MuiLink, Typography } from "@mui/material";
@@ -44,7 +45,6 @@ export const ManageChurch = () => {
   // #custom-fields (the retired Custom Fields section) lands on Customizations, which now owns custom fields and titles.
   const hash = rawHash === "webhooks" ? "developer" : rawHash === "custom-fields" ? "customizations" : rawHash;
 
-  const jwt = ApiHelper.getConfig("MembershipApi").jwt;
   const churchId = UserHelper.currentUserChurch.church.id || "";
 
   const hasAccess = UserHelper.checkAccess(Permissions.membershipApi.settings.edit);
@@ -333,7 +333,8 @@ export const ManageChurch = () => {
   };
 
   const address = [church.data.address1, church.data.address2, church.data.city, [church.data.state, church.data.zip].filter(Boolean).join(" ")].filter(Boolean).join(", ");
-  const importExportUrl = `https://transfer.b1.church/login?churchId=${churchId}#jwt=${encodeURIComponent(jwt || "")}`;
+  // Flock & Fund: B1's import/export tool lives on b1.church and talks to B1's servers, so the link (which carried the sign-in token) is off.
+  const importExportUrl = "";
 
   return (
     <SettingsLayout
@@ -341,11 +342,11 @@ export const ManageChurch = () => {
       title={church.data.name || Locale.label("settings.manageChurch.title")}
       subtitle={(
         <>
-          {church.data.subDomain ? `${church.data.subDomain}.b1.church` : Locale.label("settings.manageChurch.subtitle")}
+          {church.data.subDomain ? EnvironmentHelper.siteHost(church.data.subDomain) : Locale.label("settings.manageChurch.subtitle")}
           {address && <Box component="span" data-testid="church-address" sx={{ display: "block", mt: 0.5 }}>{address}</Box>}
         </>
       )}
-      verbs={(
+      verbs={importExportUrl && (
         <VerbRow>
           <MuiLink href={importExportUrl} target="_blank" rel="noreferrer noopener" underline="hover" sx={{ typography: "body2", fontWeight: 600, display: "inline-flex", alignItems: "center", gap: 0.75 }}><ImportExportIcon sx={{ fontSize: 18 }} />{Locale.label("settings.manageChurch.imEx")}</MuiLink>
         </VerbRow>

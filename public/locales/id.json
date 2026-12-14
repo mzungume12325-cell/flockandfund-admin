@@ -20,7 +20,7 @@
       "promptAccess": "Apakah Anda ingin mengakses data berikut dari {churchName} di aplikasi di atas?",
       "returnTo": "Setelah Anda memilih, Anda akan dikembalikan ke {host}.",
       "scopes": {
-        "all": "Semua yang dapat diakses oleh akun B1 Anda",
+        "all": "Semua yang dapat diakses oleh akun Flock & Fund Anda",
         "attendance_read": "Lihat kehadiran",
         "attendance_write": "Catat kehadiran dan check-in",
         "content_read": "Lihat pendaftaran",
@@ -42,7 +42,7 @@
         "workflows_read": "Lihat alur kerja dan tugas",
         "workflows_write": "Jalankan dan edit alur kerja, yang dapat mengirim email dan SMS"
       },
-      "selfRegisteredNote": "Aplikasi ini mendaftarkan dirinya sendiri ke B1. Aplikasi ini tidak pernah dapat melakukan lebih dari yang dapat dilakukan akun B1 Anda sendiri, dan Anda dapat memutuskannya kapan saja di Pengaturan › Pengembang › Aplikasi Terhubung."
+      "selfRegisteredNote": "Aplikasi ini mendaftarkan dirinya sendiri ke Flock & Fund. Aplikasi ini tidak pernah dapat melakukan lebih dari yang dapat dilakukan akun Flock & Fund Anda sendiri, dan Anda dapat memutuskannya kapan saja di Pengaturan › Pengembang › Aplikasi Terhubung."
     }
   },
   "attendance": {
@@ -526,8 +526,8 @@
     "all": "Semua",
     "amount": "Jumlah",
     "appTheme": "Tema Aplikasi",
-    "b1CheckIn": "B1 CheckIn",
-    "b1Mobile": "B1 Mobile",
+    "b1CheckIn": "Check-in",
+    "b1Mobile": "Flock & Fund Mobile",
     "back": "Kembali",
     "backTo": "Kembali ke {name}",
     "bottom": "Bawah",
@@ -635,7 +635,7 @@
       "ariaSend": "Kirim pesan",
       "errorAnswer": "Saya tidak dapat menemukan jawaban untuk itu.",
       "errorGeneric": "Terjadi kesalahan saat menghubungi Bez. Silakan coba lagi.",
-      "intro": "Hai, saya Bez! Saya dapat membantu Anda menavigasi B1 Admin. Coba tanyakan kepada saya:",
+      "intro": "Hai, saya Bez! Saya dapat membantu Anda menavigasi Flock & Fund. Coba tanyakan kepada saya:",
       "placeholderInput": "Ajukan pertanyaan...",
       "sampleCsv": "\"Bagaimana cara mengimpor anggota dari CSV?\"",
       "sampleGiving": "\"Bagaimana cara mengatur persembahan online?\"",
@@ -648,7 +648,7 @@
       "composing": "Menyusun jawaban...",
       "errorAnswer": "Saya tidak dapat menemukan jawaban untuk itu.",
       "errorGeneric": "Terjadi kesalahan saat menghubungi asisten dokumentasi. Silakan coba lagi.",
-      "intro": "Tanyakan apa pun tentang B1 Admin. Misalnya:",
+      "intro": "Tanyakan apa pun tentang Flock & Fund. Misalnya:",
       "placeholderInput": "Ajukan pertanyaan...",
       "sampleCsv": "\"Bagaimana cara mengimpor anggota dari CSV?\"",
       "sampleGiving": "\"Bagaimana cara mengatur persembahan online?\"",
@@ -696,7 +696,7 @@
       "ariaSend": "Kirim pesan",
       "errorAnswer": "Saya tidak dapat menemukan jawaban untuk itu.",
       "errorGeneric": "Terjadi kesalahan saat menghubungi SuperBee. Silakan coba lagi.",
-      "intro": "Halo, juara! Saya SuperBee — pusat kekuatan B1 Admin Anda. Tanyakan pertanyaan tersulit Anda!",
+      "intro": "Halo, juara! Saya SuperBee — pusat kekuatan Flock & Fund Anda. Tanyakan pertanyaan tersulit Anda!",
       "placeholderInput": "Ajukan pertanyaan...",
       "sampleCsv": "\"Bagaimana cara mengimpor anggota dari CSV?\"",
       "sampleGiving": "\"Bagaimana cara mengatur persembahan online?\"",
@@ -1254,7 +1254,7 @@
       "alreadyImported": "Sudah Diimpor",
       "alreadyImportedLabel": "Sudah Diimpor:",
       "clickImportMissing": "Klik \"Impor yang Hilang\" untuk mengimpor {count} transaksi baru.",
-      "dateRangeDescription": "Pilih rentang tanggal untuk memeriksa persembahan yang diterima gateway pembayaran Anda tetapi tidak ada di B1. Persembahan yang sudah tercatat dilewati secara otomatis.",
+      "dateRangeDescription": "Pilih rentang tanggal untuk memeriksa persembahan yang diterima gateway pembayaran Anda tetapi tidak ada di Flock & Fund. Persembahan yang sudah tercatat dilewati secara otomatis.",
       "dateRequired": "Silakan pilih tanggal mulai dan akhir",
       "error": "Kesalahan",
       "errorsLabel": "Kesalahan:",
@@ -1274,7 +1274,7 @@
       "skipped": "Dilewati",
       "skippedLabel": "Dilewati:",
       "status": "Status",
-      "subtitle": "Impor persembahan yang diterima gateway pembayaran Anda tetapi belum tercatat di B1",
+      "subtitle": "Impor persembahan yang diterima gateway pembayaran Anda tetapi belum tercatat di Flock & Fund",
       "title": "Impor Persembahan yang Hilang",
       "totalLabel": "Total:",
       "type": "Jenis"
@@ -1663,7 +1663,7 @@
         "templates": "Templates",
         "welcome_volunteers": {
           "heading": "Welcome Volunteers",
-          "message": "Welcome Thank you for volunteering.\n\nPlease download the B1.Church app and login to manage your schedule. https://support.churchapps.org/docs/b1-mobile/getting-started/installing"
+          "message": "Welcome Thank you for volunteering.\n\nPlease download the Flock & Fund app and login to manage your schedule."
         }
       },
       "unknown": "Tidak diketahui"
@@ -1815,7 +1815,7 @@
       "reviewRequestedBody": "Terima kasih! Tim kami telah diberi tahu dan akan segera mengaktifkan email grup untuk gereja Anda. Anda dapat menutup jendela ini.",
       "reviewRequestedTitle": "Peninjauan diminta",
       "reviewTitle": "Email grup memerlukan peninjauan singkat",
-      "reviewWhy": "Email dari B1 berbagi satu reputasi pengiriman, jadi langkah ini melindungi pesan Anda agar tidak ditandai sebagai spam.",
+      "reviewWhy": "Email dari Flock & Fund berbagi satu reputasi pengiriman, jadi langkah ini melindungi pesan Anda agar tidak ditandai sebagai spam.",
       "send": "Kirim Email",
       "sendCopy": "Kirim salinan kepada saya ({email})",
       "sendDefault": "Ini akan mengirim email ke anggota grup yang memenuhi syarat.",
@@ -2009,7 +2009,7 @@
       "signInPromptPlaceholder": "Masuk untuk melihat grup, persembahan, dan lainnya.",
       "signInPromptText": "Teks ajakan masuk",
       "signInPromptTitle": "Ajakan masuk di layar beranda",
-      "subtitle": "Configure settings for the B1 Mobile app",
+      "subtitle": "Configure settings for the Flock & Fund Mobile app",
       "tileLayout": "Tata letak",
       "tileLayoutAutoScroll": "Bergulir (otomatis)",
       "tileLayoutAutoScrollList": "Bergulir (otomatis) dan daftar",
@@ -2019,7 +2019,7 @@
       "tileLayoutList": "Daftar",
       "tileLayoutScroll": "Baris bergulir",
       "tileLayoutTitle": "Ubin layar beranda",
-      "title": "B1 Mobile"
+      "title": "Flock & Fund Mobile"
     },
     "checkInPage": {
       "addToGroup": "Tambahkan tamu baru ke grup",
@@ -2083,8 +2083,8 @@
       "registrationUrl": "Tautan pendaftaran",
       "removePhoto": "Hapus",
       "saveToActivate": "Simpan perubahan Anda untuk mengaktifkan tautan ini.",
-      "subtitle": "Configure settings for the B1 CheckIn kiosk app",
-      "title": "B1 CheckIn"
+      "subtitle": "Configure settings for the Check-in kiosk app",
+      "title": "Check-in"
     },
     "pushNotifications": {
       "audience": "Penerima",
@@ -4656,7 +4656,7 @@
       "rollbackTo": "Kembalikan ke v{version}",
       "rolledBack": "{name} dikembalikan ke v{from} (disimpan sebagai v{version}).",
       "safeMode": "Mode Aman",
-      "safeModeHelp": "Jeda semua kustomisasi di browser ini untuk memecahkan masalah suatu layar. Tidak ada yang dihapus, dan staf lain tidak terpengaruh. Anda juga dapat menambahkan ?safeMode=1 ke alamat B1Admin mana pun.",
+      "safeModeHelp": "Jeda semua kustomisasi di browser ini untuk memecahkan masalah suatu layar. Tidak ada yang dihapus, dan staf lain tidak terpengaruh. Anda juga dapat menambahkan ?safeMode=1 ke alamat Flock & Fund mana pun.",
       "safeModeOn": "Mode Aman aktif: paket dijeda di browser ini. Nonaktifkan di bawah untuk melihatnya lagi.",
       "showJson": "Tampilkan JSON",
       "title": "Kustomisasi",
@@ -4704,7 +4704,7 @@
       "errorInvalid": "Invalid format. Enter domain only (e.g., yoursite.com or sub.yoursite.org). Do not include http://, paths, or trailing slashes."
     },
     "domainSettingsEdit": {
-      "domMsg": "You can make your B1 website answer for any custom domain you wish.  Enter the associated domain name here and then add the following record to your DNS:",
+      "domMsg": "You can make your Flock & Fund website answer for any custom domain you wish.  Enter the associated domain name here and then add the following record to your DNS:",
       "domMsg2": "If your DNS provider will not allow you to add a CNAME record you can alternatively use an A record:",
       "domain": "Domain",
       "domains": "Domains",
@@ -4889,7 +4889,7 @@
     },
     "regionSettingsEdit": {
       "dateFormat": "Format tanggal",
-      "helperText": "Tanggal dan waktu di seluruh B1 mengikuti format wilayah ini.",
+      "helperText": "Tanggal dan waktu di seluruh Flock & Fund mengikuti format wilayah ini.",
       "phoneFormat": "Nomor telepon",
       "phoneHelperText": "Lokal menyimpan nomor persis seperti yang diketik (seperti 0701 234 5678). Pengiriman SMS berfungsi paling baik jika nomor menyertakan kode negara.",
       "phoneInternational": "Internasional (dengan kode negara)",
@@ -4964,7 +4964,7 @@
       "helper": "Adds the legal receipt block your country requires to printed giving statements.",
       "memberYears": "Riwayat Persembahan Anggota",
       "memberYearsAll": "Semua tahun",
-      "memberYearsHelper": "Tahun-tahun yang dapat dilihat anggota dalam riwayat persembahan mereka dan dicetak laporannya di B1. Laporan staf tidak terpengaruh.",
+      "memberYearsHelper": "Tahun-tahun yang dapat dilihat anggota dalam riwayat persembahan mereka dan dicetak laporannya di Flock & Fund. Laporan staf tidak terpengaruh.",
       "memberYearsOff": "Tersembunyi",
       "memberYearsThrough": "Sampai {}",
       "newZealand": "New Zealand",
@@ -6850,7 +6850,7 @@
       "noPerson": "Tidak ada orang yang dipilih",
       "noTextingProvider": "Belum ada penyedia SMS yang diatur. Tambahkan di Pengaturan → SMS atau pesan tidak akan terkirim.",
       "note": "Catatan",
-      "notifyHint": "Mereka menerima email dan notifikasi B1 berisi nama orang tersebut dan tautan ke kartu.",
+      "notifyHint": "Mereka menerima email dan notifikasi Flock & Fund berisi nama orang tersebut dan tautan ke kartu.",
       "notifyMessage": "Pesan (opsional)",
       "pickAssignee": "Pilih penerima tugas",
       "pickGroup": "Pilih grup",

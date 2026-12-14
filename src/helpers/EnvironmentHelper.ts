@@ -45,6 +45,9 @@ export class EnvironmentHelper {
 
   static initLocal = async () => { };
 
+  /** A church's member-site address without https://, e.g. grace.flockandfund.com */
+  static siteHost = (subDomain: string) => EnvironmentHelper.B1Url.replace("{subdomain}", subDomain).replace(/^https?:\/\//, "").replace(/\/$/, "");
+
   // Self-hosted stack: one origin, Caddy routes /admin, /api and / to the three containers.
   static initSelfHost = () => {
     const origin = window.location.origin;
@@ -71,19 +74,19 @@ export class EnvironmentHelper {
   //NOTE: None of these values are secret.
   static initDemo = () => {
     EnvironmentHelper.initStaging();
-    EnvironmentHelper.B1Url = "https://{subdomain}.demosite.b1.church";
+    EnvironmentHelper.B1Url = "https://{subdomain}.flockandfund.com";
   };
 
   //NOTE: None of these values are secret.
   static initStaging = () => {
     EnvironmentHelper.LessonsApi = "https://api.staging.lessons.church";
-    EnvironmentHelper.B1Url = "https://{subdomain}.staging.b1.church";
+    EnvironmentHelper.B1Url = "https://{subdomain}.flockandfund.com";
   };
 
   //NOTE: None of these values are secret.
   static initProd = () => {
     EnvironmentHelper.Common.GoogleAnalyticsTag = "G-47N4XQJQJ5";
     EnvironmentHelper.LessonsApi = "https://api.lessons.church";
-    EnvironmentHelper.B1Url = "https://{subdomain}.b1.church";
+    EnvironmentHelper.B1Url = "https://{subdomain}.flockandfund.com";
   };
 }

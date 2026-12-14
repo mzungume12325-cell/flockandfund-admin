@@ -20,7 +20,7 @@
       "promptAccess": "您是否希望讓上述應用程式存取 {churchName} 的以下資料？",
       "returnTo": "做出選擇後，您將被送回 {host}。",
       "scopes": {
-        "all": "您的 B1 帳戶可以存取的所有內容",
+        "all": "您的 Flock & Fund 帳戶可以存取的所有內容",
         "attendance_read": "檢視出席紀錄",
         "attendance_write": "記錄出席和簽到",
         "content_read": "檢視報名",
@@ -42,7 +42,7 @@
         "workflows_read": "檢視工作流和任務",
         "workflows_write": "執行和編輯工作流（工作流可以傳送電子郵件和簡訊）"
       },
-      "selfRegisteredNote": "此應用程式是自行向 B1 註冊的。它的權限永遠不會超過您自己的 B1 帳戶，您可以隨時在「設定 › 開發者 › 已連結的應用程式」中中斷它的連線。"
+      "selfRegisteredNote": "此應用程式是自行向 Flock & Fund 註冊的。它的權限永遠不會超過您自己的 Flock & Fund 帳戶，您可以隨時在「設定 › 開發者 › 已連結的應用程式」中中斷它的連線。"
     }
   },
   "attendance": {
@@ -526,8 +526,8 @@
     "all": "全部",
     "amount": "金額",
     "appTheme": "應用主題",
-    "b1CheckIn": "B1 CheckIn",
-    "b1Mobile": "B1 Mobile",
+    "b1CheckIn": "Check-in",
+    "b1Mobile": "Flock & Fund Mobile",
     "back": "返回",
     "backTo": "返回{name}",
     "bottom": "底部",
@@ -635,7 +635,7 @@
       "ariaSend": "傳送訊息",
       "errorAnswer": "我找不到這個問題的答案。",
       "errorGeneric": "連線至 Bez 時發生錯誤，請再試一次。",
-      "intro": "您好，我是 Bez！我可以幫助您導航 B1 Admin。請嘗試問我：",
+      "intro": "您好，我是 Bez！我可以幫助您導航 Flock & Fund。請嘗試問我：",
       "placeholderInput": "提出問題...",
       "sampleCsv": "“如何從 CSV 匯入成員？”",
       "sampleGiving": "“如何設定線上奉獻？”",
@@ -648,7 +648,7 @@
       "composing": "正在編寫答案...",
       "errorAnswer": "我找不到這個問題的答案。",
       "errorGeneric": "連線至文件助理時發生錯誤，請再試一次。",
-      "intro": "詢問關於 B1 Admin 的任何問題。例如：",
+      "intro": "詢問關於 Flock & Fund 的任何問題。例如：",
       "placeholderInput": "提出問題...",
       "sampleCsv": "“如何從 CSV 匯入成員？”",
       "sampleGiving": "“如何設定線上奉獻？”",
@@ -696,7 +696,7 @@
       "ariaSend": "傳送訊息",
       "errorAnswer": "我找不到這個問題的答案。",
       "errorGeneric": "連線至 SuperBee 時發生錯誤，請再試一次。",
-      "intro": "嘿，冠軍！我是 SuperBee — 您的 B1 Admin 強力助手。把您最棘手的問題交給我！",
+      "intro": "嘿，冠軍！我是 SuperBee — 您的 Flock & Fund 強力助手。把您最棘手的問題交給我！",
       "placeholderInput": "提出問題...",
       "sampleCsv": "“如何從 CSV 匯入成員？”",
       "sampleGiving": "“如何設定線上奉獻？”",
@@ -1254,7 +1254,7 @@
       "alreadyImported": "已匯入",
       "alreadyImportedLabel": "已匯入：",
       "clickImportMissing": "點選“匯入缺失”以匯入 {count} 筆新交易。",
-      "dateRangeDescription": "選擇日期範圍，檢查金流服務已收到但 B1 中缺少的奉獻。已記錄的奉獻會自動略過。",
+      "dateRangeDescription": "選擇日期範圍，檢查金流服務已收到但 Flock & Fund 中缺少的奉獻。已記錄的奉獻會自動略過。",
       "dateRequired": "請選擇開始和結束日期",
       "error": "錯誤",
       "errorsLabel": "錯誤：",
@@ -1274,7 +1274,7 @@
       "skipped": "已跳過",
       "skippedLabel": "已跳過：",
       "status": "狀態",
-      "subtitle": "匯入金流服務已收到但未記錄在 B1 中的奉獻",
+      "subtitle": "匯入金流服務已收到但未記錄在 Flock & Fund 中的奉獻",
       "title": "匯入缺少的奉獻",
       "totalLabel": "總計：",
       "type": "型別"
@@ -1663,7 +1663,7 @@
         "templates": "模板",
         "welcome_volunteers": {
           "heading": "歡迎志願者",
-          "message": "歡迎 感謝您志願服務。\n\n請下載 B1.Church 應用並登入以管理您的日程安排。https://support.churchapps.org/docs/b1-mobile/getting-started/installing"
+          "message": "歡迎 感謝您志願服務。\n\n請下載 Flock & Fund 應用並登入以管理您的日程安排。"
         }
       },
       "unknown": "未知"
@@ -1815,7 +1815,7 @@
       "reviewRequestedBody": "謝謝！我們的團隊已收到通知，很快就會為您的教會開啟小組郵件。您可以關閉此視窗。",
       "reviewRequestedTitle": "已申請審核",
       "reviewTitle": "小組郵件需要快速審核",
-      "reviewWhy": "來自 B1 的郵件共用同一個寄件信譽，因此此步驟可防止您的郵件被標記為垃圾郵件。",
+      "reviewWhy": "來自 Flock & Fund 的郵件共用同一個寄件信譽，因此此步驟可防止您的郵件被標記為垃圾郵件。",
       "send": "傳送郵件",
       "sendCopy": "寄送副本給我（{email}）",
       "sendDefault": "這將向符合條件的小組成員傳送電子郵件。",
@@ -2009,7 +2009,7 @@
       "signInPromptPlaceholder": "登入以查看您的小組、奉獻等內容。",
       "signInPromptText": "登入提示文字",
       "signInPromptTitle": "主畫面登入提示",
-      "subtitle": "配置 B1 Mobile 應用的設定",
+      "subtitle": "配置 Flock & Fund Mobile 應用的設定",
       "tileLayout": "版面配置",
       "tileLayoutAutoScroll": "捲動（自動）",
       "tileLayoutAutoScrollList": "捲動（自動）和清單",
@@ -2019,7 +2019,7 @@
       "tileLayoutList": "清單",
       "tileLayoutScroll": "捲動列",
       "tileLayoutTitle": "主畫面圖塊",
-      "title": "B1 Mobile"
+      "title": "Flock & Fund Mobile"
     },
     "checkInPage": {
       "addToGroup": "將新訪客加入小組",
@@ -2083,8 +2083,8 @@
       "registrationUrl": "註冊連結",
       "removePhoto": "移除",
       "saveToActivate": "儲存更改以啟用此連結。",
-      "subtitle": "配置 B1 CheckIn 自助服務機應用的設定",
-      "title": "B1 CheckIn"
+      "subtitle": "配置 Check-in 自助服務機應用的設定",
+      "title": "Check-in"
     },
     "pushNotifications": {
       "audience": "對象",
@@ -4656,7 +4656,7 @@
       "rollbackTo": "復原至 v{version}",
       "rolledBack": "已將 {name} 還原至 v{from}（另存為 v{version}）。",
       "safeMode": "安全模式",
-      "safeModeHelp": "在此瀏覽器中暫停所有自訂內容，以便排查畫面問題。不會刪除任何內容，也不會影響其他同工。您也可以在任何 B1Admin 網址後加上 ?safeMode=1。",
+      "safeModeHelp": "在此瀏覽器中暫停所有自訂內容，以便排查畫面問題。不會刪除任何內容，也不會影響其他同工。您也可以在任何 Flock & Fund 網址後加上 ?safeMode=1。",
       "safeModeOn": "安全模式已開啟：套件在此瀏覽器中已暫停。在下方關閉即可重新顯示它們。",
       "showJson": "顯示 JSON",
       "title": "自訂",
@@ -4704,7 +4704,7 @@
       "errorInvalid": "格式無效。僅輸入域名（如 yoursite.com 或 sub.yoursite.org）。不要包含 http://、路徑或斜槓。"
     },
     "domainSettingsEdit": {
-      "domMsg": "您可以讓您的 B1 網站響應任何您想要的自訂域名。在此處輸入關聯的域名，然後將以下記錄新增到您的 DNS：",
+      "domMsg": "您可以讓您的 Flock & Fund 網站響應任何您想要的自訂域名。在此處輸入關聯的域名，然後將以下記錄新增到您的 DNS：",
       "domMsg2": "如果您的 DNS 提供商不允許您新增 CNAME 記錄，您可以替代使用 A 記錄：",
       "domain": "域名",
       "domains": "域名",
@@ -4889,7 +4889,7 @@
     },
     "regionSettingsEdit": {
       "dateFormat": "日期格式",
-      "helperText": "B1 中的所有日期和時間都會依照此地區的格式。",
+      "helperText": "Flock & Fund 中的所有日期和時間都會依照此地區的格式。",
       "phoneFormat": "電話號碼",
       "phoneHelperText": "本地格式會依輸入的原樣儲存號碼（例如 0701 234 5678）。號碼包含國碼時，簡訊傳送效果最佳。",
       "phoneInternational": "國際（含國碼）",
@@ -4964,7 +4964,7 @@
       "helper": "Adds the legal receipt block your country requires to printed giving statements.",
       "memberYears": "成員奉獻歷史",
       "memberYearsAll": "所有年份",
-      "memberYearsHelper": "成員可以在 B1 中檢視奉獻歷史並列印報表的年份。不影響工作人員的報表。",
+      "memberYearsHelper": "成員可以在 Flock & Fund 中檢視奉獻歷史並列印報表的年份。不影響工作人員的報表。",
       "memberYearsOff": "隱藏",
       "memberYearsThrough": "截至 {}",
       "newZealand": "New Zealand",
@@ -6850,7 +6850,7 @@
       "noPerson": "未選擇人員",
       "noTextingProvider": "尚未設定簡訊服務供應商。請在 設定 → 簡訊 中新增，否則簡訊將無法傳送。",
       "note": "備註",
-      "notifyHint": "對方會收到一封電子郵件和一則 B1 通知，其中包含該人員的姓名和卡片連結。",
+      "notifyHint": "對方會收到一封電子郵件和一則 Flock & Fund 通知，其中包含該人員的姓名和卡片連結。",
       "notifyMessage": "訊息（選填）",
       "pickAssignee": "選擇負責人",
       "pickGroup": "選擇團體",

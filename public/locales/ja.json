@@ -20,7 +20,7 @@
       "promptAccess": "上記のアプリケーションから{churchName}の以下のデータにアクセスしますか？",
       "returnTo": "選択後、{host} に戻ります。",
       "scopes": {
-        "all": "B1 アカウントでアクセスできるすべて",
+        "all": "Flock & Fund アカウントでアクセスできるすべて",
         "attendance_read": "出席を表示",
         "attendance_write": "出席とチェックインを記録",
         "content_read": "登録を表示",
@@ -42,7 +42,7 @@
         "workflows_read": "ワークフローとタスクを表示",
         "workflows_write": "ワークフローの実行と編集（メールやテキストを送信できます）"
       },
-      "selfRegisteredNote": "このアプリは B1 に自身で登録されました。あなた自身の B1 アカウントでできること以上のことは決してできず、設定 › 開発者 › 接続済みアプリからいつでも接続を解除できます。"
+      "selfRegisteredNote": "このアプリは Flock & Fund に自身で登録されました。あなた自身の Flock & Fund アカウントでできること以上のことは決してできず、設定 › 開発者 › 接続済みアプリからいつでも接続を解除できます。"
     }
   },
   "attendance": {
@@ -526,8 +526,8 @@
     "all": "すべて",
     "amount": "金額",
     "appTheme": "アプリのテーマ",
-    "b1CheckIn": "B1 CheckIn",
-    "b1Mobile": "B1 Mobile",
+    "b1CheckIn": "Check-in",
+    "b1Mobile": "Flock & Fund Mobile",
     "back": "戻る",
     "backTo": "{name} に戻る",
     "bottom": "下",
@@ -635,7 +635,7 @@
       "ariaSend": "メッセージを送信",
       "errorAnswer": "その質問への回答が見つかりませんでした。",
       "errorGeneric": "Bezへの接続中に問題が発生しました。もう一度お試しください。",
-      "intro": "こんにちは、Bezです！B1 Adminのナビゲーションをお手伝いします。試しに聞いてみてください：",
+      "intro": "こんにちは、Bezです！Flock & Fundのナビゲーションをお手伝いします。試しに聞いてみてください：",
       "placeholderInput": "質問を入力...",
       "sampleCsv": "「CSVからメンバーをインポートするには？」",
       "sampleGiving": "「オンライン献金を設定するには？」",
@@ -648,7 +648,7 @@
       "composing": "回答を作成中...",
       "errorAnswer": "その質問への回答が見つかりませんでした。",
       "errorGeneric": "ドキュメントアシスタントへの接続中に問題が発生しました。もう一度お試しください。",
-      "intro": "B1 Adminについて質問してください。例：",
+      "intro": "Flock & Fundについて質問してください。例：",
       "placeholderInput": "質問を入力...",
       "sampleCsv": "「CSVからメンバーをインポートするには？」",
       "sampleGiving": "「オンライン献金を設定するには？」",
@@ -696,7 +696,7 @@
       "ariaSend": "メッセージを送信",
       "errorAnswer": "その質問への回答が見つかりませんでした。",
       "errorGeneric": "SuperBeeへの接続中に問題が発生しました。もう一度お試しください。",
-      "intro": "やあ、チャンピオン！僕はSuperBee、B1 Adminのスーパーパワー。一番難しい質問でぶつけてきて！",
+      "intro": "やあ、チャンピオン！僕はSuperBee、Flock & Fundのスーパーパワー。一番難しい質問でぶつけてきて！",
       "placeholderInput": "質問を入力...",
       "sampleCsv": "「CSVからメンバーをインポートするには？」",
       "sampleGiving": "「オンライン献金を設定するには？」",
@@ -1254,7 +1254,7 @@
       "alreadyImported": "インポート済み",
       "alreadyImportedLabel": "インポート済み：",
       "clickImportMissing": "「不足分をインポート」をクリックして、{count}件の新しいトランザクションをインポートします。",
-      "dateRangeDescription": "決済ゲートウェイが受け取ったものの B1 に記録されていない献金を確認する期間を選択してください。すでに記録済みの献金は自動的にスキップされます。",
+      "dateRangeDescription": "決済ゲートウェイが受け取ったものの Flock & Fund に記録されていない献金を確認する期間を選択してください。すでに記録済みの献金は自動的にスキップされます。",
       "dateRequired": "開始日と終了日の両方を選択してください",
       "error": "エラー",
       "errorsLabel": "エラー：",
@@ -1274,7 +1274,7 @@
       "skipped": "スキップ",
       "skippedLabel": "スキップ：",
       "status": "ステータス",
-      "subtitle": "決済ゲートウェイが受け取ったものの B1 に記録されていない献金をインポートします",
+      "subtitle": "決済ゲートウェイが受け取ったものの Flock & Fund に記録されていない献金をインポートします",
       "title": "不足している献金をインポート",
       "totalLabel": "合計：",
       "type": "タイプ"
@@ -1663,7 +1663,7 @@
         "templates": "テンプレート",
         "welcome_volunteers": {
           "heading": "奉仕者へのご挨拶",
-          "message": "ようこそ。奉仕にご参加くださりありがとうございます。\n\nB1.Church アプリをダウンロードしてログインし、ご自分の予定を管理してください。https://support.churchapps.org/docs/b1-mobile/getting-started/installing"
+          "message": "ようこそ。奉仕にご参加くださりありがとうございます。\n\nFlock & Fund アプリをダウンロードしてログインし、ご自分の予定を管理してください。"
         }
       },
       "unknown": "不明"
@@ -1815,7 +1815,7 @@
       "reviewRequestedBody": "ありがとうございます！チームに通知されました。まもなく貴教会のグループメールが有効になります。このウィンドウは閉じてかまいません。",
       "reviewRequestedTitle": "審査を申請しました",
       "reviewTitle": "グループメールには簡単な審査が必要です",
-      "reviewWhy": "B1 からのメールは送信元の評価を共有しているため、この手順によりメッセージが迷惑メールと判定されるのを防ぎます。",
+      "reviewWhy": "Flock & Fund からのメールは送信元の評価を共有しているため、この手順によりメッセージが迷惑メールと判定されるのを防ぎます。",
       "send": "メールを送信",
       "sendCopy": "自分にもコピーを送信 ({email})",
       "sendDefault": "これにより、対象となるグループメンバーにメールが送信されます。",
@@ -2009,7 +2009,7 @@
       "signInPromptPlaceholder": "サインインすると、グループや献金などを確認できます。",
       "signInPromptText": "サインイン案内のテキスト",
       "signInPromptTitle": "ホーム画面のサインイン案内",
-      "subtitle": "B1 Mobile アプリの設定を行います",
+      "subtitle": "Flock & Fund Mobile アプリの設定を行います",
       "tileLayout": "レイアウト",
       "tileLayoutAutoScroll": "スクロール（自動）",
       "tileLayoutAutoScrollList": "スクロール（自動）とリスト",
@@ -2019,7 +2019,7 @@
       "tileLayoutList": "リスト",
       "tileLayoutScroll": "スクロール行",
       "tileLayoutTitle": "ホーム画面のタイル",
-      "title": "B1 Mobile"
+      "title": "Flock & Fund Mobile"
     },
     "checkInPage": {
       "addToGroup": "新しいゲストをグループに追加",
@@ -2083,8 +2083,8 @@
       "registrationUrl": "登録リンク",
       "removePhoto": "削除",
       "saveToActivate": "変更を保存してこのリンクを有効にしてください。",
-      "subtitle": "B1 CheckIn キオスクアプリの設定を行います",
-      "title": "B1 CheckIn"
+      "subtitle": "Check-in キオスクアプリの設定を行います",
+      "title": "Check-in"
     },
     "pushNotifications": {
       "audience": "対象者",
@@ -4656,7 +4656,7 @@
       "rollbackTo": "v{version} にロールバック",
       "rolledBack": "{name} を v{from} に復元しました（v{version} として保存）。",
       "safeMode": "セーフモード",
-      "safeModeHelp": "画面のトラブルシューティングのため、このブラウザーですべてのカスタマイズを一時停止します。何も削除されず、他のスタッフにも影響しません。任意の B1Admin のアドレスに ?safeMode=1 を追加することもできます。",
+      "safeModeHelp": "画面のトラブルシューティングのため、このブラウザーですべてのカスタマイズを一時停止します。何も削除されず、他のスタッフにも影響しません。任意の Flock & Fund のアドレスに ?safeMode=1 を追加することもできます。",
       "safeModeOn": "セーフモードがオンです：このブラウザーではパックが一時停止されています。再度表示するには、下でオフにしてください。",
       "showJson": "JSON を表示",
       "title": "カスタマイズ",
@@ -4704,7 +4704,7 @@
       "errorInvalid": "形式が正しくありません。ドメインのみを入力してください（例: yoursite.com、sub.yoursite.org）。http:// やパス、末尾のスラッシュは含めないでください。"
     },
     "domainSettingsEdit": {
-      "domMsg": "B1 のウェブサイトは、お好きな独自ドメインで表示できます。ここに対象のドメイン名を入力し、DNS に次のレコードを追加してください:",
+      "domMsg": "Flock & Fund のウェブサイトは、お好きな独自ドメインで表示できます。ここに対象のドメイン名を入力し、DNS に次のレコードを追加してください:",
       "domMsg2": "DNS プロバイダーで CNAME レコードを追加できない場合は、代わりに A レコードを使用できます:",
       "domain": "ドメイン",
       "domains": "ドメイン",
@@ -4889,7 +4889,7 @@
     },
     "regionSettingsEdit": {
       "dateFormat": "日付の形式",
-      "helperText": "B1 全体の日付と時刻は、この地域の形式に従います。",
+      "helperText": "Flock & Fund 全体の日付と時刻は、この地域の形式に従います。",
       "phoneFormat": "電話番号",
       "phoneHelperText": "国内形式では、番号を入力したとおりに保存します（例: 0701 234 5678）。SMS送信は、番号に国番号が含まれている場合に最も確実に機能します。",
       "phoneInternational": "国際形式（国番号付き）",
@@ -4964,7 +4964,7 @@
       "helper": "印刷する献金証明書に、その国で必要とされる法定の領収書欄を追加します。",
       "memberYears": "メンバーの献金履歴",
       "memberYearsAll": "すべての年",
-      "memberYearsHelper": "メンバーが B1 の献金履歴で表示し、証明書を印刷できる年を設定します。スタッフの証明書には影響しません。",
+      "memberYearsHelper": "メンバーが Flock & Fund の献金履歴で表示し、証明書を印刷できる年を設定します。スタッフの証明書には影響しません。",
       "memberYearsOff": "非表示",
       "memberYearsThrough": "{} まで",
       "newZealand": "ニュージーランド",
@@ -6850,7 +6850,7 @@
       "noPerson": "人が選択されていません",
       "noTextingProvider": "SMS プロバイダーが設定されていません。設定 → SMS で追加しないと、メッセージは送信されません。",
       "note": "メモ",
-      "notifyHint": "その人の名前とカードへのリンクを含むメールと B1 の通知が届きます。",
+      "notifyHint": "その人の名前とカードへのリンクを含むメールと Flock & Fund の通知が届きます。",
       "notifyMessage": "メッセージ（任意）",
       "pickAssignee": "担当者を選択",
       "pickGroup": "グループを選択",

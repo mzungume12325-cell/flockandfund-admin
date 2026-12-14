@@ -20,7 +20,7 @@
       "promptAccess": "Doriți ca aplicația de mai sus să acceseze următoarele date de la {churchName}?",
       "returnTo": "După ce alegeți, veți fi trimis înapoi la {host}.",
       "scopes": {
-        "all": "Tot ce poate accesa contul dumneavoastră B1",
+        "all": "Tot ce poate accesa contul dumneavoastră Flock & Fund",
         "attendance_read": "Vizualizare prezență",
         "attendance_write": "Înregistrare prezență și check-in",
         "content_read": "Vizualizare înscrieri",
@@ -42,7 +42,7 @@
         "workflows_read": "Vizualizare fluxuri de lucru și sarcini",
         "workflows_write": "Rulare și editare fluxuri de lucru, care pot trimite emailuri și SMS-uri"
       },
-      "selfRegisteredNote": "Această aplicație s-a înregistrat singură în B1. Nu poate face niciodată mai mult decât contul dumneavoastră B1 și o puteți deconecta oricând din Setări › Dezvoltator › Aplicații conectate."
+      "selfRegisteredNote": "Această aplicație s-a înregistrat singură în Flock & Fund. Nu poate face niciodată mai mult decât contul dumneavoastră Flock & Fund și o puteți deconecta oricând din Setări › Dezvoltator › Aplicații conectate."
     }
   },
   "attendance": {
@@ -526,7 +526,7 @@
     "all": "Toate",
     "amount": "Suma",
     "appTheme": "Tema aplicației",
-    "b1CheckIn": "B1 CheckIn",
+    "b1CheckIn": "Check-in",
     "b1Mobile": "Portalul membrilor",
     "back": "Înapoi",
     "backTo": "Înapoi la {name}",
@@ -635,7 +635,7 @@
       "ariaSend": "Trimite mesaj",
       "errorAnswer": "Nu am găsit un răspuns la asta.",
       "errorGeneric": "Ceva nu a funcționat în legătura cu Bez. Încercați din nou.",
-      "intro": "Salut, eu sunt Bez! Vă pot ajuta să vă orientați în B1 Admin. Încercați să mă întrebați:",
+      "intro": "Salut, eu sunt Bez! Vă pot ajuta să vă orientați în Flock & Fund. Încercați să mă întrebați:",
       "placeholderInput": "Puneți o întrebare...",
       "sampleCsv": "„Cum import membri dintr-un fișier CSV?”",
       "sampleGiving": "„Cum configurez donațiile online?”",
@@ -648,7 +648,7 @@
       "composing": "Se scrie răspunsul...",
       "errorAnswer": "Nu am găsit un răspuns la asta.",
       "errorGeneric": "Ceva nu a funcționat în legătura cu asistentul pentru documentație. Încercați din nou.",
-      "intro": "Puneți orice întrebare despre B1 Admin. De exemplu:",
+      "intro": "Puneți orice întrebare despre Flock & Fund. De exemplu:",
       "placeholderInput": "Puneți o întrebare...",
       "sampleCsv": "„Cum import membri dintr-un fișier CSV?”",
       "sampleGiving": "„Cum configurez donațiile online?”",
@@ -696,7 +696,7 @@
       "ariaSend": "Trimite mesaj",
       "errorAnswer": "Nu am găsit un răspuns la asta.",
       "errorGeneric": "Ceva nu a funcționat în legătura cu SuperBee. Încercați din nou.",
-      "intro": "Salut, campionule! Eu sunt SuperBee — motorul tău din B1 Admin. Pune-mi cele mai grele întrebări!",
+      "intro": "Salut, campionule! Eu sunt SuperBee — motorul tău din Flock & Fund. Pune-mi cele mai grele întrebări!",
       "placeholderInput": "Puneți o întrebare...",
       "sampleCsv": "„Cum import membri dintr-un fișier CSV?”",
       "sampleGiving": "„Cum configurez donațiile online?”",
@@ -1254,7 +1254,7 @@
       "alreadyImported": "Deja importat",
       "alreadyImportedLabel": "Deja importate:",
       "clickImportMissing": "Apăsați „Importă lipsă” ca să importați {count} tranzacții noi.",
-      "dateRangeDescription": "Alegeți intervalul de date în care să căutați daruri primite de procesatorul de plăți, dar care lipsesc din B1. Darurile deja înregistrate sunt omise automat.",
+      "dateRangeDescription": "Alegeți intervalul de date în care să căutați daruri primite de procesatorul de plăți, dar care lipsesc din Flock & Fund. Darurile deja înregistrate sunt omise automat.",
       "dateRequired": "Selectați atât data de început, cât și data de sfârșit",
       "error": "Eroare",
       "errorsLabel": "Erori:",
@@ -1274,7 +1274,7 @@
       "skipped": "Omis",
       "skippedLabel": "Omise:",
       "status": "Stare",
-      "subtitle": "Importați darurile primite de procesatorul de plăți care nu au fost înregistrate în B1",
+      "subtitle": "Importați darurile primite de procesatorul de plăți care nu au fost înregistrate în Flock & Fund",
       "title": "Importă darurile lipsă",
       "totalLabel": "Total:",
       "type": "Tip"
@@ -1663,7 +1663,7 @@
         "templates": "Șabloane",
         "welcome_volunteers": {
           "heading": "Bun venit, voluntari",
-          "message": "Bun venit și mulțumim că slujiți.\n\nDescărcați aplicația B1.Church și autentificați-vă ca să vă gestionați programul. https://support.churchapps.org/docs/b1-mobile/getting-started/installing"
+          "message": "Bun venit și mulțumim că slujiți.\n\nDescărcați aplicația Flock & Fund și autentificați-vă ca să vă gestionați programul."
         }
       },
       "unknown": "Necunoscut"
@@ -1815,7 +1815,7 @@
       "reviewRequestedBody": "Mulțumim! Echipa noastră a fost anunțată și va activa în curând emailurile către grupuri pentru biserica dumneavoastră. Puteți închide această fereastră.",
       "reviewRequestedTitle": "Verificare cerută",
       "reviewTitle": "Emailurile către grupuri au nevoie de o scurtă verificare",
-      "reviewWhy": "Emailurile din B1 au o reputație de trimitere comună, așa că acest pas vă protejează mesajele de a fi marcate ca spam.",
+      "reviewWhy": "Emailurile din Flock & Fund au o reputație de trimitere comună, așa că acest pas vă protejează mesajele de a fi marcate ca spam.",
       "send": "Trimite emailul",
       "sendCopy": "Trimite-mi o copie ({email})",
       "sendDefault": "Se va trimite un email membrilor eligibili ai grupului.",
@@ -2009,7 +2009,7 @@
       "signInPromptPlaceholder": "Conectați-vă pentru a vedea grupurile, donațiile și multe altele.",
       "signInPromptText": "Textul invitației de autentificare",
       "signInPromptTitle": "Invitația de autentificare de pe ecranul principal",
-      "subtitle": "Directorul membrilor, vizibilitatea și mesajele pentru aplicația B1.church",
+      "subtitle": "Directorul membrilor, vizibilitatea și mesajele pentru aplicația Flock & Fund",
       "tileLayout": "Aspect",
       "tileLayoutAutoScroll": "Derulare (automată)",
       "tileLayoutAutoScrollList": "Derulare (automată) și listă",
@@ -2083,8 +2083,8 @@
       "registrationUrl": "Link de înregistrare",
       "removePhoto": "Elimină",
       "saveToActivate": "Salvați modificările ca să activați acest link.",
-      "subtitle": "Configurați setările pentru aplicația de check-in B1 CheckIn",
-      "title": "B1 CheckIn"
+      "subtitle": "Configurați setările pentru aplicația de check-in Check-in",
+      "title": "Check-in"
     },
     "pushNotifications": {
       "audience": "Public",
@@ -4656,7 +4656,7 @@
       "rollbackTo": "Revino la v{version}",
       "rolledBack": "{name} a fost restaurat la v{from} (salvat ca v{version}).",
       "safeMode": "Mod sigur",
-      "safeModeHelp": "Suspendați toate personalizările în acest browser pentru a depana un ecran. Nu se șterge nimic, iar ceilalți membri ai echipei nu sunt afectați. Puteți adăuga și ?safeMode=1 la orice adresă B1Admin.",
+      "safeModeHelp": "Suspendați toate personalizările în acest browser pentru a depana un ecran. Nu se șterge nimic, iar ceilalți membri ai echipei nu sunt afectați. Puteți adăuga și ?safeMode=1 la orice adresă Flock & Fund.",
       "safeModeOn": "Modul sigur este activ: pachetele sunt suspendate în acest browser. Dezactivați-l mai jos pentru a le vedea din nou.",
       "showJson": "Arată JSON",
       "title": "Personalizări",
@@ -4704,7 +4704,7 @@
       "errorInvalid": "Format invalid. Introduceți doar domeniul (de ex. siteul-tau.ro sau sub.siteul-tau.org). Nu includeți http://, căi sau bare oblice la final."
     },
     "domainSettingsEdit": {
-      "domMsg": "Site-ul B1 poate răspunde la orice domeniu propriu doriți. Introduceți aici numele domeniului, apoi adăugați următoarea înregistrare în DNS:",
+      "domMsg": "Site-ul Flock & Fund poate răspunde la orice domeniu propriu doriți. Introduceți aici numele domeniului, apoi adăugați următoarea înregistrare în DNS:",
       "domMsg2": "Dacă furnizorul DNS nu vă permite să adăugați o înregistrare CNAME, puteți folosi o înregistrare A:",
       "domain": "Domeniu",
       "domains": "Domenii",
@@ -4883,13 +4883,13 @@
     },
     "mobileAppSettings": {
       "addTab": "Adaugă filă",
-      "subtitle": "Filele din aplicația B1.church",
+      "subtitle": "Filele din aplicația Flock & Fund",
       "tabBarNote": "Primele trei file apar în bara de jos a telefonului; restul sunt la Mai mult.",
       "title": "Navigare"
     },
     "regionSettingsEdit": {
       "dateFormat": "Formatul datei",
-      "helperText": "Datele și orele din B1 urmează formatul acestei regiuni.",
+      "helperText": "Datele și orele din Flock & Fund urmează formatul acestei regiuni.",
       "phoneFormat": "Numere de telefon",
       "phoneHelperText": "Local salvează numerele exact cum sunt scrise (de ex. 0721 234 567). SMS-urile funcționează cel mai bine când numerele includ prefixul țării.",
       "phoneInternational": "Internațional (cu prefixul țării)",
@@ -4964,7 +4964,7 @@
       "helper": "Adaugă pe extrasele de donații tipărite blocul legal de chitanță cerut în țara dumneavoastră.",
       "memberYears": "Istoricul donațiilor membrilor",
       "memberYearsAll": "Toți anii",
-      "memberYearsHelper": "Ce ani pot vedea membrii în istoricul donațiilor și pentru ce ani pot tipări extrase în B1. Extrasele personalului nu sunt afectate.",
+      "memberYearsHelper": "Ce ani pot vedea membrii în istoricul donațiilor și pentru ce ani pot tipări extrase în Flock & Fund. Extrasele personalului nu sunt afectate.",
       "memberYearsOff": "Ascuns",
       "memberYearsThrough": "Până la {}",
       "newZealand": "Noua Zeelandă",
@@ -5989,7 +5989,7 @@
       "errSave": "Redirecționarea nu a putut fi salvată.",
       "fromPath": "De la calea",
       "ga4": "ID de măsurare GA4",
-      "ga4Hint": "Format: G-XXXXXXXXXX. Urmărește și aplicația B1 (display_mode: installed sau browser).",
+      "ga4Hint": "Format: G-XXXXXXXXXX. Urmărește și aplicația Flock & Fund (display_mode: installed sau browser).",
       "normalizeHint": "Căile se normalizează: cu litere mici, cu bară oblică la început și fără bară la final.",
       "title": "Redirecționări și statistici",
       "toPath": "La calea"
@@ -6225,7 +6225,7 @@
       "empty": "Niciun site suplimentar încă.",
       "name": "Nume",
       "subDomain": "Subdomeniu",
-      "subDomainHint": "Doar litere mici și cifre. Devine {subdomain}.b1.church",
+      "subDomainHint": "Doar litere mici și cifre. Devine {subdomain}.flockandfund.com",
       "title": "Site-uri"
     },
     "socialIconsEdit": {
@@ -6850,7 +6850,7 @@
       "noPerson": "Nicio persoană selectată",
       "noTextingProvider": "Nu este configurat niciun furnizor de SMS. Adăugați unul din Setări → SMS-uri, altfel SMS-urile nu vor pleca.",
       "note": "Notă",
-      "notifyHint": "Primesc un email și o notificare B1 cu numele persoanei și un link spre fișă.",
+      "notifyHint": "Primesc un email și o notificare Flock & Fund cu numele persoanei și un link spre fișă.",
       "notifyMessage": "Mesaj (opțional)",
       "pickAssignee": "Alege responsabilul",
       "pickGroup": "Alege grupul",

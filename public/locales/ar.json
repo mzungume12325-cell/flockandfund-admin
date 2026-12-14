@@ -20,7 +20,7 @@
       "promptAccess": "هل ترغب في الوصول إلى البيانات التالية من {churchName} في التطبيق المذكور أعلاه؟",
       "returnTo": "بعد أن تختار، ستتم إعادتك إلى {host}.",
       "scopes": {
-        "all": "كل ما يمكن لحسابك في B1 الوصول إليه",
+        "all": "كل ما يمكن لحسابك في Flock & Fund الوصول إليه",
         "attendance_read": "عرض الحضور",
         "attendance_write": "تسجيل الحضور وتسجيلات الوصول",
         "content_read": "عرض التسجيلات",
@@ -42,7 +42,7 @@
         "workflows_read": "عرض سير العمل والمهام",
         "workflows_write": "تشغيل سير العمل وتحريره، والذي يمكنه إرسال البريد الإلكتروني والرسائل النصية"
       },
-      "selfRegisteredNote": "سجّل هذا التطبيق نفسه لدى B1. لا يمكنه أبداً أن يفعل أكثر مما يستطيعه حسابك في B1، ويمكنك فصله في أي وقت من الإعدادات › المطور › التطبيقات المتصلة."
+      "selfRegisteredNote": "سجّل هذا التطبيق نفسه لدى Flock & Fund. لا يمكنه أبداً أن يفعل أكثر مما يستطيعه حسابك في Flock & Fund، ويمكنك فصله في أي وقت من الإعدادات › المطور › التطبيقات المتصلة."
     }
   },
   "attendance": {
@@ -526,8 +526,8 @@
     "all": "الكل",
     "amount": "Amount",
     "appTheme": "App Theme",
-    "b1CheckIn": "B1 CheckIn",
-    "b1Mobile": "B1 Mobile",
+    "b1CheckIn": "Check-in",
+    "b1Mobile": "Flock & Fund Mobile",
     "back": "رجوع",
     "backTo": "العودة إلى {name}",
     "bottom": "Bottom",
@@ -635,7 +635,7 @@
       "ariaSend": "إرسال الرسالة",
       "errorAnswer": "لم أتمكن من العثور على إجابة لذلك.",
       "errorGeneric": "حدث خطأ أثناء الاتصال بـ Bez. يرجى المحاولة مرة أخرى.",
-      "intro": "مرحبًا، أنا Bez! يمكنني مساعدتك في التنقل في B1 Admin. حاول أن تسألني:",
+      "intro": "مرحبًا، أنا Bez! يمكنني مساعدتك في التنقل في Flock & Fund. حاول أن تسألني:",
       "placeholderInput": "اطرح سؤالاً...",
       "sampleCsv": "\"كيف أستورد الأعضاء من ملف CSV؟\"",
       "sampleGiving": "\"كيف أُعدّ التبرعات عبر الإنترنت؟\"",
@@ -648,7 +648,7 @@
       "composing": "جارٍ تأليف الإجابة...",
       "errorAnswer": "لم أتمكن من العثور على إجابة لذلك.",
       "errorGeneric": "حدث خطأ أثناء الاتصال بمساعد الوثائق. يرجى المحاولة مرة أخرى.",
-      "intro": "اطرح أي سؤال حول B1 Admin. على سبيل المثال:",
+      "intro": "اطرح أي سؤال حول Flock & Fund. على سبيل المثال:",
       "placeholderInput": "اطرح سؤالاً...",
       "sampleCsv": "\"كيف أستورد الأعضاء من ملف CSV؟\"",
       "sampleGiving": "\"كيف أُعدّ التبرعات عبر الإنترنت؟\"",
@@ -696,7 +696,7 @@
       "ariaSend": "إرسال الرسالة",
       "errorAnswer": "لم أتمكن من العثور على إجابة لذلك.",
       "errorGeneric": "حدث خطأ أثناء الاتصال بـ SuperBee. يرجى المحاولة مرة أخرى.",
-      "intro": "مرحبًا، أيها البطل! أنا SuperBee - قوتك في B1 Admin. اطرح علي أصعب أسئلتك!",
+      "intro": "مرحبًا، أيها البطل! أنا SuperBee - قوتك في Flock & Fund. اطرح علي أصعب أسئلتك!",
       "placeholderInput": "اطرح سؤالاً...",
       "sampleCsv": "\"كيف أستورد الأعضاء من ملف CSV؟\"",
       "sampleGiving": "\"كيف أُعدّ التبرعات عبر الإنترنت؟\"",
@@ -1254,7 +1254,7 @@
       "alreadyImported": "تم استيراده بالفعل",
       "alreadyImportedLabel": "تم استيراده بالفعل:",
       "clickImportMissing": "انقر على \"استيراد المفقود\" لاستيراد {count} معاملة جديدة.",
-      "dateRangeDescription": "اختر النطاق الزمني للبحث عن التبرعات التي استلمتها بوابة الدفع لديك ولكنها غير موجودة في B1. يتم تخطي التبرعات المسجلة مسبقًا تلقائيًا.",
+      "dateRangeDescription": "اختر النطاق الزمني للبحث عن التبرعات التي استلمتها بوابة الدفع لديك ولكنها غير موجودة في Flock & Fund. يتم تخطي التبرعات المسجلة مسبقًا تلقائيًا.",
       "dateRequired": "يرجى اختيار تاريخ البدء والانتهاء",
       "error": "خطأ",
       "errorsLabel": "أخطاء:",
@@ -1274,7 +1274,7 @@
       "skipped": "تم تخطيه",
       "skippedLabel": "تم تخطيه:",
       "status": "الحالة",
-      "subtitle": "استورد التبرعات التي استلمتها بوابة الدفع لديك ولم تُسجَّل في B1",
+      "subtitle": "استورد التبرعات التي استلمتها بوابة الدفع لديك ولم تُسجَّل في Flock & Fund",
       "title": "استيراد التبرعات المفقودة",
       "totalLabel": "الإجمالي:",
       "type": "النوع"
@@ -1663,7 +1663,7 @@
         "templates": "Templates",
         "welcome_volunteers": {
           "heading": "Welcome Volunteers",
-          "message": "Welcome Thank you for volunteering.\n\nPlease download the B1.Church app and login to manage your schedule. https://support.churchapps.org/docs/b1-mobile/getting-started/installing"
+          "message": "Welcome Thank you for volunteering.\n\nPlease download the Flock & Fund app and login to manage your schedule."
         }
       },
       "unknown": "غير معروف"
@@ -1815,7 +1815,7 @@
       "reviewRequestedBody": "شكرًا! تم إخطار فريقنا وسيقوم بتفعيل البريد الإلكتروني للمجموعات لكنيستك قريبًا. يمكنك إغلاق هذه النافذة.",
       "reviewRequestedTitle": "تم طلب المراجعة",
       "reviewTitle": "البريد الإلكتروني للمجموعة يحتاج إلى مراجعة سريعة",
-      "reviewWhy": "تشترك رسائل B1 في سمعة إرسال واحدة، لذا تحمي هذه الخطوة رسائلك من أن تُصنَّف كرسائل غير مرغوب فيها.",
+      "reviewWhy": "تشترك رسائل Flock & Fund في سمعة إرسال واحدة، لذا تحمي هذه الخطوة رسائلك من أن تُصنَّف كرسائل غير مرغوب فيها.",
       "send": "إرسال بريد إلكتروني",
       "sendCopy": "أرسل لي نسخة ({email})",
       "sendDefault": "سيتم إرسال بريد إلكتروني إلى أعضاء المجموعة المؤهلين.",
@@ -2009,7 +2009,7 @@
       "signInPromptPlaceholder": "سجّل الدخول لرؤية مجموعاتك وتبرعاتك والمزيد.",
       "signInPromptText": "نص مطالبة تسجيل الدخول",
       "signInPromptTitle": "مطالبة تسجيل الدخول على الشاشة الرئيسية",
-      "subtitle": "Configure settings for the B1 Mobile app",
+      "subtitle": "Configure settings for the Flock & Fund Mobile app",
       "tileLayout": "التخطيط",
       "tileLayoutAutoScroll": "تمرير (تلقائي)",
       "tileLayoutAutoScrollList": "تمرير (تلقائي) وقائمة",
@@ -2019,7 +2019,7 @@
       "tileLayoutList": "قائمة",
       "tileLayoutScroll": "صف متمرر",
       "tileLayoutTitle": "مربعات الشاشة الرئيسية",
-      "title": "B1 Mobile"
+      "title": "Flock & Fund Mobile"
     },
     "checkInPage": {
       "addToGroup": "إضافة الضيوف الجدد إلى مجموعة",
@@ -2083,8 +2083,8 @@
       "registrationUrl": "رابط التسجيل",
       "removePhoto": "إزالة",
       "saveToActivate": "احفظ تغييراتك لتفعيل هذا الرابط.",
-      "subtitle": "Configure settings for the B1 CheckIn kiosk app",
-      "title": "B1 CheckIn"
+      "subtitle": "Configure settings for the Check-in kiosk app",
+      "title": "Check-in"
     },
     "pushNotifications": {
       "audience": "الجمهور",
@@ -4656,7 +4656,7 @@
       "rollbackTo": "الاستعادة إلى v{version}",
       "rolledBack": "تمت استعادة {name} إلى v{from} (حُفظت باسم v{version}).",
       "safeMode": "الوضع الآمن",
-      "safeModeHelp": "أوقف جميع التخصيصات مؤقتًا في هذا المتصفح لاستكشاف مشكلة في إحدى الشاشات. لن يُحذف أي شيء، ولن يتأثر الموظفون الآخرون. يمكنك أيضًا إضافة ?safeMode=1 إلى أي عنوان في B1Admin.",
+      "safeModeHelp": "أوقف جميع التخصيصات مؤقتًا في هذا المتصفح لاستكشاف مشكلة في إحدى الشاشات. لن يُحذف أي شيء، ولن يتأثر الموظفون الآخرون. يمكنك أيضًا إضافة ?safeMode=1 إلى أي عنوان في Flock & Fund.",
       "safeModeOn": "الوضع الآمن مفعّل: الحزم موقوفة مؤقتًا في هذا المتصفح. أوقف تشغيله أدناه لرؤيتها مجددًا.",
       "showJson": "إظهار JSON",
       "title": "التخصيصات",
@@ -4704,7 +4704,7 @@
       "errorInvalid": "Invalid format. Enter domain only (e.g., yoursite.com or sub.yoursite.org). Do not include http://, paths, or trailing slashes."
     },
     "domainSettingsEdit": {
-      "domMsg": "You can make your B1 website answer for any custom domain you wish.  Enter the associated domain name here and then add the following record to your DNS:",
+      "domMsg": "You can make your Flock & Fund website answer for any custom domain you wish.  Enter the associated domain name here and then add the following record to your DNS:",
       "domMsg2": "If your DNS provider will not allow you to add a CNAME record you can alternatively use an A record:",
       "domain": "Domain",
       "domains": "Domains",
@@ -4889,7 +4889,7 @@
     },
     "regionSettingsEdit": {
       "dateFormat": "تنسيق التاريخ",
-      "helperText": "تتبع التواريخ والأوقات في B1 بالكامل تنسيق هذه المنطقة.",
+      "helperText": "تتبع التواريخ والأوقات في Flock & Fund بالكامل تنسيق هذه المنطقة.",
       "phoneFormat": "أرقام الهواتف",
       "phoneHelperText": "يحفظ الخيار المحلي الأرقام كما كُتبت تمامًا (مثل 0701 234 5678). تعمل الرسائل النصية بشكل أفضل عندما تتضمن الأرقام رمز الدولة.",
       "phoneInternational": "دولي (مع رمز الدولة)",
@@ -4964,7 +4964,7 @@
       "helper": "Adds the legal receipt block your country requires to printed giving statements.",
       "memberYears": "سجل عطاء الأعضاء",
       "memberYearsAll": "كل السنوات",
-      "memberYearsHelper": "السنوات التي يمكن للأعضاء رؤيتها في سجل عطائهم وطباعة كشوف لها في B1. لا يتأثر كشوف الموظفين.",
+      "memberYearsHelper": "السنوات التي يمكن للأعضاء رؤيتها في سجل عطائهم وطباعة كشوف لها في Flock & Fund. لا يتأثر كشوف الموظفين.",
       "memberYearsOff": "مخفي",
       "memberYearsThrough": "حتى {}",
       "newZealand": "New Zealand",
@@ -6850,7 +6850,7 @@
       "noPerson": "لم يتم اختيار شخص",
       "noTextingProvider": "لم يتم إعداد مزود للرسائل النصية. أضف واحدًا من الإعدادات → الرسائل النصية وإلا فلن يتم إرسال الرسائل.",
       "note": "ملاحظة",
-      "notifyHint": "يتلقون بريداً إلكترونياً وإشعاراً في B1 يتضمن اسم الشخص ورابطاً إلى البطاقة.",
+      "notifyHint": "يتلقون بريداً إلكترونياً وإشعاراً في Flock & Fund يتضمن اسم الشخص ورابطاً إلى البطاقة.",
       "notifyMessage": "الرسالة (اختياري)",
       "pickAssignee": "اختر المسند إليه",
       "pickGroup": "اختر مجموعة",

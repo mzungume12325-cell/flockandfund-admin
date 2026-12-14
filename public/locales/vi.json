@@ -20,7 +20,7 @@
       "promptAccess": "Bạn có muốn truy cập dữ liệu sau từ {churchName} trong ứng dụng trên không?",
       "returnTo": "Sau khi bạn chọn, bạn sẽ được chuyển về {host}.",
       "scopes": {
-        "all": "Mọi thứ tài khoản B1 của bạn có thể truy cập",
+        "all": "Mọi thứ tài khoản Flock & Fund của bạn có thể truy cập",
         "attendance_read": "Xem điểm danh",
         "attendance_write": "Ghi nhận điểm danh và check-in",
         "content_read": "Xem đăng ký",
@@ -42,7 +42,7 @@
         "workflows_read": "Xem quy trình và nhiệm vụ",
         "workflows_write": "Chạy và chỉnh sửa quy trình, có thể gửi email và tin nhắn SMS"
       },
-      "selfRegisteredNote": "Ứng dụng này đã tự đăng ký với B1. Ứng dụng không bao giờ có thể làm nhiều hơn những gì tài khoản B1 của bạn có thể làm, và bạn có thể ngắt kết nối bất cứ lúc nào trong Cài đặt › Nhà phát triển › Ứng dụng đã kết nối."
+      "selfRegisteredNote": "Ứng dụng này đã tự đăng ký với Flock & Fund. Ứng dụng không bao giờ có thể làm nhiều hơn những gì tài khoản Flock & Fund của bạn có thể làm, và bạn có thể ngắt kết nối bất cứ lúc nào trong Cài đặt › Nhà phát triển › Ứng dụng đã kết nối."
     }
   },
   "attendance": {
@@ -526,8 +526,8 @@
     "all": "Tất cả",
     "amount": "Amount",
     "appTheme": "App Theme",
-    "b1CheckIn": "B1 CheckIn",
-    "b1Mobile": "B1 Mobile",
+    "b1CheckIn": "Check-in",
+    "b1Mobile": "Flock & Fund Mobile",
     "back": "Quay lại",
     "backTo": "Quay lại {name}",
     "bottom": "Bottom",
@@ -635,7 +635,7 @@
       "ariaSend": "Gửi tin nhắn",
       "errorAnswer": "Tôi không tìm được câu trả lời cho câu hỏi đó.",
       "errorGeneric": "Đã xảy ra lỗi khi kết nối với Bez. Vui lòng thử lại.",
-      "intro": "Chào, tôi là Bez! Tôi có thể giúp bạn điều hướng B1 Admin. Hãy thử hỏi tôi:",
+      "intro": "Chào, tôi là Bez! Tôi có thể giúp bạn điều hướng Flock & Fund. Hãy thử hỏi tôi:",
       "placeholderInput": "Đặt câu hỏi...",
       "sampleCsv": "\"Làm cách nào để nhập thành viên từ CSV?\"",
       "sampleGiving": "\"Làm cách nào để thiết lập đóng góp trực tuyến?\"",
@@ -648,7 +648,7 @@
       "composing": "Đang soạn câu trả lời...",
       "errorAnswer": "Tôi không tìm được câu trả lời cho câu hỏi đó.",
       "errorGeneric": "Đã xảy ra lỗi khi kết nối với trợ lý tài liệu. Vui lòng thử lại.",
-      "intro": "Hỏi bất kỳ câu hỏi nào về B1 Admin. Ví dụ:",
+      "intro": "Hỏi bất kỳ câu hỏi nào về Flock & Fund. Ví dụ:",
       "placeholderInput": "Đặt câu hỏi...",
       "sampleCsv": "\"Làm cách nào để nhập thành viên từ CSV?\"",
       "sampleGiving": "\"Làm cách nào để thiết lập đóng góp trực tuyến?\"",
@@ -696,7 +696,7 @@
       "ariaSend": "Gửi tin nhắn",
       "errorAnswer": "Tôi không tìm được câu trả lời cho câu hỏi đó.",
       "errorGeneric": "Đã xảy ra lỗi khi kết nối với SuperBee. Vui lòng thử lại.",
-      "intro": "Chào bạn, nhà vô địch! Tôi là SuperBee — sức mạnh B1 Admin của bạn. Hãy hỏi tôi những câu hỏi khó nhất của bạn!",
+      "intro": "Chào bạn, nhà vô địch! Tôi là SuperBee — sức mạnh Flock & Fund của bạn. Hãy hỏi tôi những câu hỏi khó nhất của bạn!",
       "placeholderInput": "Đặt câu hỏi...",
       "sampleCsv": "\"Làm cách nào để nhập thành viên từ CSV?\"",
       "sampleGiving": "\"Làm cách nào để thiết lập đóng góp trực tuyến?\"",
@@ -1254,7 +1254,7 @@
       "alreadyImported": "Đã nhập",
       "alreadyImportedLabel": "Đã nhập:",
       "clickImportMissing": "Nhấp \"Nhập thiếu\" để nhập {count} giao dịch mới.",
-      "dateRangeDescription": "Chọn khoảng thời gian để kiểm tra các khoản dâng mà cổng thanh toán của bạn đã nhận nhưng B1 còn thiếu. Các khoản dâng đã được ghi nhận sẽ tự động được bỏ qua.",
+      "dateRangeDescription": "Chọn khoảng thời gian để kiểm tra các khoản dâng mà cổng thanh toán của bạn đã nhận nhưng Flock & Fund còn thiếu. Các khoản dâng đã được ghi nhận sẽ tự động được bỏ qua.",
       "dateRequired": "Vui lòng chọn cả ngày bắt đầu và ngày kết thúc",
       "error": "Lỗi",
       "errorsLabel": "Lỗi:",
@@ -1274,7 +1274,7 @@
       "skipped": "Đã bỏ qua",
       "skippedLabel": "Đã bỏ qua:",
       "status": "Trạng thái",
-      "subtitle": "Nhập các khoản dâng mà cổng thanh toán của bạn đã nhận nhưng chưa được ghi nhận trong B1",
+      "subtitle": "Nhập các khoản dâng mà cổng thanh toán của bạn đã nhận nhưng chưa được ghi nhận trong Flock & Fund",
       "title": "Nhập các khoản dâng bị thiếu",
       "totalLabel": "Tổng:",
       "type": "Loại"
@@ -1663,7 +1663,7 @@
         "templates": "Templates",
         "welcome_volunteers": {
           "heading": "Welcome Volunteers",
-          "message": "Welcome Thank you for volunteering.\n\nPlease Tải xuống the B1.Church app and Đăng nhập to manage your schedule. https://support.churchapps.org/docs/b1-mobile/getting-started/installing"
+          "message": "Welcome Thank you for volunteering.\n\nPlease Tải xuống the Flock & Fund app and Đăng nhập to manage your schedule."
         }
       },
       "unknown": "Không xác định"
@@ -1815,7 +1815,7 @@
       "reviewRequestedBody": "Cảm ơn bạn! Nhóm của chúng tôi đã được thông báo và sẽ sớm bật email nhóm cho nhà thờ của bạn. Bạn có thể đóng cửa sổ này.",
       "reviewRequestedTitle": "Đã yêu cầu xem xét",
       "reviewTitle": "Email nhóm cần được xem xét nhanh",
-      "reviewWhy": "Email gửi từ B1 dùng chung một uy tín gửi thư, vì vậy bước này giúp tin nhắn của bạn không bị đánh dấu là thư rác.",
+      "reviewWhy": "Email gửi từ Flock & Fund dùng chung một uy tín gửi thư, vì vậy bước này giúp tin nhắn của bạn không bị đánh dấu là thư rác.",
       "send": "Gửi email",
       "sendCopy": "Gửi cho tôi một bản sao ({email})",
       "sendDefault": "Email này sẽ được gửi đến các thành viên nhóm đủ điều kiện.",
@@ -2009,7 +2009,7 @@
       "signInPromptPlaceholder": "Đăng nhập để xem nhóm, khoản dâng hiến và nhiều hơn nữa.",
       "signInPromptText": "Nội dung lời nhắc đăng nhập",
       "signInPromptTitle": "Lời nhắc đăng nhập trên màn hình chính",
-      "subtitle": "Configure Cài đặt for the B1 Mobile app",
+      "subtitle": "Configure Cài đặt for the Flock & Fund Mobile app",
       "tileLayout": "Bố cục",
       "tileLayoutAutoScroll": "Cuộn (tự động)",
       "tileLayoutAutoScrollList": "Cuộn (tự động) và danh sách",
@@ -2019,7 +2019,7 @@
       "tileLayoutList": "Danh sách",
       "tileLayoutScroll": "Hàng cuộn",
       "tileLayoutTitle": "Ô trên màn hình chính",
-      "title": "B1 Mobile"
+      "title": "Flock & Fund Mobile"
     },
     "checkInPage": {
       "addToGroup": "Thêm khách mới vào nhóm",
@@ -2083,8 +2083,8 @@
       "registrationUrl": "Liên kết đăng ký",
       "removePhoto": "Xóa",
       "saveToActivate": "Lưu thay đổi để kích hoạt liên kết này.",
-      "subtitle": "Configure Cài đặt for the B1 CheckIn kiosk app",
-      "title": "B1 CheckIn"
+      "subtitle": "Configure Cài đặt for the Check-in kiosk app",
+      "title": "Check-in"
     },
     "pushNotifications": {
       "audience": "Đối tượng",
@@ -4656,7 +4656,7 @@
       "rollbackTo": "Khôi phục về v{version}",
       "rolledBack": "Đã khôi phục {name} về v{from} (lưu thành v{version}).",
       "safeMode": "Chế độ an toàn",
-      "safeModeHelp": "Tạm dừng mọi tùy chỉnh trong trình duyệt này để khắc phục sự cố một màn hình. Không có gì bị xóa và các nhân viên khác không bị ảnh hưởng. Bạn cũng có thể thêm ?safeMode=1 vào bất kỳ địa chỉ B1Admin nào.",
+      "safeModeHelp": "Tạm dừng mọi tùy chỉnh trong trình duyệt này để khắc phục sự cố một màn hình. Không có gì bị xóa và các nhân viên khác không bị ảnh hưởng. Bạn cũng có thể thêm ?safeMode=1 vào bất kỳ địa chỉ Flock & Fund nào.",
       "safeModeOn": "Chế độ an toàn đang bật: các gói đang tạm dừng trong trình duyệt này. Tắt chế độ này bên dưới để xem lại chúng.",
       "showJson": "Hiện JSON",
       "title": "Tùy chỉnh",
@@ -4704,7 +4704,7 @@
       "errorInvalid": "Invalid format. Enter domain only (e.g., yoursite.com or sub.yoursite.org). Do not include http://, paths, or trailing slashes."
     },
     "domainSettingsEdit": {
-      "domMsg": "You can make your B1 website answer for any custom domain you wish.  Enter the associated domain Tên here and then Thêm the following record to your DNS:",
+      "domMsg": "You can make your Flock & Fund website answer for any custom domain you wish.  Enter the associated domain Tên here and then Thêm the following record to your DNS:",
       "domMsg2": "If your DNS provider will not allow you to Thêm a CNAME record you can alternatively use an A record:",
       "domain": "Domain",
       "domains": "Domains",
@@ -4889,7 +4889,7 @@
     },
     "regionSettingsEdit": {
       "dateFormat": "Định dạng ngày",
-      "helperText": "Ngày và giờ trong toàn bộ B1 tuân theo định dạng của khu vực này.",
+      "helperText": "Ngày và giờ trong toàn bộ Flock & Fund tuân theo định dạng của khu vực này.",
       "phoneFormat": "Số điện thoại",
       "phoneHelperText": "Nội địa lưu số điện thoại đúng như khi nhập (ví dụ 0701 234 5678). Nhắn tin hoạt động tốt nhất khi số có mã quốc gia.",
       "phoneInternational": "Quốc tế (có mã quốc gia)",
@@ -4964,7 +4964,7 @@
       "helper": "Adds the legal receipt block your country requires to printed giving statements.",
       "memberYears": "Lịch sử dâng hiến của thành viên",
       "memberYearsAll": "Tất cả các năm",
-      "memberYearsHelper": "Những năm thành viên có thể xem trong lịch sử dâng hiến và in bảng sao kê trong B1. Bảng sao kê của nhân viên không bị ảnh hưởng.",
+      "memberYearsHelper": "Những năm thành viên có thể xem trong lịch sử dâng hiến và in bảng sao kê trong Flock & Fund. Bảng sao kê của nhân viên không bị ảnh hưởng.",
       "memberYearsOff": "Ẩn",
       "memberYearsThrough": "Đến hết {}",
       "newZealand": "New Zealand",
@@ -6850,7 +6850,7 @@
       "noPerson": "Chưa chọn người",
       "noTextingProvider": "Chưa thiết lập nhà cung cấp tin nhắn. Hãy thêm trong Cài đặt → Tin nhắn, nếu không tin nhắn sẽ không được gửi.",
       "note": "Ghi chú",
-      "notifyHint": "Họ sẽ nhận một email và một thông báo B1 kèm tên của người đó và liên kết đến thẻ.",
+      "notifyHint": "Họ sẽ nhận một email và một thông báo Flock & Fund kèm tên của người đó và liên kết đến thẻ.",
       "notifyMessage": "Tin nhắn (không bắt buộc)",
       "pickAssignee": "Chọn người được gán",
       "pickGroup": "Chọn nhóm",

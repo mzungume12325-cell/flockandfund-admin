@@ -1,6 +1,7 @@
 import React from "react";
 import { useForm } from "react-hook-form";
 import { type ChurchInterface } from "@churchapps/helpers";
+import { EnvironmentHelper } from "../../helpers/EnvironmentHelper";
 import { ApiHelper, Locale } from "@churchapps/apphelper";
 import { FormCard } from "../../components/ui";
 import { Grid, TextField, Typography, MenuItem } from "@mui/material";
@@ -108,7 +109,7 @@ export const ChurchInfoSection: React.FC<Props> = ({ church, onSaved }) => {
   return (
     <SettingsPanel headerText={Locale.label("settings.churchSettingsEdit.churchInfo")} headerIcon="business" editContent={<EditVerb onClick={() => setEditing(true)} />}>
       <SettingsRow label={Locale.label("settings.churchSettingsEdit.churchName")} value={church?.name} />
-      <SettingsRow label={Locale.label("settings.churchSettingsEdit.subdom")} value={church?.subDomain ? `${church.subDomain}.b1.church` : ""} />
+      <SettingsRow label={Locale.label("settings.churchSettingsEdit.subdom")} value={church?.subDomain ? EnvironmentHelper.siteHost(church.subDomain) : ""} />
       <SettingsRow label={Locale.label("person.address")} value={address} />
       <SettingsRow label={Locale.label("settings.churchSettingsEdit.firstDayOfWeek") || "First Day of Week"} value={dayLabel(church?.firstDayOfWeek || 0)} />
       <SettingsRow label={Locale.label("settings.churchSettingsEdit.timeZone")} value={timeZone && <span data-testid="church-time-zone">{timeZone}</span>} />

@@ -20,7 +20,7 @@
       "promptAccess": "Szeretne hozzáférést biztosítani a következő adatokhoz a {churchName} gyülekezetből a fenti alkalmazásban?",
       "returnTo": "A választás után visszairányítjuk ide: {host}.",
       "scopes": {
-        "all": "Minden, amihez a B1-fiókja hozzáfér",
+        "all": "Minden, amihez a Flock & Fund-fiókja hozzáfér",
         "attendance_read": "Részvétel megtekintése",
         "attendance_write": "Részvétel és bejelentkezések rögzítése",
         "content_read": "Regisztrációk megtekintése",
@@ -42,7 +42,7 @@
         "workflows_read": "Munkafolyamatok és feladatok megtekintése",
         "workflows_write": "Munkafolyamatok futtatása és szerkesztése, amelyek e-mailt és SMS-t küldhetnek"
       },
-      "selfRegisteredNote": "Ez az alkalmazás saját magát regisztrálta a B1-ben. Soha nem tehet többet, mint az Ön saját B1-fiókja, és bármikor leválaszthatja a Beállítások › Fejlesztő › Csatlakoztatott alkalmazások menüpontban."
+      "selfRegisteredNote": "Ez az alkalmazás saját magát regisztrálta a Flock & Fund-ben. Soha nem tehet többet, mint az Ön saját Flock & Fund-fiókja, és bármikor leválaszthatja a Beállítások › Fejlesztő › Csatlakoztatott alkalmazások menüpontban."
     }
   },
   "attendance": {
@@ -526,8 +526,8 @@
     "all": "Összes",
     "amount": "Amount",
     "appTheme": "App Theme",
-    "b1CheckIn": "B1 CheckIn",
-    "b1Mobile": "B1 Mobile",
+    "b1CheckIn": "Check-in",
+    "b1Mobile": "Flock & Fund Mobile",
     "back": "Back",
     "backTo": "Vissza ide: {name}",
     "bottom": "Bottom",
@@ -635,7 +635,7 @@
       "ariaSend": "Üzenet küldése",
       "errorAnswer": "Erre nem találtam választ.",
       "errorGeneric": "Hiba történt a Bez elérésekor. Kérjük, próbálja újra.",
-      "intro": "Üdv, Bez vagyok! Segíthetek eligazodni a B1 Adminban. Próbáljon kérdezni tőlem:",
+      "intro": "Üdv, Bez vagyok! Segíthetek eligazodni a Flock & Fundban. Próbáljon kérdezni tőlem:",
       "placeholderInput": "Tegyen fel egy kérdést...",
       "sampleCsv": "\"Hogyan importálok tagokat egy CSV-ből?\"",
       "sampleGiving": "\"Hogyan állítsam be az online adományozást?\"",
@@ -648,7 +648,7 @@
       "composing": "Válasz írása...",
       "errorAnswer": "Erre nem találtam választ.",
       "errorGeneric": "Hiba történt a dokumentációs asszisztens elérésekor. Kérjük, próbálja újra.",
-      "intro": "Tegyen fel bármilyen kérdést a B1 Adminról. Például:",
+      "intro": "Tegyen fel bármilyen kérdést a Flock & Fundról. Például:",
       "placeholderInput": "Tegyen fel egy kérdést...",
       "sampleCsv": "\"Hogyan importálok tagokat egy CSV-ből?\"",
       "sampleGiving": "\"Hogyan állítsam be az online adományozást?\"",
@@ -696,7 +696,7 @@
       "ariaSend": "Üzenet küldése",
       "errorAnswer": "Erre nem találtam választ.",
       "errorGeneric": "Hiba történt a SuperBee elérésekor. Kérjük, próbálja újra.",
-      "intro": "Szia bajnok! Én vagyok SuperBee — a B1 Admin erőforrása. Tegye fel a legnehezebb kérdéseit!",
+      "intro": "Szia bajnok! Én vagyok SuperBee — a Flock & Fund erőforrása. Tegye fel a legnehezebb kérdéseit!",
       "placeholderInput": "Tegyen fel egy kérdést...",
       "sampleCsv": "\"Hogyan importálok tagokat egy CSV-ből?\"",
       "sampleGiving": "\"Hogyan állítsam be az online adományozást?\"",
@@ -1254,7 +1254,7 @@
       "alreadyImported": "Már importálva",
       "alreadyImportedLabel": "Már importálva:",
       "clickImportMissing": "Kattintson a \"Hiányzók importálása\" gombra {count} új tranzakció importálásához.",
-      "dateRangeDescription": "Válassza ki az időszakot, amelyben azokat az adományokat keressük, amelyeket a fizetési szolgáltató megkapott, de a B1-ből hiányoznak. A már rögzített adományokat a rendszer automatikusan kihagyja.",
+      "dateRangeDescription": "Válassza ki az időszakot, amelyben azokat az adományokat keressük, amelyeket a fizetési szolgáltató megkapott, de a Flock & Fund-ből hiányoznak. A már rögzített adományokat a rendszer automatikusan kihagyja.",
       "dateRequired": "Kérjük, válasszon kezdő és záró dátumot is",
       "error": "Hiba",
       "errorsLabel": "Hibák:",
@@ -1274,7 +1274,7 @@
       "skipped": "Kihagyva",
       "skippedLabel": "Kihagyva:",
       "status": "Állapot",
-      "subtitle": "Importálja azokat az adományokat, amelyeket a fizetési szolgáltató megkapott, de nem lettek rögzítve a B1-ben",
+      "subtitle": "Importálja azokat az adományokat, amelyeket a fizetési szolgáltató megkapott, de nem lettek rögzítve a Flock & Fund-ben",
       "title": "Hiányzó adományok importálása",
       "totalLabel": "Összesen:",
       "type": "Típus"
@@ -1663,7 +1663,7 @@
         "templates": "Templates",
         "welcome_volunteers": {
           "heading": "Welcome Volunteers",
-          "message": "Welcome Thank you for volunteering.\n\nPlease download the B1.Church app and login to manage your schedule. https://support.churchapps.org/docs/b1-mobile/getting-started/installing"
+          "message": "Welcome Thank you for volunteering.\n\nPlease download the Flock & Fund app and login to manage your schedule."
         }
       },
       "unknown": "Ismeretlen"
@@ -1815,7 +1815,7 @@
       "reviewRequestedBody": "Köszönjük! Csapatunkat értesítettük, és hamarosan bekapcsolja a csoportos e-mailt az Ön gyülekezete számára. Bezárhatja ezt az ablakot.",
       "reviewRequestedTitle": "Ellenőrzés kérve",
       "reviewTitle": "A csoportos e-mailhez gyors ellenőrzés szükséges",
-      "reviewWhy": "A B1-ből küldött e-mailek közös küldői hírnéven osztoznak, így ez a lépés megvédi üzeneteit attól, hogy spamként jelöljék meg őket.",
+      "reviewWhy": "A Flock & Fund-ből küldött e-mailek közös küldői hírnéven osztoznak, így ez a lépés megvédi üzeneteit attól, hogy spamként jelöljék meg őket.",
       "send": "E-mail küldése",
       "sendCopy": "Másolat küldése nekem ({email})",
       "sendDefault": "Ez e-mailt küld a jogosult csoporttagoknak.",
@@ -2009,7 +2009,7 @@
       "signInPromptPlaceholder": "Jelentkezzen be csoportjai, adományai és egyebek megtekintéséhez.",
       "signInPromptText": "Bejelentkezési felhívás szövege",
       "signInPromptTitle": "Bejelentkezési felhívás a kezdőképernyőn",
-      "subtitle": "Configure settings for the B1 Mobile app",
+      "subtitle": "Configure settings for the Flock & Fund Mobile app",
       "tileLayout": "Elrendezés",
       "tileLayoutAutoScroll": "Görgetés (automatikus)",
       "tileLayoutAutoScrollList": "Görgetés (automatikus) és lista",
@@ -2019,7 +2019,7 @@
       "tileLayoutList": "Lista",
       "tileLayoutScroll": "Görgetett sor",
       "tileLayoutTitle": "Kezdőképernyő csempéi",
-      "title": "B1 Mobile"
+      "title": "Flock & Fund Mobile"
     },
     "checkInPage": {
       "addToGroup": "Új vendégek hozzáadása csoporthoz",
@@ -2083,8 +2083,8 @@
       "registrationUrl": "Regisztrációs link",
       "removePhoto": "Eltávolítás",
       "saveToActivate": "Mentsd el a változtatásokat a link aktiválásához.",
-      "subtitle": "Configure settings for the B1 CheckIn kiosk app",
-      "title": "B1 CheckIn"
+      "subtitle": "Configure settings for the Check-in kiosk app",
+      "title": "Check-in"
     },
     "pushNotifications": {
       "audience": "Célközönség",
@@ -4656,7 +4656,7 @@
       "rollbackTo": "Visszaállítás erre: v{version}",
       "rolledBack": "{name} visszaállítva erre: v{from} (mentve mint v{version}).",
       "safeMode": "Biztonságos mód",
-      "safeModeHelp": "Szüneteltessen minden testreszabást ebben a böngészőben egy képernyő hibaelhárításához. Semmi sem törlődik, és a többi munkatársat nem érinti. Bármely B1Admin címhez hozzáadhatja a ?safeMode=1 paramétert is.",
+      "safeModeHelp": "Szüneteltessen minden testreszabást ebben a böngészőben egy képernyő hibaelhárításához. Semmi sem törlődik, és a többi munkatársat nem érinti. Bármely Flock & Fund címhez hozzáadhatja a ?safeMode=1 paramétert is.",
       "safeModeOn": "A biztonságos mód be van kapcsolva: a csomagok szüneteltetve vannak ebben a böngészőben. Kapcsolja ki lent, hogy újra lássa őket.",
       "showJson": "JSON megjelenítése",
       "title": "Testreszabások",
@@ -4704,7 +4704,7 @@
       "errorInvalid": "Invalid format. Enter domain only (e.g., yoursite.com or sub.yoursite.org). Do not include http://, paths, or trailing slashes."
     },
     "domainSettingsEdit": {
-      "domMsg": "You can make your B1 website answer for any custom domain you wish.  Enter the associated domain name here and then add the following record to your DNS:",
+      "domMsg": "You can make your Flock & Fund website answer for any custom domain you wish.  Enter the associated domain name here and then add the following record to your DNS:",
       "domMsg2": "If your DNS provider will not allow you to add a CNAME record you can alternatively use an A record:",
       "domain": "Domain",
       "domains": "Domains",
@@ -4889,7 +4889,7 @@
     },
     "regionSettingsEdit": {
       "dateFormat": "Dátumformátum",
-      "helperText": "A B1-ben minden dátum és idő ennek a régiónak a formátumát követi.",
+      "helperText": "A Flock & Fund-ben minden dátum és idő ennek a régiónak a formátumát követi.",
       "phoneFormat": "Telefonszámok",
       "phoneHelperText": "A helyi formátum pontosan úgy menti a számokat, ahogy beírták (pl. 0701 234 5678). Az SMS-küldés akkor működik a legjobban, ha a számok tartalmazzák az országkódot.",
       "phoneInternational": "Nemzetközi (országkóddal)",
@@ -4964,7 +4964,7 @@
       "helper": "Adds the legal receipt block your country requires to printed giving statements.",
       "memberYears": "Tagok adományozási előzményei",
       "memberYearsAll": "Minden év",
-      "memberYearsHelper": "Mely éveket láthatják a tagok az adományozási előzményeikben, és melyekre nyomtathatnak kimutatást a B1-ben. A munkatársi kimutatásokat ez nem érinti.",
+      "memberYearsHelper": "Mely éveket láthatják a tagok az adományozási előzményeikben, és melyekre nyomtathatnak kimutatást a Flock & Fund-ben. A munkatársi kimutatásokat ez nem érinti.",
       "memberYearsOff": "Rejtett",
       "memberYearsThrough": "Eddig: {}",
       "newZealand": "New Zealand",
@@ -6850,7 +6850,7 @@
       "noPerson": "Nincs kiválasztott személy",
       "noTextingProvider": "Nincs beállítva SMS-szolgáltató. Adjon hozzá egyet a Beállítások → SMS menüben, különben az üzenetek nem lesznek elküldve.",
       "note": "Megjegyzés",
-      "notifyHint": "E-mailt és B1-értesítést kapnak a személy nevével és a kártyára mutató hivatkozással.",
+      "notifyHint": "E-mailt és Flock & Fund-értesítést kapnak a személy nevével és a kártyára mutató hivatkozással.",
       "notifyMessage": "Üzenet (nem kötelező)",
       "pickAssignee": "Felelős kiválasztása",
       "pickGroup": "Csoport kiválasztása",

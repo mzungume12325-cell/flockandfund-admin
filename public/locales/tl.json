@@ -20,7 +20,7 @@
       "promptAccess": "Gusto mo bang i-access ang sumusunod na datos mula sa {churchName} sa application sa itaas?",
       "returnTo": "Pagkatapos mong pumili, ibabalik ka sa {host}.",
       "scopes": {
-        "all": "Lahat ng maa-access ng iyong B1 account",
+        "all": "Lahat ng maa-access ng iyong Flock & Fund account",
         "attendance_read": "Tingnan ang attendance",
         "attendance_write": "Mag-record ng attendance at mga check-in",
         "content_read": "Tingnan ang mga pagpaparehistro",
@@ -42,7 +42,7 @@
         "workflows_read": "Tingnan ang mga workflow at gawain",
         "workflows_write": "Magpatakbo at mag-edit ng mga workflow, na maaaring magpadala ng email at text"
       },
-      "selfRegisteredNote": "Ang app na ito ay nagparehistro ng sarili nito sa B1. Hindi ito makakagawa ng higit pa sa kaya ng sarili mong B1 account, at maaari mo itong idiskonekta anumang oras sa Settings › Developer › Connected Apps."
+      "selfRegisteredNote": "Ang app na ito ay nagparehistro ng sarili nito sa Flock & Fund. Hindi ito makakagawa ng higit pa sa kaya ng sarili mong Flock & Fund account, at maaari mo itong idiskonekta anumang oras sa Settings › Developer › Connected Apps."
     }
   },
   "attendance": {
@@ -526,8 +526,8 @@
     "all": "Lahat",
     "amount": "Halaga",
     "appTheme": "Tema ng App",
-    "b1CheckIn": "B1 CheckIn",
-    "b1Mobile": "B1 Mobile",
+    "b1CheckIn": "Check-in",
+    "b1Mobile": "Flock & Fund Mobile",
     "back": "Bumalik",
     "backTo": "Bumalik sa {name}",
     "bottom": "Ibaba",
@@ -635,7 +635,7 @@
       "ariaSend": "Ipadala ang mensahe",
       "errorAnswer": "Hindi ako makahanap ng sagot diyan.",
       "errorGeneric": "Nagkaproblema sa pagkonekta sa Bez. Pakisubukang muli.",
-      "intro": "Hi, ako si Bez! Maaari kitang tulungan sa pag-navigate ng B1 Admin. Subukang itanong sa akin:",
+      "intro": "Hi, ako si Bez! Maaari kitang tulungan sa pag-navigate ng Flock & Fund. Subukang itanong sa akin:",
       "placeholderInput": "Magtanong...",
       "sampleCsv": "\"Paano mag-import ng mga miyembro mula sa CSV?\"",
       "sampleGiving": "\"Paano mag-set up ng online giving?\"",
@@ -648,7 +648,7 @@
       "composing": "Bumubuo ng sagot...",
       "errorAnswer": "Hindi ako makahanap ng sagot diyan.",
       "errorGeneric": "Nagkaproblema sa pagkonekta sa docs assistant. Pakisubukang muli.",
-      "intro": "Magtanong tungkol sa B1 Admin. Halimbawa:",
+      "intro": "Magtanong tungkol sa Flock & Fund. Halimbawa:",
       "placeholderInput": "Magtanong...",
       "sampleCsv": "\"Paano mag-import ng mga miyembro mula sa CSV?\"",
       "sampleGiving": "\"Paano mag-set up ng online giving?\"",
@@ -696,7 +696,7 @@
       "ariaSend": "Ipadala ang mensahe",
       "errorAnswer": "Hindi ako makahanap ng sagot diyan.",
       "errorGeneric": "Nagkaproblema sa pagkonekta sa SuperBee. Pakisubukang muli.",
-      "intro": "Kumusta, kampeon! Ako si SuperBee — ang iyong B1 Admin powerhouse. Tanungin mo ako ng pinakamahirap na mga tanong!",
+      "intro": "Kumusta, kampeon! Ako si SuperBee — ang iyong Flock & Fund powerhouse. Tanungin mo ako ng pinakamahirap na mga tanong!",
       "placeholderInput": "Magtanong...",
       "sampleCsv": "\"Paano mag-import ng mga miyembro mula sa CSV?\"",
       "sampleGiving": "\"Paano mag-set up ng online giving?\"",
@@ -1254,7 +1254,7 @@
       "alreadyImported": "Naka-import na",
       "alreadyImportedLabel": "Naka-import na:",
       "clickImportMissing": "I-click ang \"Import Missing\" upang mag-import ng {count} bagong transaksiyon.",
-      "dateRangeDescription": "Piliin ang saklaw ng petsa para hanapin ang mga kaloob na natanggap ng iyong payment gateway pero wala sa B1. Awtomatikong nilalaktawan ang mga kaloob na naitala na.",
+      "dateRangeDescription": "Piliin ang saklaw ng petsa para hanapin ang mga kaloob na natanggap ng iyong payment gateway pero wala sa Flock & Fund. Awtomatikong nilalaktawan ang mga kaloob na naitala na.",
       "dateRequired": "Mangyaring pumili ng simulang at huling petsa",
       "error": "Error",
       "errorsLabel": "Mga Error:",
@@ -1274,7 +1274,7 @@
       "skipped": "Nilaktawan",
       "skippedLabel": "Nilaktawan:",
       "status": "Katayuan",
-      "subtitle": "I-import ang mga kaloob na natanggap ng iyong payment gateway na hindi naitala sa B1",
+      "subtitle": "I-import ang mga kaloob na natanggap ng iyong payment gateway na hindi naitala sa Flock & Fund",
       "title": "I-import ang Mga Nawawalang Kaloob",
       "totalLabel": "Kabuuan:",
       "type": "Uri"
@@ -1663,7 +1663,7 @@
         "templates": "Mga Template",
         "welcome_volunteers": {
           "heading": "Maligayang pagdating sa mga Boluntaryo",
-          "message": "Maligayang pagdating! Salamat sa pagboluntaryo.\n\nMangyaring i-download ang B1.Church app at mag-login upang pamahalaan ang iyong iskedyul. https://support.churchapps.org/docs/b1-mobile/getting-started/installing"
+          "message": "Maligayang pagdating! Salamat sa pagboluntaryo.\n\nMangyaring i-download ang Flock & Fund app at mag-login upang pamahalaan ang iyong iskedyul."
         }
       },
       "unknown": "Hindi alam"
@@ -1815,7 +1815,7 @@
       "reviewRequestedBody": "Salamat! Naabisuhan na ang aming team at bubuksan nila ang group email para sa iyong simbahan sa lalong madaling panahon. Maaari mo nang isara ang window na ito.",
       "reviewRequestedTitle": "Naihiling na ang review",
       "reviewTitle": "Kailangan ng mabilis na review ang group email",
-      "reviewWhy": "Iisang sending reputation ang ginagamit ng mga email mula sa B1, kaya pinoprotektahan ng hakbang na ito ang iyong mga mensahe mula sa pagmamarka bilang spam.",
+      "reviewWhy": "Iisang sending reputation ang ginagamit ng mga email mula sa Flock & Fund, kaya pinoprotektahan ng hakbang na ito ang iyong mga mensahe mula sa pagmamarka bilang spam.",
       "send": "Magpadala ng Email",
       "sendCopy": "Padalhan ako ng kopya ({email})",
       "sendDefault": "Magpapadala ito ng email sa mga karapat-dapat na miyembro ng grupo.",
@@ -2009,7 +2009,7 @@
       "signInPromptPlaceholder": "Mag-sign in para makita ang iyong mga grupo, pagbibigay, at iba pa.",
       "signInPromptText": "Teksto ng paalala sa pag-sign in",
       "signInPromptTitle": "Paalala sa pag-sign in sa home screen",
-      "subtitle": "I-configure ang mga setting para sa B1 Mobile app",
+      "subtitle": "I-configure ang mga setting para sa Flock & Fund Mobile app",
       "tileLayout": "Layout",
       "tileLayoutAutoScroll": "Nag-i-scroll (awtomatiko)",
       "tileLayoutAutoScrollList": "Nag-i-scroll (awtomatiko) at listahan",
@@ -2019,7 +2019,7 @@
       "tileLayoutList": "Listahan",
       "tileLayoutScroll": "Nag-i-scroll na hilera",
       "tileLayoutTitle": "Mga tile sa home screen",
-      "title": "B1 Mobile"
+      "title": "Flock & Fund Mobile"
     },
     "checkInPage": {
       "addToGroup": "Idagdag ang mga bagong bisita sa grupo",
@@ -2083,8 +2083,8 @@
       "registrationUrl": "Link ng rehistrasyon",
       "removePhoto": "Alisin",
       "saveToActivate": "I-save ang iyong mga pagbabago upang i-activate ang link na ito.",
-      "subtitle": "I-configure ang mga setting para sa B1 CheckIn kiosk app",
-      "title": "B1 CheckIn"
+      "subtitle": "I-configure ang mga setting para sa Check-in kiosk app",
+      "title": "Check-in"
     },
     "pushNotifications": {
       "audience": "Audience",
@@ -4656,7 +4656,7 @@
       "rollbackTo": "I-rollback sa v{version}",
       "rolledBack": "Naibalik ang {name} sa v{from} (na-save bilang v{version}).",
       "safeMode": "Safe Mode",
-      "safeModeHelp": "I-pause ang lahat ng customization sa browser na ito para ma-troubleshoot ang isang screen. Walang matatanggal, at hindi maaapektuhan ang ibang staff. Maaari mo ring idagdag ang ?safeMode=1 sa anumang B1Admin address.",
+      "safeModeHelp": "I-pause ang lahat ng customization sa browser na ito para ma-troubleshoot ang isang screen. Walang matatanggal, at hindi maaapektuhan ang ibang staff. Maaari mo ring idagdag ang ?safeMode=1 sa anumang Flock & Fund address.",
       "safeModeOn": "Naka-on ang Safe Mode: naka-pause ang mga pack sa browser na ito. I-off ito sa ibaba para makita muli ang mga ito.",
       "showJson": "Ipakita ang JSON",
       "title": "Mga Customization",
@@ -4704,7 +4704,7 @@
       "errorInvalid": "Hindi wastong format. Ilagay lamang ang domain (hal., yoursite.com o sub.yoursite.org). Huwag isama ang http://, mga path o slash."
     },
     "domainSettingsEdit": {
-      "domMsg": "Maaari mong gawin ang iyong B1 na website na tumugon sa anumang custom na domain na nais mo. Ilagay dito ang kaugnay na pangalan ng domain at idagdag ang sumusunod na rekord sa iyong DNS:",
+      "domMsg": "Maaari mong gawin ang iyong Flock & Fund na website na tumugon sa anumang custom na domain na nais mo. Ilagay dito ang kaugnay na pangalan ng domain at idagdag ang sumusunod na rekord sa iyong DNS:",
       "domMsg2": "Kung ang iyong DNS provider ay hindi ka pinapayagang magdagdag ng CNAME record, maaari mo ring gamitin ang A record:",
       "domain": "Domain",
       "domains": "Mga Domain",
@@ -4889,7 +4889,7 @@
     },
     "regionSettingsEdit": {
       "dateFormat": "Format ng petsa",
-      "helperText": "Sinusunod ng mga petsa at oras sa buong B1 ang format ng rehiyong ito.",
+      "helperText": "Sinusunod ng mga petsa at oras sa buong Flock & Fund ang format ng rehiyong ito.",
       "phoneFormat": "Mga numero ng telepono",
       "phoneHelperText": "Sine-save ng Lokal ang mga numero nang eksakto kung paano itinype (tulad ng 0701 234 5678). Pinakamahusay gumagana ang pag-text kapag may country code ang mga numero.",
       "phoneInternational": "Internasyonal (may country code)",
@@ -4964,7 +4964,7 @@
       "helper": "Adds the legal receipt block your country requires to printed giving statements.",
       "memberYears": "Kasaysayan ng Pagbibigay ng Miyembro",
       "memberYearsAll": "Lahat ng taon",
-      "memberYearsHelper": "Kung aling mga taon ang makikita ng mga miyembro sa kanilang kasaysayan ng pagbibigay at mapi-print ang statement sa B1. Hindi apektado ang mga statement ng staff.",
+      "memberYearsHelper": "Kung aling mga taon ang makikita ng mga miyembro sa kanilang kasaysayan ng pagbibigay at mapi-print ang statement sa Flock & Fund. Hindi apektado ang mga statement ng staff.",
       "memberYearsOff": "Nakatago",
       "memberYearsThrough": "Hanggang {}",
       "newZealand": "New Zealand",
@@ -6850,7 +6850,7 @@
       "noPerson": "Walang napiling tao",
       "noTextingProvider": "Walang naka-set up na texting provider. Magdagdag ng isa sa Settings → Texting o hindi maipapadala ang mga text.",
       "note": "Tala",
-      "notifyHint": "Makakatanggap sila ng email at B1 notification na may pangalan ng tao at link sa card.",
+      "notifyHint": "Makakatanggap sila ng email at Flock & Fund notification na may pangalan ng tao at link sa card.",
       "notifyMessage": "Mensahe (opsyonal)",
       "pickAssignee": "Pumili ng assignee",
       "pickGroup": "Pumili ng grupo",

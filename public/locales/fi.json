@@ -20,7 +20,7 @@
       "promptAccess": "Haluatko sallia pääsyn seuraaviin tietoihin seurakunnasta {churchName} yllä olevaan sovellukseen?",
       "returnTo": "Valinnan jälkeen sinut ohjataan takaisin osoitteeseen {host}.",
       "scopes": {
-        "all": "Kaikki, mihin B1-tililläsi on pääsy",
+        "all": "Kaikki, mihin Flock & Fund-tililläsi on pääsy",
         "attendance_read": "Näytä osallistuminen",
         "attendance_write": "Kirjaa osallistuminen ja check-init",
         "content_read": "Näytä ilmoittautumiset",
@@ -42,7 +42,7 @@
         "workflows_read": "Näytä työnkulut ja tehtävät",
         "workflows_write": "Suorita ja muokkaa työnkulkuja, jotka voivat lähettää sähköposteja ja tekstiviestejä"
       },
-      "selfRegisteredNote": "Tämä sovellus rekisteröi itsensä B1:een. Se ei voi koskaan tehdä enempää kuin oma B1-tilisi, ja voit katkaista sen yhteyden milloin tahansa kohdassa Asetukset › Kehittäjä › Yhdistetyt sovellukset."
+      "selfRegisteredNote": "Tämä sovellus rekisteröi itsensä Flock & Fund:een. Se ei voi koskaan tehdä enempää kuin oma Flock & Fund-tilisi, ja voit katkaista sen yhteyden milloin tahansa kohdassa Asetukset › Kehittäjä › Yhdistetyt sovellukset."
     }
   },
   "attendance": {
@@ -526,8 +526,8 @@
     "all": "Kaikki",
     "amount": "Summa",
     "appTheme": "Sovelluksen teema",
-    "b1CheckIn": "B1 CheckIn",
-    "b1Mobile": "B1 Mobile",
+    "b1CheckIn": "Check-in",
+    "b1Mobile": "Flock & Fund Mobile",
     "back": "Takaisin",
     "backTo": "Takaisin: {name}",
     "bottom": "Pohja",
@@ -635,7 +635,7 @@
       "ariaSend": "Lähetä viesti",
       "errorAnswer": "En löytänyt tähän vastausta.",
       "errorGeneric": "Yhteydessä Beziin tapahtui virhe. Yritä uudelleen.",
-      "intro": "Hei, olen Bez! Voin auttaa sinua navigoimaan B1 Adminissa. Kokeile kysyä minulta:",
+      "intro": "Hei, olen Bez! Voin auttaa sinua navigoimaan Flock & Fundissa. Kokeile kysyä minulta:",
       "placeholderInput": "Kysy kysymys...",
       "sampleCsv": "\"Miten tuon jäsenet CSV-tiedostosta?\"",
       "sampleGiving": "\"Miten otan käyttöön verkkolahjoitukset?\"",
@@ -648,7 +648,7 @@
       "composing": "Laaditaan vastausta...",
       "errorAnswer": "En löytänyt tähän vastausta.",
       "errorGeneric": "Yhteydessä dokumentaatioavustajaan tapahtui virhe. Yritä uudelleen.",
-      "intro": "Kysy mitä tahansa B1 Administa. Esimerkiksi:",
+      "intro": "Kysy mitä tahansa Flock & Fundista. Esimerkiksi:",
       "placeholderInput": "Kysy kysymys...",
       "sampleCsv": "\"Miten tuon jäsenet CSV-tiedostosta?\"",
       "sampleGiving": "\"Miten otan käyttöön verkkolahjoitukset?\"",
@@ -696,7 +696,7 @@
       "ariaSend": "Lähetä viesti",
       "errorAnswer": "En löytänyt tähän vastausta.",
       "errorGeneric": "Yhteydessä SuperBeehen tapahtui virhe. Yritä uudelleen.",
-      "intro": "Hei mestari! Olen SuperBee — sinun B1 Admin -voimavarasi. Anna tulla vaikeimmat kysymyksesi!",
+      "intro": "Hei mestari! Olen SuperBee — sinun Flock & Fund -voimavarasi. Anna tulla vaikeimmat kysymyksesi!",
       "placeholderInput": "Kysy kysymys...",
       "sampleCsv": "\"Miten tuon jäsenet CSV-tiedostosta?\"",
       "sampleGiving": "\"Miten otan käyttöön verkkolahjoitukset?\"",
@@ -1254,7 +1254,7 @@
       "alreadyImported": "Jo tuotu",
       "alreadyImportedLabel": "Jo tuotu:",
       "clickImportMissing": "Napsauta \"Tuo puuttuvat\" tuodaksesi {count} uutta tapahtumaa.",
-      "dateRangeDescription": "Valitse aikaväli, jolta etsitään lahjoituksia, jotka maksupalvelusi on vastaanottanut mutta jotka puuttuvat B1:stä. Jo kirjatut lahjoitukset ohitetaan automaattisesti.",
+      "dateRangeDescription": "Valitse aikaväli, jolta etsitään lahjoituksia, jotka maksupalvelusi on vastaanottanut mutta jotka puuttuvat Flock & Fund:stä. Jo kirjatut lahjoitukset ohitetaan automaattisesti.",
       "dateRequired": "Valitse sekä alkamis- että päättymispäivä",
       "error": "Virhe",
       "errorsLabel": "Virheet:",
@@ -1274,7 +1274,7 @@
       "skipped": "Ohitettu",
       "skippedLabel": "Ohitettu:",
       "status": "Tila",
-      "subtitle": "Tuo lahjoitukset, jotka maksupalvelusi on vastaanottanut mutta joita ei ole kirjattu B1:een",
+      "subtitle": "Tuo lahjoitukset, jotka maksupalvelusi on vastaanottanut mutta joita ei ole kirjattu Flock & Fund:een",
       "title": "Tuo puuttuvat lahjoitukset",
       "totalLabel": "Yhteensä:",
       "type": "Tyyppi"
@@ -1663,7 +1663,7 @@
         "templates": "Templates",
         "welcome_volunteers": {
           "heading": "Welcome Volunteers",
-          "message": "Welcome Thank you for volunteering.\n\nPlease download the B1.Church app and login to manage your schedule. https://support.churchapps.org/docs/b1-mobile/getting-started/installing"
+          "message": "Welcome Thank you for volunteering.\n\nPlease download the Flock & Fund app and login to manage your schedule."
         }
       },
       "unknown": "Tuntematon"
@@ -1815,7 +1815,7 @@
       "reviewRequestedBody": "Kiitos! Tiimillemme on ilmoitettu, ja se ottaa ryhmäsähköpostin pian käyttöön seurakunnallesi. Voit sulkea tämän ikkunan.",
       "reviewRequestedTitle": "Tarkistusta pyydetty",
       "reviewTitle": "Ryhmäsähköposti vaatii nopean tarkistuksen",
-      "reviewWhy": "B1:n sähköpostit jakavat yhteisen lähettäjämaineen, joten tämä vaihe suojaa viestejäsi joutumasta roskapostiksi merkityiksi.",
+      "reviewWhy": "Flock & Fund:n sähköpostit jakavat yhteisen lähettäjämaineen, joten tämä vaihe suojaa viestejäsi joutumasta roskapostiksi merkityiksi.",
       "send": "Lähetä sähköposti",
       "sendCopy": "Lähetä minulle kopio ({email})",
       "sendDefault": "Tämä lähettää sähköpostin oikeutetuille ryhmän jäsenille.",
@@ -2009,7 +2009,7 @@
       "signInPromptPlaceholder": "Kirjaudu sisään nähdäksesi ryhmäsi, lahjoituksesi ja paljon muuta.",
       "signInPromptText": "Kirjautumiskehotteen teksti",
       "signInPromptTitle": "Aloitusnäytön kirjautumiskehote",
-      "subtitle": "Configure settings for the B1 Mobile app",
+      "subtitle": "Configure settings for the Flock & Fund Mobile app",
       "tileLayout": "Asettelu",
       "tileLayoutAutoScroll": "Vierivä (automaattinen)",
       "tileLayoutAutoScrollList": "Vierivä (automaattinen) ja luettelo",
@@ -2019,7 +2019,7 @@
       "tileLayoutList": "Luettelo",
       "tileLayoutScroll": "Vierivä rivi",
       "tileLayoutTitle": "Aloitusnäytön ruudut",
-      "title": "B1 Mobile"
+      "title": "Flock & Fund Mobile"
     },
     "checkInPage": {
       "addToGroup": "Lisää uudet vieraat ryhmään",
@@ -2083,8 +2083,8 @@
       "registrationUrl": "Ilmoittautumislinkki",
       "removePhoto": "Poista",
       "saveToActivate": "Tallenna muutokset aktivoidaksesi tämän linkin.",
-      "subtitle": "Configure settings for the B1 CheckIn kiosk app",
-      "title": "B1 CheckIn"
+      "subtitle": "Configure settings for the Check-in kiosk app",
+      "title": "Check-in"
     },
     "pushNotifications": {
       "audience": "Vastaanottajat",
@@ -4656,7 +4656,7 @@
       "rollbackTo": "Palauta versioon v{version}",
       "rolledBack": "{name} palautettu versioon v{from} (tallennettu versiona v{version}).",
       "safeMode": "Vikasietotila",
-      "safeModeHelp": "Keskeytä kaikki mukautukset tässä selaimessa näkymän vianmääritystä varten. Mitään ei poisteta, eikä muu henkilökunta vaikutu. Voit myös lisätä ?safeMode=1 mihin tahansa B1Admin-osoitteeseen.",
+      "safeModeHelp": "Keskeytä kaikki mukautukset tässä selaimessa näkymän vianmääritystä varten. Mitään ei poisteta, eikä muu henkilökunta vaikutu. Voit myös lisätä ?safeMode=1 mihin tahansa Flock & Fund-osoitteeseen.",
       "safeModeOn": "Vikasietotila on päällä: paketit on keskeytetty tässä selaimessa. Poista se käytöstä alta nähdäksesi ne taas.",
       "showJson": "Näytä JSON",
       "title": "Mukautukset",
@@ -4704,7 +4704,7 @@
       "errorInvalid": "Invalid format. Enter domain only (e.g., yoursite.com or sub.yoursite.org). Do not include http://, paths, or trailing slashes."
     },
     "domainSettingsEdit": {
-      "domMsg": "You can make your B1 website answer for any custom domain you wish.  Enter the associated domain name here and then add the following record to your DNS:",
+      "domMsg": "You can make your Flock & Fund website answer for any custom domain you wish.  Enter the associated domain name here and then add the following record to your DNS:",
       "domMsg2": "If your DNS provider will not allow you to add a CNAME record you can alternatively use an A record:",
       "domain": "Domain",
       "domains": "Domains",
@@ -4889,7 +4889,7 @@
     },
     "regionSettingsEdit": {
       "dateFormat": "Päivämäärämuoto",
-      "helperText": "Päivämäärät ja ajat kaikkialla B1:ssä noudattavat tämän alueen muotoa.",
+      "helperText": "Päivämäärät ja ajat kaikkialla Flock & Fund:ssä noudattavat tämän alueen muotoa.",
       "phoneFormat": "Puhelinnumerot",
       "phoneHelperText": "Paikallinen tallentaa numerot täsmälleen kirjoitetussa muodossa (esim. 0701 234 5678). Tekstiviestit toimivat parhaiten, kun numeroissa on maatunnus.",
       "phoneInternational": "Kansainvälinen (maatunnuksella)",
@@ -4964,7 +4964,7 @@
       "helper": "Adds the legal receipt block your country requires to printed giving statements.",
       "memberYears": "Jäsenten lahjoitushistoria",
       "memberYearsAll": "Kaikki vuodet",
-      "memberYearsHelper": "Mitkä vuodet jäsenet näkevät lahjoitushistoriassaan ja joilta he voivat tulostaa katsauksia B1:ssä. Henkilökunnan katsauksiin tämä ei vaikuta.",
+      "memberYearsHelper": "Mitkä vuodet jäsenet näkevät lahjoitushistoriassaan ja joilta he voivat tulostaa katsauksia Flock & Fund:ssä. Henkilökunnan katsauksiin tämä ei vaikuta.",
       "memberYearsOff": "Piilotettu",
       "memberYearsThrough": "Vuoteen {} asti",
       "newZealand": "New Zealand",
@@ -6850,7 +6850,7 @@
       "noPerson": "Henkilöä ei valittu",
       "noTextingProvider": "Tekstiviestipalvelua ei ole määritetty. Lisää se kohdassa Asetukset → Tekstiviestit, muuten viestejä ei lähetetä.",
       "note": "Huomio",
-      "notifyHint": "He saavat sähköpostin ja B1-ilmoituksen, jossa on henkilön nimi ja linkki korttiin.",
+      "notifyHint": "He saavat sähköpostin ja Flock & Fund-ilmoituksen, jossa on henkilön nimi ja linkki korttiin.",
       "notifyMessage": "Viesti (valinnainen)",
       "pickAssignee": "Valitse vastuuhenkilö",
       "pickGroup": "Valitse ryhmä",

@@ -101,9 +101,7 @@ export const TimeEdit = (props: Props) => {
       return (
         <Typography sx={{ fontSize: "13px", fontStyle: "italic" }}>
           {Locale.label("plans.timeEdit.tip")}{" "}
-          <a href="https://support.churchapps.org/docs/b1-admin/serving/plans" target="_blank" rel="noopener noreferrer">
-            {Locale.label("plans.timeEdit.followGuide")}
-          </a>
+          {Locale.label("plans.timeEdit.followGuide")}
         </Typography>
       );
     }

@@ -20,7 +20,7 @@
       "promptAccess": "Ali želite dostopati do naslednjih podatkov iz {churchName} v zgornji aplikaciji?",
       "returnTo": "Ko izberete, boste preusmerjeni nazaj na {host}.",
       "scopes": {
-        "all": "Vse, do česar ima dostop vaš račun B1",
+        "all": "Vse, do česar ima dostop vaš račun Flock & Fund",
         "attendance_read": "Ogled obiska",
         "attendance_write": "Beleženje obiska in prijav",
         "content_read": "Ogled registracij",
@@ -42,7 +42,7 @@
         "workflows_read": "Ogled potekov dela in opravil",
         "workflows_write": "Zaganjanje in urejanje potekov dela, ki lahko pošiljajo e-pošto in SMS-e"
       },
-      "selfRegisteredNote": "Ta aplikacija se je sama registrirala v B1. Nikoli ne more narediti več kot vaš račun B1, povezavo pa lahko kadar koli prekinete v Nastavitve › Razvijalec › Povezane aplikacije."
+      "selfRegisteredNote": "Ta aplikacija se je sama registrirala v Flock & Fund. Nikoli ne more narediti več kot vaš račun Flock & Fund, povezavo pa lahko kadar koli prekinete v Nastavitve › Razvijalec › Povezane aplikacije."
     }
   },
   "attendance": {
@@ -526,8 +526,8 @@
     "all": "Vse",
     "amount": "Znesek",
     "appTheme": "Tema aplikacije",
-    "b1CheckIn": "B1 CheckIn",
-    "b1Mobile": "B1 Mobile",
+    "b1CheckIn": "Check-in",
+    "b1Mobile": "Flock & Fund Mobile",
     "back": "Nazaj",
     "backTo": "Nazaj na {name}",
     "bottom": "Spodaj",
@@ -635,7 +635,7 @@
       "ariaSend": "Pošlji sporočilo",
       "errorAnswer": "Odgovora na to nisem našel.",
       "errorGeneric": "Pri povezovanju z Bez je prišlo do napake. Poskusite znova.",
-      "intro": "Pozdravljeni, jaz sem Bez! Pomagam vam pri navigaciji po B1 Adminu. Poskusite me vprašati:",
+      "intro": "Pozdravljeni, jaz sem Bez! Pomagam vam pri navigaciji po Flock & Fundu. Poskusite me vprašati:",
       "placeholderInput": "Zastavite vprašanje ...",
       "sampleCsv": "\"Kako uvozim člane iz CSV?\"",
       "sampleGiving": "\"Kako nastavim spletno darovanje?\"",
@@ -648,7 +648,7 @@
       "composing": "Sestavljanje odgovora...",
       "errorAnswer": "Odgovora na to nisem našel.",
       "errorGeneric": "Pri povezovanju s pomočnikom za dokumentacijo je prišlo do napake. Poskusite znova.",
-      "intro": "Postavite katero koli vprašanje o B1 Adminu. Na primer:",
+      "intro": "Postavite katero koli vprašanje o Flock & Fundu. Na primer:",
       "placeholderInput": "Zastavite vprašanje ...",
       "sampleCsv": "\"Kako uvozim člane iz CSV?\"",
       "sampleGiving": "\"Kako nastavim spletno darovanje?\"",
@@ -696,7 +696,7 @@
       "ariaSend": "Pošlji sporočilo",
       "errorAnswer": "Odgovora na to nisem našel.",
       "errorGeneric": "Pri povezovanju s SuperBee je prišlo do napake. Poskusite znova.",
-      "intro": "Pozdravljen, prvak! Sem SuperBee — tvoja moč v B1 Adminu. Vrzi mi najtežja vprašanja!",
+      "intro": "Pozdravljen, prvak! Sem SuperBee — tvoja moč v Flock & Fundu. Vrzi mi najtežja vprašanja!",
       "placeholderInput": "Zastavite vprašanje ...",
       "sampleCsv": "\"Kako uvozim člane iz CSV?\"",
       "sampleGiving": "\"Kako nastavim spletno darovanje?\"",
@@ -1254,7 +1254,7 @@
       "alreadyImported": "Že uvoženo",
       "alreadyImportedLabel": "Že uvoženo:",
       "clickImportMissing": "Kliknite \"Uvozi manjkajoče\" za uvoz {count} novih transakcij.",
-      "dateRangeDescription": "Izberite časovno obdobje, v katerem želite poiskati darove, ki jih je prejel plačilni prehod, v B1 pa manjkajo. Že zabeleženi darovi so samodejno preskočeni.",
+      "dateRangeDescription": "Izberite časovno obdobje, v katerem želite poiskati darove, ki jih je prejel plačilni prehod, v Flock & Fund pa manjkajo. Že zabeleženi darovi so samodejno preskočeni.",
       "dateRequired": "Izberite začetni in končni datum",
       "error": "Napaka",
       "errorsLabel": "Napake:",
@@ -1274,7 +1274,7 @@
       "skipped": "Preskočeno",
       "skippedLabel": "Preskočeno:",
       "status": "Status",
-      "subtitle": "Uvozite darove, ki jih je prejel plačilni prehod, niso pa bili zabeleženi v B1",
+      "subtitle": "Uvozite darove, ki jih je prejel plačilni prehod, niso pa bili zabeleženi v Flock & Fund",
       "title": "Uvoz manjkajočih darov",
       "totalLabel": "Skupaj:",
       "type": "Tip"
@@ -1663,7 +1663,7 @@
         "templates": "Templates",
         "welcome_volunteers": {
           "heading": "Welcome Volunteers",
-          "message": "Welcome Thank you for volunteering.\n\nPlease download the B1.Church app and login to manage your schedule. https://support.churchapps.org/docs/b1-mobile/getting-started/installing"
+          "message": "Welcome Thank you for volunteering.\n\nPlease download the Flock & Fund app and login to manage your schedule."
         }
       },
       "unknown": "Neznano"
@@ -1815,7 +1815,7 @@
       "reviewRequestedBody": "Hvala! Naša ekipa je bila obveščena in bo kmalu vklopila skupinsko e-pošto za vašo cerkev. To okno lahko zaprete.",
       "reviewRequestedTitle": "Pregled zahtevan",
       "reviewTitle": "Skupinska e-pošta potrebuje hiter pregled",
-      "reviewWhy": "E-poštna sporočila iz B1 si delijo isti pošiljateljski ugled, zato ta korak ščiti vaša sporočila pred označitvijo kot neželena pošta.",
+      "reviewWhy": "E-poštna sporočila iz Flock & Fund si delijo isti pošiljateljski ugled, zato ta korak ščiti vaša sporočila pred označitvijo kot neželena pošta.",
       "send": "Pošlji e-pošto",
       "sendCopy": "Pošlji mi kopijo ({email})",
       "sendDefault": "S tem boste poslali e-pošto upravičenim članom skupine.",
@@ -2009,7 +2009,7 @@
       "signInPromptPlaceholder": "Prijavite se in si oglejte svoje skupine, darove in več.",
       "signInPromptText": "Besedilo poziva za prijavo",
       "signInPromptTitle": "Poziv za prijavo na začetnem zaslonu",
-      "subtitle": "Configure settings for the B1 Mobile app",
+      "subtitle": "Configure settings for the Flock & Fund Mobile app",
       "tileLayout": "Postavitev",
       "tileLayoutAutoScroll": "Drsenje (samodejno)",
       "tileLayoutAutoScrollList": "Drsenje (samodejno) in seznam",
@@ -2019,7 +2019,7 @@
       "tileLayoutList": "Seznam",
       "tileLayoutScroll": "Drsna vrstica",
       "tileLayoutTitle": "Ploščice začetnega zaslona",
-      "title": "B1 Mobile"
+      "title": "Flock & Fund Mobile"
     },
     "checkInPage": {
       "addToGroup": "Dodaj nove goste v skupino",
@@ -2083,8 +2083,8 @@
       "registrationUrl": "Registracijska povezava",
       "removePhoto": "Odstrani",
       "saveToActivate": "Shranite spremembe za aktivacijo te povezave.",
-      "subtitle": "Configure settings for the B1 CheckIn kiosk app",
-      "title": "B1 CheckIn"
+      "subtitle": "Configure settings for the Check-in kiosk app",
+      "title": "Check-in"
     },
     "pushNotifications": {
       "audience": "Občinstvo",
@@ -4656,7 +4656,7 @@
       "rollbackTo": "Povrni na v{version}",
       "rolledBack": "{name} povrnjen na v{from} (shranjeno kot v{version}).",
       "safeMode": "Varni način",
-      "safeModeHelp": "Začasno ustavite vse prilagoditve v tem brskalniku, da odpravite težave z zaslonom. Nič ne bo izbrisano, drugi sodelavci pa ne bodo prizadeti. Na kateri koli naslov B1Admin lahko dodate tudi ?safeMode=1.",
+      "safeModeHelp": "Začasno ustavite vse prilagoditve v tem brskalniku, da odpravite težave z zaslonom. Nič ne bo izbrisano, drugi sodelavci pa ne bodo prizadeti. Na kateri koli naslov Flock & Fund lahko dodate tudi ?safeMode=1.",
       "safeModeOn": "Varni način je vklopljen: paketi so v tem brskalniku začasno ustavljeni. Izklopite ga spodaj, da jih znova vidite.",
       "showJson": "Pokaži JSON",
       "title": "Prilagoditve",
@@ -4704,7 +4704,7 @@
       "errorInvalid": "Invalid format. Enter domain only (e.g., yoursite.com or sub.yoursite.org). Do not include http://, paths, or trailing slashes."
     },
     "domainSettingsEdit": {
-      "domMsg": "You can make your B1 website answer for any custom domain you wish.  Enter the associated domain name here and then add the following record to your DNS:",
+      "domMsg": "You can make your Flock & Fund website answer for any custom domain you wish.  Enter the associated domain name here and then add the following record to your DNS:",
       "domMsg2": "If your DNS provider will not allow you to add a CNAME record you can alternatively use an A record:",
       "domain": "Domain",
       "domains": "Domains",
@@ -4889,7 +4889,7 @@
     },
     "regionSettingsEdit": {
       "dateFormat": "Oblika datuma",
-      "helperText": "Datumi in časi v B1 sledijo obliki te regije.",
+      "helperText": "Datumi in časi v Flock & Fund sledijo obliki te regije.",
       "phoneFormat": "Telefonske številke",
       "phoneHelperText": "Lokalna oblika shrani številke točno tako, kot so vnesene (npr. 0701 234 5678). SMS-sporočila delujejo najbolje, če številke vključujejo kodo države.",
       "phoneInternational": "Mednarodna (s kodo države)",
@@ -4964,7 +4964,7 @@
       "helper": "Adds the legal receipt block your country requires to printed giving statements.",
       "memberYears": "Zgodovina darovanja članov",
       "memberYearsAll": "Vsa leta",
-      "memberYearsHelper": "Katera leta lahko člani vidijo v svoji zgodovini darovanja in zanje natisnejo izpiske v B1. Izpiski osebja niso prizadeti.",
+      "memberYearsHelper": "Katera leta lahko člani vidijo v svoji zgodovini darovanja in zanje natisnejo izpiske v Flock & Fund. Izpiski osebja niso prizadeti.",
       "memberYearsOff": "Skrito",
       "memberYearsThrough": "Do {}",
       "newZealand": "New Zealand",
@@ -6850,7 +6850,7 @@
       "noPerson": "Nobena oseba ni izbrana",
       "noTextingProvider": "Ponudnik SMS ni nastavljen. Dodajte ga v Nastavitve → SMS, sicer sporočila ne bodo poslana.",
       "note": "Opomba",
-      "notifyHint": "Prejmejo e-pošto in obvestilo B1 z imenom osebe in povezavo do kartice.",
+      "notifyHint": "Prejmejo e-pošto in obvestilo Flock & Fund z imenom osebe in povezavo do kartice.",
       "notifyMessage": "Sporočilo (neobvezno)",
       "pickAssignee": "Izberi dodeljenega",
       "pickGroup": "Izberi skupino",
