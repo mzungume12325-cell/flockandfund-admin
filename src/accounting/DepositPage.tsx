@@ -191,7 +191,7 @@ export const DepositPage: React.FC = () => {
 
               {other.length > 0 && (
                 <table className="fhg-table" style={{ marginTop: 16 }}>
-                  <thead><tr><th>Other money: what for</th><th>Counts as</th><th>Fund</th><th className="r">Amount</th><th /></tr></thead>
+                  <thead><tr><th>Other money: what for</th><th>Counts as</th><th>Fund</th><th className="r">Amount</th><th><span className="fhg-sr">Actions</span></th></tr></thead>
                   <tbody>
                     {other.map((o, i) => {
                       const change = (patch: Partial<OtherLine>) => setOther((list) => list.map((x, j) => (j === i ? { ...x, ...patch } : x)));
@@ -226,7 +226,7 @@ export const DepositPage: React.FC = () => {
               <section className="fhg-card">
                 <h2 className="fhg-h2" style={{ marginBottom: 8 }}>Recent deposits</h2>
                 <table className="fhg-table">
-                  <thead><tr><th>Date</th><th>Into</th><th>Note</th><th className="r">Amount</th><th /></tr></thead>
+                  <thead><tr><th>Date</th><th>Into</th><th>Note</th><th className="r">Amount</th><th><span className="fhg-sr">Actions</span></th></tr></thead>
                   <tbody>
                     {past.slice(0, 12).map((p) => (
                       <React.Fragment key={p.id}>

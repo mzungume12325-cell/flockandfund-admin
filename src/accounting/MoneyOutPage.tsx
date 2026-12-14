@@ -140,7 +140,7 @@ export const MoneyOutPage: React.FC = () => {
             <section className="fhg-card">
               <div className="fhg-head"><h2 className="fhg-h2">What it was for</h2><span className="fhg-muted fhg-small">{filled.length} {filled.length === 1 ? "line" : "lines"}</span></div>
               <table className="fhg-table">
-                <thead><tr><th>What for</th><th>Spent on</th><th>Fund</th><th className="r">Amount</th><th /></tr></thead>
+                <thead><tr><th>What for</th><th>Spent on</th><th>Fund</th><th className="r">Amount</th><th><span className="fhg-sr">Actions</span></th></tr></thead>
                 <tbody>
                   {lines.map((l, i) => (
                     <tr key={l.key}>
@@ -173,7 +173,7 @@ export const MoneyOutPage: React.FC = () => {
               {paid.length === 0 && <p className="fhg-muted">Nothing paid yet.</p>}
               {paid.length > 0 && (
                 <table className="fhg-table">
-                  <thead><tr><th>Date</th><th>Paid to</th><th>How</th><th className="r">Amount</th><th /></tr></thead>
+                  <thead><tr><th>Date</th><th>Paid to</th><th>How</th><th className="r">Amount</th><th><span className="fhg-sr">Actions</span></th></tr></thead>
                   <tbody>
                     {paid.map((p) => (
                       <React.Fragment key={p.id}>
