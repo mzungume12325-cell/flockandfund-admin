@@ -74,6 +74,8 @@ export function CustomFileUpload(props: Props) {
     if (message.includes("unsupported_audio_format")) return Locale.label("songs.audio.unsupportedFileType", "Unsupported file type. Please upload an MP3, M4A, or AAC audio file, or a PDF chart.");
     if (message.includes("invalid_pdf")) return Locale.label("songs.audio.invalidPdf", "This file is not a valid PDF.");
     if (message.includes("pdf_too_large")) return Locale.label("songs.audio.pdfTooLarge", "PDF is too large. Maximum size is 4 MB.");
+    // The server refuses a request over its size limit (a file sent inside it grows by a third).
+    if (message.includes("request entity too large")) return Locale.label("fileUpload.requestTooLarge", "This file is too big to upload. Please choose one under 7 MB.");
     if (message.includes("file_too_large")) return Locale.label("songs.audio.tooLarge", "File is too large. Maximum size is 25 MB.");
     return Locale.label("fileUpload.uploadFailed", "Upload failed. Please try again.");
   };
