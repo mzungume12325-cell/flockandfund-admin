@@ -10,6 +10,7 @@ this folder and under the `/accounting` address; the only edits outside it are o
 | Switch on accounting, start day | `SetupPage.tsx` | 42:100 |
 | Home | `HomePage.tsx` | 6:2 |
 | Record a deposit | `DepositPage.tsx` | 9:56 |
+| Pay a bill, undo a payment | `MoneyOutPage.tsx` | 67:107 |
 | Match bank lines, statement check | `BankPage.tsx`, `ReconcileCard.tsx` | 10:62 |
 | Close the month | `ClosePage.tsx` | 14:83 |
 

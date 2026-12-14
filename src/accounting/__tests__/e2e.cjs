@@ -281,6 +281,37 @@ async function seedGifts() {
       await shot("10-closed-refusal");
     });
 
+    await step("pay a bill from two funds, then undo it", async () => {
+      await fhg.getByRole("link", { name: "Pay a bill" }).click();
+      await fhg.getByRole("heading", { name: "Pay a bill" }).waitFor();
+      await fhg.getByRole("button", { name: "Save payment" }).click();
+      await fhg.getByRole("alert").filter({ hasText: "at least one line" }).waitFor();
+      await fhg.getByLabel("Date").fill("2026-12-02");
+      await fhg.getByLabel("Paid to").fill("City Power");
+      await fhg.getByLabel("Check number").fill("2001");
+      await fhg.getByLabel("What for").first().fill("Electricity");
+      await fhg.getByLabel("Amount", { exact: true }).first().fill("100");
+      await fhg.getByRole("button", { name: "Save payment" }).click();
+      await fhg.getByRole("alert").filter({ hasText: "spent on" }).waitFor();
+      await fhg.getByLabel("Spent on").first().selectOption({ index: 1 });
+      await fhg.getByRole("button", { name: "+ Add a line" }).click();
+      await fhg.getByLabel("Spent on").nth(1).selectOption({ index: 1 });
+      await fhg.getByLabel("Fund").nth(1).selectOption({ label: "Building Fund" });
+      await fhg.getByLabel("Amount", { exact: true }).nth(1).fill("25.50");
+      await fhg.locator(".fhg-kv.total").getByText("$125.50").waitFor();
+      await shot("10b-pay-a-bill");
+      await fhg.getByRole("button", { name: "Save payment" }).click();
+      await fhg.getByRole("status").filter({ hasText: "Payment of $125.50 to City Power saved" }).waitFor();
+      const row = fhg.locator("tr").filter({ hasText: "City Power" }).filter({ hasText: "Check #2001" });
+      await row.getByText("$125.50").waitFor();
+      await row.getByRole("button", { name: "Undo" }).click();
+      await fhg.getByLabel("Why is it being undone?").fill("Test payment");
+      await fhg.getByRole("button", { name: "Undo this payment" }).click();
+      await fhg.getByRole("status").filter({ hasText: "Payment undone" }).waitFor();
+      await row.getByText("Undone").waitFor();
+      await shot("10c-payment-undone");
+    });
+
     await step("home after the month: balances add up, nothing waiting; fits a phone", async () => {
       await fhg.getByRole("link", { name: "Home", exact: true }).click();
       // 10,500 opening + 1,312 deposit − 12 fee − 231.40 power = 11,568.60
@@ -288,7 +319,7 @@ async function seedGifts() {
       await fhg.getByText("closed up to Nov 30").waitFor();
       await shot("11-home-after");
       await page.setViewportSize({ width: 390, height: 844 });
-      for (const p of ["", "/deposit", "/bank", "/close"]) {
+      for (const p of ["", "/deposit", "/pay", "/bank", "/close"]) {
         await page.goto(`${ADMIN}/accounting${p}`);
         await fhg.locator(".fhg-title").waitFor();
         const over = await page.evaluate(() => document.documentElement.scrollWidth - window.innerWidth);

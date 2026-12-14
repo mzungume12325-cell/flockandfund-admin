@@ -7,6 +7,7 @@ import { ErrorNote, Loading, useLoad } from "./ui";
 import { SetupPage } from "./SetupPage";
 import { HomePage } from "./HomePage";
 import { DepositPage } from "./DepositPage";
+import { MoneyOutPage } from "./MoneyOutPage";
 import { BankPage } from "./BankPage";
 import { ClosePage } from "./ClosePage";
 
@@ -26,12 +27,14 @@ export const AccountingApp: React.FC = () => {
       <nav className="fhg-nav" aria-label="Accounting">
         <NavLink to="/accounting" end className={link}>Home</NavLink>
         <NavLink to="/accounting/deposit" className={link}>Deposits</NavLink>
+        <NavLink to="/accounting/pay" className={link}>Pay a bill</NavLink>
         <NavLink to="/accounting/bank" className={link}>Bank</NavLink>
         <NavLink to="/accounting/close" className={link}>Close the month</NavLink>
       </nav>
       <Routes>
         <Route path="" element={<HomePage />} />
         <Route path="deposit" element={<DepositPage />} />
+        <Route path="pay" element={<MoneyOutPage />} />
         <Route path="bank" element={<BankPage />} />
         <Route path="close" element={<ClosePage />} />
         <Route path="*" element={<Navigate to="/accounting" replace />} />
