@@ -593,12 +593,11 @@ test.describe("Sermons Management", () => {
       await page.locator("button").getByText("Cancel").first().click().catch(() => { });
     });
 
-    test("Fetch explains when the video's details can't be loaded", async () => {
+    test("a pasted link explains when the video's details can't be loaded", async () => {
       await page.route("**/sermons/lookup**", (route) => route.fulfill({ status: 403, contentType: "application/json", body: JSON.stringify({ error: { message: "forbidden" } }) }));
       await page.locator('[data-testid="add-sermon-button"]').click();
       await page.locator("li").getByText("Add Sermon").click();
-      await page.locator('[data-testid="video-data-input"] input').fill("notARealId");
-      await page.locator('[data-testid="fetch-youtube-button"]').click();
+      await page.locator('[data-testid="video-data-input"] input').fill("notARealId1");
       await expect(page.getByText("Couldn't fetch that video's details. Check the ID, or fill them in yourself.")).toBeVisible({ timeout: 10000 });
       await page.unroute("**/sermons/lookup**");
 

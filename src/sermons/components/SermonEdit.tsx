@@ -160,8 +160,12 @@ export const SermonEdit: React.FC<Props> = (props) => {
 
   const watchedVideoType = watch("videoType");
 
-  const fetchVideo = (videoType: "youtube" | "vimeo") => {
-    const videoData = watch("videoData");
+  // Flock & Fund: a pasted YouTube link fills in the rest by itself (Figma 87:26); the last id looked up is kept so
+  // typing elsewhere does not look it up again.
+  const lastLookup = React.useRef("");
+  const fetchVideo = (videoType: "youtube" | "vimeo", value?: string) => {
+    const videoData = value ?? watch("videoData");
+    lastLookup.current = videoData || "";
     setErrors([]);
     ApiHelper.getAnonymous(`/sermons/lookup?videoType=${videoType}&videoData=${encodeURIComponent(videoData || "")}`, "ContentApi").then((d: SermonLookupResult | null) => {
       if (!d || d.error || !d.title) { setErrors([Locale.label("sermons.sermonEdit.fetchError")]); return; }
@@ -175,8 +179,10 @@ export const SermonEdit: React.FC<Props> = (props) => {
 
   const handleVideoDataChange = (e: React.ChangeEvent<HTMLInputElement>, videoType: string) => {
     let val = e.target.value;
-    if (videoType === "youtube") val = getYouTubeKey(val);
-    else if (videoType === "facebook") val = getFacebookKey(val);
+    if (videoType === "youtube") {
+      val = getYouTubeKey(val);
+      if (/^[\w-]{11}$/.test(val) && val !== lastLookup.current) fetchVideo("youtube", val);
+    } else if (videoType === "facebook") val = getFacebookKey(val);
     else if (videoType === "vimeo") val = getVimeoKey(val);
     setValue("videoData", val);
   };
@@ -215,6 +221,7 @@ export const SermonEdit: React.FC<Props> = (props) => {
   let keyLabel: React.ReactNode = <>{Locale.label("sermons.sermonEdit.sermonEmbedUrl")}</>;
   let keyPlaceholder = "https://yourprovider.com/yoururl/";
   let endAdornment = <></>;
+  let keyHelp = "";
 
   switch (watchedVideoType) {
     case "youtube_channel":
@@ -222,9 +229,9 @@ export const SermonEdit: React.FC<Props> = (props) => {
       keyPlaceholder = Locale.label("sermons.sermonEdit.youtubeChannelIdHelpPlaceholder");
       break;
     case "youtube":
-      keyLabel = <>{Locale.label("sermons.sermonEdit.youtubeId")} <span className="description" style={{ float: "right", marginTop: 3, paddingLeft: 5 }}>https://youtube.com/watch?v=<b style={{ color: "var(--link)" }}>abcd1234</b></span></>;
-      keyPlaceholder = "abcd1234";
-      endAdornment = <Button variant="contained" onClick={() => fetchVideo("youtube")} data-testid="fetch-youtube-button" aria-label={Locale.label("sermons.sermonEdit.fetchYouTubeAria")}>{Locale.label("sermons.sermonEdit.fetch")}</Button>;
+      keyLabel = <>YouTube link</>;
+      keyPlaceholder = "youtube.com/watch?v=…";
+      keyHelp = "Paste the video's link. Title, date, picture and length fill in by themselves.";
       break;
     case "vimeo":
       keyLabel = <>{Locale.label("sermons.sermonEdit.vimeoId")} <span className="description" style={{ float: "right", marginTop: 3, paddingLeft: 5 }}>https://vimeo.com/<b style={{ color: "var(--link)" }}>123456789</b></span></>;
@@ -259,7 +266,7 @@ export const SermonEdit: React.FC<Props> = (props) => {
             )}
 
             <Grid container spacing={3}>
-              <Grid size={{ xs: 6 }}>
+              <Grid size={{ xs: 12, sm: 6 }}>
                 <FormControl fullWidth>
                   <InputLabel>{Locale.label("sermons.sermonEdit.videoProvider")}</InputLabel>
                   <Controller name="videoType" control={control} render={({ field }) => (
@@ -273,9 +280,10 @@ export const SermonEdit: React.FC<Props> = (props) => {
                   )} />
                 </FormControl>
               </Grid>
-              <Grid size={{ xs: 6 }}>
+              <Grid size={{ xs: 12, sm: 6 }}>
                 <TextField fullWidth label={keyLabel} name="videoData" value={watch("videoData") ?? ""} onChange={(e) => handleVideoDataChange(e as React.ChangeEvent<HTMLInputElement>, watchedVideoType)} placeholder={keyPlaceholder}
                   InputProps={{ endAdornment: endAdornment }}
+                  helperText={keyHelp || undefined}
                   data-testid="video-data-input"
                   aria-label={Locale.label("sermons.sermonEdit.videoIdOrUrlAria")}
                 />
@@ -283,26 +291,26 @@ export const SermonEdit: React.FC<Props> = (props) => {
             </Grid>
             <Grid container spacing={3}>
               {!props.currentSermon?.permanentUrl && (
-                <Grid size={{ xs: 6 }}>
+                <Grid size={{ xs: 12, sm: 6 }}>
                   <label style={{ width: "100%" }}>{Locale.label("sermons.publishDate")}</label>
                   <Controller name="publishDate" control={control} render={({ field }) => (
                     <AppDatePicker fullWidth data-testid="publish-date-input" aria-label={Locale.label("sermons.sermonEdit.publishDateAria")} {...field} />
                   )} />
                 </Grid>
               )}
-              <Grid size={{ xs: 6 }}>
+              <Grid size={{ xs: 12, sm: 6 }}>
                 <label style={{ width: "100%" }}>{Locale.label("sermons.sermonEdit.totalSermonDuration")}</label>
                 <Duration totalSeconds={duration} updatedFunction={totalSeconds => setDuration(totalSeconds)} />
               </Grid>
             </Grid>
 
             <Grid container spacing={3}>
-              <Grid size={{ xs: 3 }}>
+              <Grid size={{ xs: 12, sm: 3 }}>
                 <a href="about:blank" onClick={(e) => { e.preventDefault(); setShowImageEditor(true); }} data-testid="edit-thumbnail-link" aria-label={Locale.label("sermons.sermonEdit.editThumbnailAria")}>
                   <img src={thumbnail || "/images/no-image.png"} className="img-fluid" style={{ marginTop: 20 }} alt={Locale.label("sermons.sermonEdit.thumbnailAlt")} data-testid="sermon-thumbnail"></img>
                 </a>
               </Grid>
-              <Grid size={{ xs: 9 }}>
+              <Grid size={{ xs: 12, sm: 9 }}>
                 <TextField fullWidth label={Locale.label("sermons.sermonEdit.title")} data-testid="sermon-title-input" aria-label={Locale.label("sermons.sermonEdit.sermonTitleAria")} placeholder={Locale.label("placeholders.sermon.title")} {...register("title")} />
                 <Box sx={{ mt: 2 }}>
                   <TextField fullWidth multiline label={Locale.label("sermons.sermonEdit.description")} data-testid="sermon-description-input" aria-label={Locale.label("sermons.sermonEdit.sermonDescriptionAria")} placeholder={Locale.label("placeholders.sermon.description")} {...register("description")} />

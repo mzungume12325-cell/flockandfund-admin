@@ -1,12 +1,13 @@
 import { sermonsTest as test, expect } from "./helpers/test-fixtures";
 
-// Issue #1771: a pasted YouTube link has to become the bare video ID so Fetch can look it up.
+// Issue #1771: a pasted YouTube link has to become the bare video ID. Flock & Fund: the details then fill in by
+// themselves, with no Fetch button.
 const VIDEO_ID = "jxDp_dDYlHg";
 
 const openNewSermon = async (page: import("@playwright/test").Page) => {
   await page.locator('[data-testid="add-sermon-button"]').click();
   await page.locator("li").getByText("Add Sermon").click();
-  await expect(page.locator('[data-testid="fetch-youtube-button"]')).toBeVisible({ timeout: 10000 });
+  await expect(page.locator('[data-testid="video-data-input"] input')).toBeVisible({ timeout: 10000 });
 };
 
 test.describe("Sermon edit — YouTube links", () => {
@@ -26,22 +27,20 @@ test.describe("Sermon edit — YouTube links", () => {
     `https://youtu.be/${VIDEO_ID}?si=AbCdEf123`,
     `https://m.youtube.com/watch?v=${VIDEO_ID}&t=42s`
   ]) {
-    test(`Fetch fills in the details for ${link}`, async ({ page }) => {
+    test(`pasting ${link} fills in the details`, async ({ page }) => {
       await openNewSermon(page);
       const videoInput = page.locator('[data-testid="video-data-input"] input');
       await videoInput.fill(link);
       await expect(videoInput).toHaveValue(VIDEO_ID);
-      await page.locator('[data-testid="fetch-youtube-button"]').click();
       await expect(page.locator('[data-testid="sermon-title-input"] input')).toHaveValue("Zacchaeus Live Service", { timeout: 10000 });
       await expect(page.getByText("Couldn't fetch that video's details", { exact: false })).toHaveCount(0);
     });
   }
 
-  test("Fetch keeps the typed minutes when YouTube reports no length", async ({ page }) => {
+  test("filling in keeps the typed minutes when YouTube reports no length", async ({ page }) => {
     await openNewSermon(page);
     await page.locator('input[name="min"]').fill("45");
     await page.locator('[data-testid="video-data-input"] input').fill(VIDEO_ID);
-    await page.locator('[data-testid="fetch-youtube-button"]').click();
     await expect(page.locator('[data-testid="sermon-title-input"] input')).toHaveValue("Zacchaeus Live Service", { timeout: 10000 });
     await expect(page.locator('input[name="min"]')).toHaveValue("45");
   });

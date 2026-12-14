@@ -15,6 +15,7 @@ import { CountChip, FilterChip, HeaderPrimaryButton, ResultsBar, SearchField, Su
 import { hoverRowSx } from "../../components/ui/tableStyles";
 import { useConfirmDelete } from "../../hooks";
 import { SermonChrome } from "./SermonChrome";
+import { YouTubeAutoNote } from "./YouTubeAutoNote";
 
 export const Sermons = () => {
   const [sermons, setSermons] = React.useState<SermonInterface[]>([]);
@@ -501,6 +502,7 @@ export const Sermons = () => {
 
           <Grid size={{ xs: 12, lg: 4 }} sx={{ order: { xs: 1, lg: 2 } }}>
             <Stack spacing={3}>
+              <YouTubeAutoNote />
               {currentPlaylist !== null && (
                 <Box>
                   {imageEditor}
