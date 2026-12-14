@@ -210,9 +210,13 @@ const Line: React.FC<LineProps> = ({ line, open, chart, generalFundId, mayEdit, 
   // What this church chose last time for the same payee, if that category and fund still exist.
   const lastAccount = line.lastTime ? accounts.find((a) => a.id === line.lastTime!.accountId) : undefined;
   const lastFund = line.lastTime ? funds.find((f) => f.id === line.lastTime!.fundId) : undefined;
-  const again = !suggestion && lastAccount && lastFund ? { accountId: lastAccount.id, fundId: lastFund.id, label: `${lastAccount.name} · ${lastFund.name}` } : null;
+  // A Stripe payout the books don't have yet: it matches by itself once Stripe reports it, and is
+  // never offered as income (its gifts are already in the books).
+  const stripeWaiting = !suggestion && !!line.stripePayout;
+  const again = !suggestion && !stripeWaiting && lastAccount && lastFund ? { accountId: lastAccount.id, fundId: lastFund.id, label: `${lastAccount.name} · ${lastFund.name}` } : null;
   const hint = suggestion
     ? "Same amount, still waiting for the bank."
+    : stripeWaiting ? "It matches by itself once Stripe reports it, usually within a day. Don't add it as income: the gifts in it are already in your books."
     : again ? `Last time this went to ${again.label}.`
       : moneyIn ? "Is this a deposit you haven't recorded, or other income?" : "Is this a payment you haven't recorded? Add it here.";
 
@@ -232,14 +236,14 @@ const Line: React.FC<LineProps> = ({ line, open, chart, generalFundId, mayEdit, 
         {!matched && line.ignoredReason && <><strong>Ignored</strong><span className="hint">{line.ignoredReason}</span></>}
         {!matched && !line.ignoredReason && (
           <>
-            <strong>{suggestion ? `Looks like: ${describe(suggestion)}` : "No match found in the books"}</strong>
+            <strong>{suggestion ? `Looks like: ${describe(suggestion)}` : stripeWaiting ? "Stripe payout, not in your books yet" : "No match found in the books"}</strong>
             <span className="hint">{hint}</span>
             {mayEdit && mode === "" && (
               <div className="choices">
                 {suggestion && <button className="fhg-btn small primary" disabled={busy} onClick={() => post("match", { items: [itemRef(suggestion)] }, "Matched.")}>Yes, match</button>}
                 {open.length > 0 && <button className="fhg-link small" onClick={() => setMode("pick")}>{suggestion ? "Pick another" : "Match to something in the books"}</button>}
                 {again && <button className="fhg-btn small primary" disabled={busy} onClick={() => post("post", { accountId: again.accountId, fundId: again.fundId }, `Added ${money(line.amountCents, { sign: true })} as ${again.label}, same as last time.`)}>Same as last time</button>}
-                <button className="fhg-link small" onClick={() => { setAccountId(""); setMode("add"); }}>{again ? "Something else" : "Add it to the books"}</button>
+                {!stripeWaiting && <button className="fhg-link small" onClick={() => { setAccountId(""); setMode("add"); }}>{again ? "Something else" : "Add it to the books"}</button>}
                 <button className="fhg-link small" onClick={() => setMode("ignore")}>Ignore</button>
               </div>
             )}

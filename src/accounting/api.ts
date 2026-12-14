@@ -76,7 +76,7 @@ export interface WaitingBatch { batchId: string | null; name: string; date: stri
 export interface Waiting { batches: WaitingBatch[]; cutoverItems: { id: string; itemDate: string; amountCents: number; payeeOrMemo: string | null; checkNumber: string | null; fundId: string | null }[] }
 export interface BankItem { entryId: string | null; cutoverItemId: string | null; date: string; amountCents: number; checkNumber: string | null; memo: string | null; sourceType: string; entryNumber: number | null }
 export interface BankMatch { entryId: string | null; entryNumber: number | null; entryDate: string | null; memo: string | null; sourceType: string | null; amountCents: number }
-export interface BankLine { id: string; txnDate: string; amountCents: number; description: string; checkNumber: string | null; ignoredReason: string | null; matches: BankMatch[]; lastTime?: { accountId: string; fundId: string; times: number } | null }
+export interface BankLine { id: string; txnDate: string; amountCents: number; description: string; checkNumber: string | null; ignoredReason: string | null; matches: BankMatch[]; lastTime?: { accountId: string; fundId: string; times: number } | null; stripePayout?: boolean }
 export interface BankLines { bankAccount: BankAccount; lines: BankLine[]; openItems: BankItem[] }
 export interface CloseCheck { key: string; status: "ok" | "warning" | "blocking"; title: string; detail: string }
 export interface CloseReview { throughDate: string; lockedThroughDate: string | null; checks: CloseCheck[]; canClose: boolean; hasWarnings: boolean }
