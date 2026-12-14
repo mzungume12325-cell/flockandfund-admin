@@ -616,6 +616,11 @@ export const PeoplePage = memo(() => {
           </HeaderTextButton>
         )}
         {canEdit && (
+          <HeaderTextButton onClick={() => navigate("/churchtrac-import")} data-testid="churchtrac-import-button">
+            Bring in from ChurchTrac
+          </HeaderTextButton>
+        )}
+        {canEdit && (
           <HeaderPrimaryButton startIcon={<AddIcon />} onClick={scrollToCreatePerson} data-testid="add-person-button">
             {Locale.label("people.peoplePage.addPerson")}
           </HeaderPrimaryButton>
