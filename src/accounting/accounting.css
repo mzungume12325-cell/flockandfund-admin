@@ -98,6 +98,9 @@ body.dark-theme .fhg {
 .fhg-input.tight { min-height: 40px; }
 
 /* tables and rows */
+.fhg-scroll { overflow-x: auto; }
+.fhg-scroll > .fhg-table { min-width: 560px; }
+.fhg-table .fhg-link { text-align: left; }
 .fhg-table { width: 100%; border-collapse: collapse; }
 .fhg-table th { font: 600 12px/1.3 var(--fhg-sans); letter-spacing: .06em; text-transform: uppercase; color: var(--fhg-text-secondary); text-align: left; padding: 10px 12px 10px 0; border-bottom: 1px solid var(--fhg-border-default); }
 .fhg-table td { padding: 12px 12px 12px 0; border-bottom: 1px solid var(--fhg-border-default); vertical-align: middle; }

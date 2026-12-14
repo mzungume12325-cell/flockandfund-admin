@@ -11,6 +11,9 @@ this folder and under the `/accounting` address; the only edits outside it are o
 | Home | `HomePage.tsx` | 6:2 |
 | Record a deposit | `DepositPage.tsx` | 9:56 |
 | Pay a bill, undo a payment | `MoneyOutPage.tsx` | 67:107 |
+| Move money between funds or accounts | `TransferPage.tsx` | 69:107 |
+| History: every entry, with its lines | `HistoryPage.tsx` | 69:174 |
+| Reports: funds, in and out, board report | `ReportsPage.tsx` | 69:248 |
 | Match bank lines, statement check | `BankPage.tsx`, `ReconcileCard.tsx` | 10:62 |
 | Close the month | `ClosePage.tsx` | 14:83 |
 

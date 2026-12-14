@@ -97,3 +97,12 @@ test("a first row that is already a bank line is spotted", async () => {
   assert.equal(firstRowIsData(["2026-10-20", "DEPOSIT", "$1,262.00"]), true);
   assert.equal(firstRowIsData(["DEPOSIT", "(15.00)"]), true);
 });
+
+test("fiscal year and month, and the months to pick from", async () => {
+  const { fiscalPeriod, monthsBetween } = await import("../format.ts");
+  assert.deepEqual(fiscalPeriod("2026-11-20", 1), { fiscalYear: 2026, month: 11, yearStart: "2026-01-01" });
+  assert.deepEqual(fiscalPeriod("2026-08-03", 7), { fiscalYear: 2027, month: 2, yearStart: "2026-07-01" });
+  assert.deepEqual(fiscalPeriod("2027-03-03", 7), { fiscalYear: 2027, month: 9, yearStart: "2026-07-01" });
+  assert.deepEqual(monthsBetween("2026-11-15", "2027-01-02"), ["2026-11-01", "2026-12-01", "2027-01-01"]);
+  assert.deepEqual(monthsBetween("2027-02-01", "2027-01-02"), []);
+});

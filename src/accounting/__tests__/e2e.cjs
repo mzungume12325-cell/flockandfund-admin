@@ -342,6 +342,45 @@ async function seedGifts() {
       await line.getByText("Ignored").waitFor();
     });
 
+    await step("move money between funds; restricted money is refused", async () => {
+      await fhg.getByRole("link", { name: "Move money" }).click();
+      await fhg.getByRole("heading", { name: "Move money" }).waitFor();
+      await fhg.getByLabel("Amount").fill("50");
+      await fhg.getByLabel("Why").fill("Seed money for camp");
+      await fhg.getByRole("button", { name: "Move money" }).click();
+      await fhg.getByRole("alert").filter({ hasText: "where it already is" }).waitFor();
+      await fhg.getByLabel("To fund").selectOption({ label: "Building Fund" });
+      await fhg.getByText("Building Fund holds money given for one purpose").first().waitFor();
+      await fhg.getByLabel("To fund").selectOption({ label: "Youth Ministry" });
+      await shot("10e-move-money");
+      await fhg.getByRole("button", { name: "Move money" }).click();
+      await fhg.getByRole("status").filter({ hasText: "$50.00 moved" }).waitFor();
+      await fhg.locator("tr").filter({ hasText: /General → Youth Ministry/ }).getByText("$50.00").waitFor();
+    });
+
+    await step("history lists every entry and opens one; reports add up for November", async () => {
+      await fhg.getByRole("link", { name: "History" }).click();
+      await fhg.getByRole("heading", { name: "History" }).waitFor();
+      await fhg.getByRole("button", { name: "Seed money for camp" }).click();
+      await fhg.getByText(/Entry no\. \d+ · entered/).waitFor();
+      await fhg.locator("tr.group").getByText("Youth Ministry").first().waitFor();
+      await shot("10f-history");
+      await fhg.getByRole("link", { name: "Reports" }).click();
+      await fhg.getByRole("heading", { name: "Reports" }).waitFor();
+      await fhg.getByLabel("Period").selectOption({ label: "November 2026" });
+      // November: 1,462 of gifts in (150 of it not yet deposited); 12 fee + 231.40 power out; 10,500 to start.
+      const all = fhg.locator("tr.total");
+      await all.getByText("$11,718.60").waitFor();
+      await all.getByText("$1,462.00").waitFor();
+      await all.getByText("$243.40").waitFor();
+      await fhg.locator(".fhg-card").filter({ hasText: "What went out" }).locator(".fhg-kv.total").getByText("$243.40").waitFor();
+      await shot("10g-reports");
+      const [popup] = await Promise.all([page.context().waitForEvent("page"), fhg.getByRole("button", { name: "Board report to print" }).click()]);
+      await popup.waitForLoadState();
+      assert.match(await popup.content(), /November 2026/, "the board report opens for November");
+      await popup.close();
+    });
+
     await step("home after the month: balances add up, nothing waiting; fits a phone", async () => {
       await fhg.getByRole("link", { name: "Home", exact: true }).click();
       // 10,500 opening + 1,312 deposit − 12 fee − 231.40 power = 11,568.60
@@ -349,13 +388,15 @@ async function seedGifts() {
       await fhg.getByText("closed up to Nov 30").waitFor();
       await shot("11-home-after");
       await page.setViewportSize({ width: 390, height: 844 });
-      for (const p of ["", "/deposit", "/pay", "/bank", "/close"]) {
+      for (const p of ["", "/deposit", "/pay", "/bank", "/close", "/move", "/reports", "/history"]) {
         await page.goto(`${ADMIN}/accounting${p}`);
         await fhg.locator(".fhg-title").waitFor();
         const over = await page.evaluate(() => document.documentElement.scrollWidth - window.innerWidth);
         assert.ok(over <= 1, `/accounting${p} scrolls sideways by ${over}px at phone width`);
       }
-      await shot("12-phone-close");
+      await page.goto(`${ADMIN}/accounting/reports`);
+      await fhg.getByRole("heading", { name: "What each fund holds" }).waitFor();
+      await shot("12-phone-reports");
     });
 
     assert.deepEqual(problems, [], "no page errors or server errors during the run");

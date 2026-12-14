@@ -57,6 +57,30 @@ export function endOfMonth(iso: string): string {
 }
 
 /** The last day of the month before the one `iso` is in. */
+/** The first day of every month from the month of `from` to the month of `to`, oldest first. */
+export function monthsBetween(from: string, to: string): string[] {
+  const out: string[] = [];
+  let y = Number(from.slice(0, 4)), m = Number(from.slice(5, 7));
+  const last = to.slice(0, 7);
+  for (let i = 0; i < 600; i++) {
+    const ym = `${y}-${String(m).padStart(2, "0")}`;
+    if (ym > last) break;
+    out.push(`${ym}-01`);
+    if (++m > 12) { m = 1; y++; }
+  }
+  return out;
+}
+
+/**
+ * Where a day falls in the church's year. The fiscal year is named for the calendar year it ends in:
+ * with a July start, August 2026 is month 2 of fiscal year 2027.
+ */
+export function fiscalPeriod(iso: string, startMonth: number): { fiscalYear: number; month: number; yearStart: string } {
+  const y = Number(iso.slice(0, 4)), m = Number(iso.slice(5, 7));
+  const startYear = m >= startMonth ? y : y - 1;
+  return { fiscalYear: startMonth === 1 ? y : startYear + 1, month: ((m - startMonth + 12) % 12) + 1, yearStart: `${startYear}-${String(startMonth).padStart(2, "0")}-01` };
+}
+
 export function endOfMonthBefore(iso: string): string {
   const [y, m] = parts(iso);
   return new Date(Date.UTC(y, m - 1, 0)).toISOString().slice(0, 10);
