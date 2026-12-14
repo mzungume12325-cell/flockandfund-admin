@@ -33,5 +33,4 @@ columns, the guess falls back to what the values look like. A file with column n
 - One batch per month, named `From ChurchTrac, <Month YYYY>`. A month that already has that batch is refused, checked
   again just before saving. To redo a month, delete its batch on the Batches page.
 - If the church already keeps its books here, gifts dated on or after its accounting start day reach the books like
-  any other gift (as money waiting to be deposited). Bring in only gifts from before that day. The screen does not warn
-  about this yet.
+  any other gift (as money waiting to be deposited). Bring in only gifts from before that day. The gifts check warns when any gift in the file is dated on or after it.

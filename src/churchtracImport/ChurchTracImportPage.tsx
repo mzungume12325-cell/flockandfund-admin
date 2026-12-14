@@ -3,6 +3,7 @@ import { Link, useLocation } from "react-router-dom";
 import { ApiHelper, Permissions, UserHelper } from "@churchapps/apphelper";
 import "../accounting/accounting.css";
 import { Badge, ErrorNote, PageTop } from "../accounting/ui";
+import { acctGet, type Status } from "../accounting/api";
 import {
   BATCH_PREFIX, GIFT_FIELDS, PEOPLE_FIELDS, chunk, columnCount, donationPayload, groupByMonth, groupGivers, giverKey, guessColumns, guessFund, importedMonths,
   looksLikeHeader, missingFields, money, parseCsv, personPayload, planPeople, readGifts, readPeople,
@@ -17,7 +18,7 @@ import {
 
 type Step = "start" | "columns" | "check" | "done";
 interface ApiPerson { id: string; name?: { first?: string; last?: string; nick?: string; display?: string }; contactInfo?: { email?: string }; donorNumber?: string; householdId?: string }
-interface Loaded { people: (ExistingPerson & { display: string })[]; funds: Fund[]; batches: { id: string; name?: string }[] }
+interface Loaded { people: (ExistingPerson & { display: string })[]; funds: Fund[]; batches: { id: string; name?: string }[]; booksFrom: string | null }
 interface Result { kind: ImportKind; text: string; partial?: boolean }
 
 const KIND_TEXT: Record<ImportKind, { title: string; how: string; button: string; tip: string }> = {
@@ -32,11 +33,15 @@ async function loadEverything(): Promise<Loaded> {
     ApiHelper.get("/funds", "GivingApi") as Promise<Fund[]>,
     ApiHelper.get("/donationbatches", "GivingApi") as Promise<{ id: string; name?: string }[]>
   ]);
+  // When the church keeps its books here, gifts dated after its cutover day post to the books like any other gift.
+  const status = await acctGet<Status>("/status").catch((): null => null);
+  const cutover = status?.enabled && status.setupDone && status.settings?.cutoverDate ? String(status.settings.cutoverDate).slice(0, 10) : null;
   return {
     people: (people || []).map((p) => ({ id: p.id, first: p.name?.first || "", last: p.name?.last || "", nick: p.name?.nick || "", email: p.contactInfo?.email || "", donorNumber: p.donorNumber || "", householdId: p.householdId, display: p.name?.display || [p.name?.first, p.name?.last].filter(Boolean).join(" ") }))
       .sort((a, b) => (a.last + " " + a.first).localeCompare(b.last + " " + b.first)),
     funds: (funds || []).filter((f) => f.name).sort((a, b) => a.name.localeCompare(b.name)),
-    batches: batches || []
+    batches: batches || [],
+    booksFrom: cutover
   };
 }
 
@@ -304,6 +309,7 @@ export const ChurchTracImportPage: React.FC = () => {
   const unmapped = categories.filter((c) => freshGifts.some((g) => g.category === c) && !fundFor[c]).length;
   const dates = gifts.map((g) => g.date).sort();
   const shortDay = (iso: string) => new Date(iso + "T12:00:00").toLocaleDateString("en-US", { month: "short", day: "numeric", year: "numeric" });
+  const inBooks = loaded.booksFrom ? freshGifts.filter((g) => g.date > loaded.booksFrom!) : [];
   const blocker = freshGifts.length === 0 ? "Every month in this file is already here." : undecided ? `Choose who gave for ${plural(undecided, "giver")} first.` : unmapped ? `Choose a fund for ${plural(unmapped, "category", "categories")} first.` : null;
 
   const personSelect = (g: GiverGroup) => {
@@ -357,6 +363,11 @@ export const ChurchTracImportPage: React.FC = () => {
               <Stat testid="ct-stat-total" label="Total" value={money(freshCents)} note="fees noted on each gift" />
               <Stat testid="ct-stat-check" label="To check" value={plural(undecided, "giver")} note={undecided ? "before you can bring them in" : "all givers placed"} />
             </div>
+            {inBooks.length > 0 && (
+              <div className="fhg-note warn" style={{ marginTop: 0 }} data-testid="ct-books-warning">
+                {plural(inBooks.length, "gift")} ({money(inBooks.reduce((t, g) => t + g.cents, 0))}) {inBooks.length === 1 ? "is" : "are"} dated on or after {shortDay(new Date(Date.parse(loaded.booksFrom! + "T12:00:00Z") + 864e5).toISOString().slice(0, 10))}, when your books here begin. {inBooks.length === 1 ? "It" : "They"} will show in your books as money waiting to be deposited. If those gifts are already in your books, take them out of the file and bring in only the earlier ones.
+              </div>
+            )}
             <section className="fhg-card" data-testid="ct-categories">
               <h2 className="fhg-h2">Where each category goes</h2>
               <p className="fhg-muted" style={{ marginBottom: 4 }}>Each ChurchTrac category becomes gifts to one of your funds.</p>
