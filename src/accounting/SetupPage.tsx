@@ -22,12 +22,16 @@ function timeZones(): string[] {
   ];
 }
 
-export const SetupPage: React.FC<{ status: Status; onDone: () => void }> = ({ status, onDone }) => (status.enabled ? <StartStep status={status} onDone={onDone} /> : <SwitchOnStep onDone={onDone} />);
+export const SetupPage: React.FC<{ status: Status; onDone: () => void }> = ({ status, onDone }) => {
+  // Switched on but no bank account: the first step stopped partway last time, so it is shown again.
+  const halfDone = status.enabled && status.setupDone === false;
+  return status.enabled && !halfDone ? <StartStep status={status} onDone={onDone} /> : <SwitchOnStep onDone={onDone} resume={halfDone ? status.settings : undefined} />;
+};
 
-const SwitchOnStep: React.FC<{ onDone: () => void }> = ({ onDone }) => {
+const SwitchOnStep: React.FC<{ onDone: () => void; resume?: Status["settings"] }> = ({ onDone, resume }) => {
   const funds = useLoad(() => acctGet<GivingFund[]>("/setup/giving-funds"));
-  const [timeZone, setTimeZone] = React.useState(() => Intl.DateTimeFormat().resolvedOptions().timeZone);
-  const [month, setMonth] = React.useState(1);
+  const [timeZone, setTimeZone] = React.useState(() => resume?.timeZone ?? Intl.DateTimeFormat().resolvedOptions().timeZone);
+  const [month, setMonth] = React.useState(resume?.fiscalYearStartMonth ?? 1);
   const [bankName, setBankName] = React.useState("");
   const [last4, setLast4] = React.useState("");
   const [kinds, setKinds] = React.useState<Record<string, Kind>>({});
@@ -72,15 +76,16 @@ const SwitchOnStep: React.FC<{ onDone: () => void }> = ({ onDone }) => {
     <>
       <PageTop title="Switch on accounting" sub="Three questions, about two minutes. Nothing is posted until you say what the church had on its start day." />
       <div className="fhg-body">
+        {resume && <div className="fhg-note warn" role="status" style={{ marginTop: 0, marginBottom: 16 }}>Switching on didn't finish last time. Nothing was lost: check the answers below and save again.</div>}
         <div className="fhg-cols">
           <div className="fhg-stack">
             <section className="fhg-card">
               <div className="fhg-fields">
                 <Field label="Time zone">
-                  <select value={timeZone} onChange={(e) => setTimeZone(e.target.value)}>{timeZones().map((z) => <option key={z} value={z}>{z.replace(/_/g, " ")}</option>)}</select>
+                  <select disabled={!!resume} value={timeZone} onChange={(e) => setTimeZone(e.target.value)}>{timeZones().map((z) => <option key={z} value={z}>{z.replace(/_/g, " ")}</option>)}</select>
                 </Field>
                 <Field label="Budget year starts in">
-                  <select value={month} onChange={(e) => setMonth(Number(e.target.value))}>{MONTHS.map((m, i) => <option key={m} value={i + 1}>{m}</option>)}</select>
+                  <select disabled={!!resume} value={month} onChange={(e) => setMonth(Number(e.target.value))}>{MONTHS.map((m, i) => <option key={m} value={i + 1}>{m}</option>)}</select>
                 </Field>
                 <Field label="Currency"><input value="US dollars" readOnly /></Field>
               </div>

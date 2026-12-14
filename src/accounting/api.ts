@@ -52,7 +52,7 @@ export const acctPost = <T>(path: string, body: unknown = {}) => call<T>("POST",
 
 // ---- shapes the screens use (only the fields they read) ----
 export interface Settings { churchId: string; currency: string; timeZone: string; fiscalYearStartMonth: number; generalFundId: string; lockedThroughDate: string | null; cutoverDate: string | null }
-export interface Status { enabled: boolean; settings?: Settings; today?: string; openingDone?: boolean }
+export interface Status { enabled: boolean; setupDone?: boolean; settings?: Settings; today?: string; openingDone?: boolean }
 export interface Account { id: string; code: string; name: string; type: "asset" | "liability" | "net_assets" | "income" | "expense"; systemRole: string | null; active: number }
 export interface Fund { id: string; name: string; restriction: "without_donor" | "with_donor"; givingFundId: string | null; active: number; boardDesignated: number }
 export interface BankAccount { id: string; accountId: string; name: string; last4: string | null }
@@ -68,6 +68,8 @@ export interface Home {
   funds: FundBalances; recent: EntryRow[]; alerts: { id: string; kind: string; message: string }[];
   toDo: { undepositedCount: number; undepositedCents: number; bankLinesToMatch: number; alerts: number };
   nextClose: string | null;
+  /** Set when the church is more than one month behind: the last finished month. */
+  closeUpTo?: string | null;
 }
 export interface WaitingGift { donationId: string; cents: number; funds: { fundId: string; cents: number }[]; date: string | null; method: string | null; methodDetails: string | null; from: string | null }
 export interface WaitingBatch { batchId: string | null; name: string; date: string | null; totalCents: number; gifts: WaitingGift[] }

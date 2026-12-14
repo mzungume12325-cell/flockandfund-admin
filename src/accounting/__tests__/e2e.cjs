@@ -451,6 +451,171 @@ async function seedGifts() {
       await shot("12-phone-reports");
     });
 
+    await step("keyboard only: move money without touching the mouse", async () => {
+      await page.setViewportSize({ width: 1440, height: 900 });
+      await page.goto(`${ADMIN}/accounting/move`);
+      await fhg.getByRole("heading", { name: "Move money" }).waitFor();
+      await fhg.getByLabel("Amount").waitFor();
+      const where = () => page.evaluate(() => {
+        const el = document.activeElement;
+        if (!el || !el.closest(".fhg")) return null;
+        const s = getComputedStyle(el);
+        return { name: (el.getAttribute("aria-label") || (el.labels && el.labels[0] && el.labels[0].textContent) || el.textContent || "").trim(), tag: el.tagName, ring: s.outlineStyle !== "none" && parseFloat(s.outlineWidth) >= 2 };
+      });
+      const tabTo = async (name, tag) => {
+        for (let i = 0; i < 80; i++) {
+          await page.keyboard.press("Tab");
+          const at = await where();
+          if (at && at.tag === tag && at.name.startsWith(name)) { assert.ok(at.ring, `"${name}" shows no focus ring`); return; }
+        }
+        throw new Error(`Tab never reached "${name}"`);
+      };
+      await tabTo("Amount", "INPUT");
+      await page.keyboard.type("25");
+      await tabTo("To fund", "SELECT");
+      await page.keyboard.type("Youth");
+      await tabTo("Why", "INPUT");
+      await page.keyboard.type("Keyboard check");
+      await tabTo("Move money", "BUTTON");
+      await page.keyboard.press("Enter");
+      await fhg.getByRole("status").filter({ hasText: "$25.00 moved" }).waitFor();
+    });
+
+    await step("a View-only login sees the books and is offered nothing it can't do", async () => {
+      // The demo login is an admin. Here the same login is narrowed to Accounting / View, in what the
+      // screens are told and in the token the server checks, so both sides are really tested.
+      const jwtLib = require(require.resolve("jsonwebtoken", { paths: [API_DIR] }));
+      const secret = (fs.readFileSync(path.join(API_DIR, ".env"), "utf8").match(/^JWT_SECRET=(.*)$/m) || [])[1].trim().replace(/^["']|["']$/g, "");
+      const narrow = (uc) => {
+        for (const a of uc.apis || []) {
+          if (a.keyName !== "GivingApi") continue;
+          a.permissions = a.permissions.filter((p) => !(p.contentType === "Accounting" && p.action !== "View") && p.contentType !== "Settings" && p.contentType !== "Donations");
+          const { iat: _i, exp: _e, ...claims } = jwtLib.decode(a.jwt);
+          claims.permissions = claims.permissions.filter((p) => /Accounting__View$/.test(p));
+          a.jwt = jwtLib.sign(claims, secret, { expiresIn: "2h" });
+        }
+      };
+      const ctx2 = await browser.newContext({ viewport: { width: 1440, height: 900 } });
+      const p2 = await ctx2.newPage();
+      p2.setDefaultTimeout(15000);
+      const refused = [];
+      p2.on("response", (r) => { if (r.url().includes("/accounting/") && r.status() >= 400) refused.push(`${r.status()} ${r.request().method()} ${r.url()}`); });
+      p2.on("pageerror", (e) => refused.push(`page error: ${e.message}`));
+      await p2.route(/\/membership\//, async (route) => {
+        const res = await route.fetch();
+        let body = null;
+        try { body = await res.json(); } catch { return route.fulfill({ response: res }); }
+        if (body && Array.isArray(body.userChurches)) body.userChurches.forEach(narrow);
+        else if (body && Array.isArray(body.apis)) narrow(body);
+        else return route.fulfill({ response: res });
+        return route.fulfill({ response: res, json: body });
+      });
+      const v = p2.locator(".fhg");
+      await p2.goto(`${ADMIN}/login`);
+      await p2.locator('input[type="email"], input[name="email"]').first().fill(LOGIN.email);
+      await p2.locator('input[type="password"]').first().fill(LOGIN.password);
+      await p2.getByRole("button", { name: "Sign In" }).click();
+      await p2.getByText(CHURCH, { exact: true }).first().click();
+      await p2.waitForURL((u) => !u.pathname.startsWith("/login"));
+      const gone = async (role, name) => assert.equal(await v.getByRole(role, { name }).count(), 0, `View-only still sees "${name}"`);
+      const open = async (p) => { await p2.goto(`${ADMIN}/accounting${p}`); await v.locator(".fhg-title").waitFor(); };
+
+      await open("");
+      await v.getByText("Midland checking").first().waitFor();
+      await gone("button", "Check for new gifts");
+      await gone("link", "Record a deposit");
+      await open("/deposit");
+      await v.getByText("can't record deposits").waitFor();
+      assert.ok(await v.getByRole("button", { name: /Save/ }).last().isDisabled());
+      await gone("button", "Undo");
+      await open("/pay");
+      await v.getByText("can't record payments").waitFor();
+      await gone("button", "Undo");
+      await open("/bank");
+      await v.locator(".fhg-table, .fhg-card").first().waitFor();
+      await gone("button", "Import a bank file");
+      await gone("button", "Same as last time");
+      await gone("button", "Take it back");
+      await open("/move");
+      await v.getByText("can't move money").waitFor();
+      assert.ok(await v.getByRole("button", { name: "Move money" }).isDisabled());
+      await open("/close");
+      await open("/funds");
+      await v.getByText("Youth Ministry").first().waitFor();
+      await gone("button", "Add fund");
+      await gone("button", /Rename/);
+      await open("/budget");
+      await gone("button", "Save budget");
+      await open("/history");
+      await v.locator("tbody tr").first().waitFor();
+      await open("/reports");
+      await v.getByRole("heading", { name: "What each fund holds" }).waitFor();
+      await p2.screenshot({ path: path.join(SHOTS, "13-view-only-funds.png"), fullPage: true });
+      assert.deepEqual(refused, [], "reading the books as View-only is never refused");
+
+      // And the server itself refuses a change from this login, whatever the screen shows.
+      const login = await fetch(`${API}/membership/users/login`, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(LOGIN) }).then((r) => r.json());
+      const uc = login.userChurches.find((u) => u.church.name === CHURCH);
+      narrow(uc);
+      const viewJwt = uc.apis.find((a) => a.keyName === "GivingApi").jwt;
+      const post = (url, body) => fetch(API + url, { method: "POST", headers: { Authorization: `Bearer ${viewJwt}`, "Content-Type": "application/json" }, body: JSON.stringify(body) }).then((r) => r.status);
+      assert.equal(await post("/accounting/transfers", { amountCents: 100 }), 403);
+      assert.equal(await post("/accounting/deposits", {}), 403);
+      assert.equal(await post("/accounting/budget", { fiscalYear: 2026, lines: [] }), 403);
+      assert.equal(await post("/accounting/close", { throughDate: "2026-11-30" }), 403);
+      await ctx2.close();
+    });
+
+    await step("a second church: setup that stopped partway is finished, then four months closed at once", async () => {
+      const OTHER = "Accra Community Church";
+      const login = await fetch(`${API}/membership/users/login`, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(LOGIN) }).then((r) => r.json());
+      const uc = login.userChurches.find((u) => u.church.name === OTHER);
+      const jwt = uc.apis.find((a) => a.keyName === "GivingApi").jwt;
+      // What a dropped connection leaves: switched on, but no funds linked and no bank account yet.
+      execSync(`npx tsx tools/accounting-half-setup.ts ${uc.church.id}`, { cwd: API_DIR, stdio: "pipe", env: { ...process.env, LOCAL_DB_PASSWORD: DB.password } });
+      assert.equal((await api(jwt, "GET", "/accounting/status")).setupDone, false);
+
+      const ctx3 = await browser.newContext({ viewport: { width: 1440, height: 900 } });
+      const p3 = await ctx3.newPage();
+      p3.setDefaultTimeout(15000);
+      p3.on("pageerror", (e) => problems.push(`page error: ${e.message}`));
+      p3.on("response", (r) => { if (r.url().includes("/accounting/") && r.status() >= 500) problems.push(`${r.status()} ${r.url()}`); });
+      const o = p3.locator(".fhg");
+      await p3.goto(`${ADMIN}/login`);
+      await p3.locator('input[type="email"], input[name="email"]').first().fill(LOGIN.email);
+      await p3.locator('input[type="password"]').first().fill(LOGIN.password);
+      await p3.getByRole("button", { name: "Sign In" }).click();
+      await p3.getByText(OTHER, { exact: true }).first().click();
+      await p3.waitForURL((u) => !u.pathname.startsWith("/login"));
+      await p3.goto(`${ADMIN}/accounting`);
+      await o.getByRole("heading", { name: "Switch on accounting" }).waitFor();
+      await o.getByText("didn't finish last time").waitFor();
+      await o.getByLabel("Main checking account").fill("Accra checking");
+      await p3.screenshot({ path: path.join(SHOTS, "14-setup-resumed.png"), fullPage: true });
+      await o.getByRole("button", { name: "Switch on accounting" }).click();
+      await o.getByText("didn't finish last time").waitFor({ state: "detached" });
+      const st = await api(jwt, "GET", "/accounting/status");
+      assert.equal(st.setupDone, true);
+      assert.equal((await api(jwt, "GET", "/accounting/chart")).bankAccounts[0].name, "Accra checking");
+
+      // Books that start four months back: one click closes every finished month.
+      await api(jwt, "POST", "/accounting/start", { startDate: "2026-08-01" });
+      await p3.goto(`${ADMIN}/accounting/close`);
+      await o.getByRole("heading", { name: "Close August 2026" }).waitFor();
+      await o.getByRole("button", { name: /Close every month through/ }).click();
+      await o.locator(".fhg-title").filter({ hasText: "Close August 2026 to" }).waitFor();
+      await p3.screenshot({ path: path.join(SHOTS, "15-close-catch-up.png"), fullPage: true });
+      const anyway = o.getByRole("checkbox");
+      if (await anyway.count()) await anyway.first().check();
+      await o.getByRole("button", { name: /^Close August 2026 to/ }).click();
+      await o.getByRole("status").filter({ hasText: "are closed" }).waitFor();
+      await o.getByRole("heading", { name: "Nothing to close yet" }).waitFor();
+      const after = await api(jwt, "GET", "/accounting/home");
+      assert.equal(after.nextClose, null);
+      assert.ok(after.settings.lockedThroughDate >= "2026-11-30");
+      await ctx3.close();
+    });
+
     assert.deepEqual(problems, [], "no page errors or server errors during the run");
     console.log(`\nAll ${steps.length} steps passed. Screenshots: ${SHOTS}`);
   } catch (e) {

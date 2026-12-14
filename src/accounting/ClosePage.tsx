@@ -15,14 +15,17 @@ const FIX: Record<string, { to: string; label: string }> = {
 };
 
 export const ClosePage: React.FC = () => {
+  // A church that is months behind can close every finished month in one go instead of one per click.
+  const [catchUp, setCatchUp] = React.useState(false);
   const data = useLoad(async () => {
     const home = await acctGet<Home>("/home");
+    const through = catchUp && home.closeUpTo ? home.closeUpTo : home.nextClose;
     const [review, history] = await Promise.all([
-      home.nextClose ? acctGet<CloseReview>(`/close/review?through=${home.nextClose}`) : Promise.resolve(null),
+      through ? acctGet<CloseReview>(`/close/review?through=${through}`) : Promise.resolve(null),
       acctGet<HistoryRow[]>("/close/history")
     ]);
     return { home, review, history };
-  });
+  }, [catchUp]);
   const [accept, setAccept] = React.useState(false);
   const [error, setError] = React.useState<string | null>(null);
   const [done, setDone] = React.useState<string | null>(null);
@@ -36,7 +39,8 @@ export const ClosePage: React.FC = () => {
   const { home, review, history } = data.data;
   const locked = home.settings.lockedThroughDate;
   const cutover = home.settings.cutoverDate;
-  const month = review ? monthName(review.throughDate) : "";
+  const several = !!review && !!home.nextClose && review.throughDate !== home.nextClose;
+  const month = !review ? "" : several ? `${monthName(home.nextClose!)} to ${monthName(review.throughDate)}` : monthName(review.throughDate);
   // Reopening goes back one month at a time, never past the day the books started.
   const canReopen = !!locked && locked !== cutover;
   const reopenTo = locked ? (cutover && endOfMonthBefore(locked) < cutover ? cutover : endOfMonthBefore(locked)) : null;
@@ -46,8 +50,9 @@ export const ClosePage: React.FC = () => {
     setError(null);
     try {
       await acctPost("/close", { throughDate: review!.throughDate, acceptWarnings: accept });
-      setDone(`${month} is closed. Nothing dated in it can change now.`);
+      setDone(several ? `${month} are closed. Nothing dated in them can change now.` : `${month} is closed. Nothing dated in it can change now.`);
       setAccept(false);
+      setCatchUp(false);
       data.reload();
     } catch (e) { setError((e as Error).message); }
     setBusy(false);
@@ -77,6 +82,13 @@ export const ClosePage: React.FC = () => {
         {done && <div className="fhg-note ok" role="status" style={{ marginTop: 0 }}>✓  {done}</div>}
         <div className="fhg-cols">
           <div className="fhg-stack">
+            {review && home.closeUpTo && (
+              <div className="fhg-note plain warn" style={{ marginTop: 0 }}>
+                {several
+                  ? <>Closing every month from {monthName(home.nextClose!)} to {monthName(home.closeUpTo)} at once. <button type="button" className="fhg-link" onClick={() => { setAccept(false); setCatchUp(false); }}>Close only {monthName(home.nextClose!)} instead</button></>
+                  : <>The books are open back to {monthName(home.nextClose!)}. <button type="button" className="fhg-link" onClick={() => { setAccept(false); setCatchUp(true); }}>Close every month through {monthName(home.closeUpTo)} at once</button></>}
+              </div>
+            )}
             {review ? (
               <section className="fhg-card">
                 <div className="fhg-head"><h2 className="fhg-h2">Checks before closing</h2><span className="fhg-muted fhg-small">through {longDate(review.throughDate)}</span></div>
