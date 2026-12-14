@@ -30,6 +30,7 @@ const DonationsPage = React.lazy(() => import("./donations/DonationsPage").then(
 const DonationBatchPage = React.lazy(() => import("./donations/DonationBatchPage").then((module) => ({ default: module.DonationBatchPage })));
 const AccountingApp = React.lazy(() => import("./accounting/AccountingApp"));
 const TextingNumberPage = React.lazy(() => import("./texting/TextingNumberPage"));
+const OnlineGivingPage = React.lazy(() => import("./onlineGiving/OnlineGivingPage"));
 const FundPage = React.lazy(() => import("./donations/FundPage").then((module) => ({ default: module.FundPage })));
 const FormsPage = React.lazy(() => import("./forms/FormsPage").then((module) => ({ default: module.FormsPage })));
 const Settings = React.lazy(() => import("./settings/Settings").then((module) => ({ default: module.Settings })));
@@ -187,6 +188,7 @@ export const Authenticated: React.FC = () => {
           <Route path="/attendance" element={<AttendancePage />} />
           <Route path="/accounting/*" element={<AccountingApp />} />
           <Route path="/texting-number" element={<TextingNumberPage />} />
+          <Route path="/online-giving" element={<OnlineGivingPage />} />
           <Route path="/donations/funds/:id" element={<FundPage />} />
           <Route path="/donations/funds" element={<FundsPage />} />
           <Route path="/donations/campaigns/:id" element={<CampaignPage />} />

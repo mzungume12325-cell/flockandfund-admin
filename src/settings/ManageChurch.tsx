@@ -23,6 +23,7 @@ import { SupportContactSettingsEdit } from "./components/SupportContactSettingsE
 import { GivingSettingsEdit } from "./components/GivingSettingsEdit";
 import { TextingSettingsEdit } from "./components/TextingSettingsEdit";
 import { TextingNumberLink } from "../texting/TextingNumberLink";
+import { OnlineGivingLink } from "../onlineGiving/OnlineGivingLink";
 import { StorageSettingsEdit } from "./components/StorageSettingsEdit";
 import { DomainSettingsEdit } from "./components/DomainSettingsEdit";
 import { GradePromotionSettingsEdit } from "./components/GradePromotionSettingsEdit";
@@ -231,7 +232,7 @@ export const ManageChurch = () => {
             headerText={Locale.label("settings.givingSettingsEdit.giving")}
             headerIcon="volunteer_activism"
             data-testid="settings-giving"
-            view={givingView}
+            view={<>{givingView}<OnlineGivingLink /></>}
             renderEdit={(saveTrigger, onSaveComplete) => <GivingSettingsEdit churchId={churchId} churchInfo={church.data} saveTrigger={saveTrigger} onSaveComplete={onSaveComplete} />}
             onSaved={handleSaved}
           />
