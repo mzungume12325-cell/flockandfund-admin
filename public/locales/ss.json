@@ -1914,7 +1914,13 @@
       "textPersonTitle": "Umlayeto: {personName}",
       "textVolunteersTitle": "Tfumela Umlayeto Kutisebenti Tesihle",
       "volunteersSummary": "Tisebenti tesihle letingu-{eligibleCount} kuletingu-{totalMembers} titawutfola lomlayeto.",
-      "volunteersSummarySingular": "Tisebenti tesihle letingu-{eligibleCount} kuletingu-{totalMembers} titawutfola lomlayeto."
+      "volunteersSummarySingular": "Tisebenti tesihle letingu-{eligibleCount} kuletingu-{totalMembers} titawutfola lomlayeto.",
+      "notAgreedNoticeSingular": "1 akakavumi kutfola imilayeto.",
+      "notAgreedNotice": "{count} abakavumi kutfola imilayeto.",
+      "hide": "Fihla",
+      "who": "Bobani?",
+      "notAgreedHelp": "Imilayeto yelicembu iyabeca baze bavume. Bangakhetsa libhokisi ku-app yelibandla noma batfumele START kunombolo yelibandla, noma wena ungabhala kuvuma kwabo ekhasini labo lemuntfu.",
+      "notAgreedSkipped": "{count} beciwe ngobe abakavumi kutfola imilayeto."
     },
     "serviceTimes": {
       "services": "Inkonzo(ti):"
@@ -2673,6 +2679,32 @@
       "update": "Buyeketa Likheli",
       "updateAddressAndPhone": "Buyeketa Likheli Nelucingo Lwasekhaya",
       "updateHomePhone": "Buyeketa Lucingo Lwasekhaya"
+    },
+    "textsConsent": {
+      "viaStaff": "kubhalwe tisebenti telibandla",
+      "viaText": "ngekutfumela START ngemlayeto",
+      "viaApp": "ku-app yelibandla",
+      "saveError": "Akukhonakalanga kugcina. Phindze uzame.",
+      "statusStopped": "Uphendvule ngeSTOP",
+      "statusAgreed": "Uvumile",
+      "statusNotAsked": "Akakabutwa",
+      "title": "Imilayeto",
+      "mobile": "Iselula {}",
+      "agreedLine": "Uvumile kutfola imilayeto nga-{date} {how}.",
+      "agreedNoDate": "Uvumile kutfola imilayeto.",
+      "stoppedLine": "{name} uphendvule ngeSTOP, ngako libandla lingeke limtfumelele imilayeto. Nguye yedvwa longayivula futsi imilayeto, ngekutfumela START ku-{number}.",
+      "stoppedLineNoNumber": "{name} uphendvule ngeSTOP, ngako libandla lingeke limtfumelele imilayeto. Nguye yedvwa longayivula futsi imilayeto, ngekutfumela START.",
+      "notAskedLine": "{name} akakavumi kutfola imilayeto, ngako imilayeto yelicembu iyamweca. Angakhetsa libhokisi ku-app yelibandla noma atfumele START ku-{number}.",
+      "notAskedLineNoNumber": "{name} akakavumi kutfola imilayeto, ngako imilayeto yelicembu iyamweca. Angakhetsa libhokisi ku-app yelibandla.",
+      "remove": "Susa kuvuma",
+      "record": "Uvume ebusweni noma ephepheni",
+      "removeTitle": "Susa kuvuma kwa-{name} kutfola imilayeto?",
+      "recordTitle": "Bhala kutsi {name} uvumile kutfola imilayeto?",
+      "removeHelp": "Imilayeto yelicembu netikhumbuto temilayeto kutamweca aze avume futsi.",
+      "recordHelp": "Yenta loku kuphela nangabe akutjele yebo, ebusweni noma ekhadini lelisayiniwe. Angaphendvula ngeSTOP noma nini.",
+      "recordNote": "Sitawubhala lilanga lanamuhla nekutsi tisebenti telibandla tikubhalile.",
+      "removeConfirm": "Susa kuvuma",
+      "recordConfirm": "Bhala kuvuma"
     }
   },
   "person": {

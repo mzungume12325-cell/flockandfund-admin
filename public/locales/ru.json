@@ -1914,7 +1914,13 @@
       "textPersonTitle": "SMS: {personName}",
       "textVolunteersTitle": "SMS волонтёрам",
       "volunteersSummary": "Это SMS получат волонтёры: {eligibleCount} из {totalMembers}.",
-      "volunteersSummarySingular": "Это SMS получит волонтёр: {eligibleCount} из {totalMembers}."
+      "volunteersSummarySingular": "Это SMS получит волонтёр: {eligibleCount} из {totalMembers}.",
+      "notAgreedNoticeSingular": "1 человек ещё не дал согласия на SMS.",
+      "notAgreedNotice": "{count} ещё не дали согласия на SMS.",
+      "hide": "Скрыть",
+      "who": "Кто?",
+      "notAgreedHelp": "Групповые SMS им не отправляются, пока они не согласятся. Они могут поставить галочку в приложении церкви или отправить START на номер церкви, либо вы можете записать их согласие на странице человека.",
+      "notAgreedSkipped": "{count} пропущено, так как ещё не дали согласия на SMS."
     },
     "serviceTimes": {
       "services": "Служения:"
@@ -2673,6 +2679,32 @@
       "update": "Обновить адрес",
       "updateAddressAndPhone": "Обновить адрес и домашний телефон",
       "updateHomePhone": "Обновить домашний телефон"
+    },
+    "textsConsent": {
+      "viaStaff": "записано сотрудниками церкви",
+      "viaText": "отправив SMS со словом START",
+      "viaApp": "в приложении церкви",
+      "saveError": "Не удалось сохранить. Попробуйте ещё раз.",
+      "statusStopped": "Ответил(а) STOP",
+      "statusAgreed": "Согласие есть",
+      "statusNotAsked": "Ещё не спрашивали",
+      "title": "SMS",
+      "mobile": "Мобильный {}",
+      "agreedLine": "Согласие на SMS получено {date} {how}.",
+      "agreedNoDate": "Согласие на SMS получено.",
+      "stoppedLine": "{name} ответил(а) STOP, поэтому церковь не может отправлять этому человеку SMS. Включить их снова может только он сам, отправив START на номер {number}.",
+      "stoppedLineNoNumber": "{name} ответил(а) STOP, поэтому церковь не может отправлять этому человеку SMS. Включить их снова может только он сам, отправив START.",
+      "notAskedLine": "{name} ещё не дал(а) согласия на SMS, поэтому групповые SMS ему не отправляются. Можно поставить галочку в приложении церкви или отправить START на номер {number}.",
+      "notAskedLineNoNumber": "{name} ещё не дал(а) согласия на SMS, поэтому групповые SMS ему не отправляются. Можно поставить галочку в приложении церкви.",
+      "remove": "Отозвать согласие",
+      "record": "Согласие дано лично или на бумаге",
+      "removeTitle": "Отозвать согласие {name} на SMS?",
+      "recordTitle": "Записать, что {name} согласен(на) получать SMS?",
+      "removeHelp": "Групповые SMS и SMS-напоминания не будут отправляться, пока человек снова не даст согласие.",
+      "recordHelp": "Делайте это, только если человек сказал вам «да» лично или на подписанной карточке. Он может ответить STOP в любой момент.",
+      "recordNote": "Мы запишем сегодняшнюю дату и то, что это внесли сотрудники церкви.",
+      "removeConfirm": "Отозвать согласие",
+      "recordConfirm": "Записать согласие"
     }
   },
   "person": {

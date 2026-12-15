@@ -1914,7 +1914,13 @@
       "textPersonTitle": "SMS : {personName}",
       "textVolunteersTitle": "Envoyer un SMS aux bénévoles",
       "volunteersSummary": "{eligibleCount} bénévoles sur {totalMembers} recevront ce SMS.",
-      "volunteersSummarySingular": "{eligibleCount} bénévole sur {totalMembers} recevra ce SMS."
+      "volunteersSummarySingular": "{eligibleCount} bénévole sur {totalMembers} recevra ce SMS.",
+      "notAgreedNoticeSingular": "1 personne n'a pas encore accepté les SMS.",
+      "notAgreedNotice": "{count} n'ont pas encore accepté les SMS.",
+      "hide": "Masquer",
+      "who": "Qui ?",
+      "notAgreedHelp": "Les SMS de groupe ne leur sont pas envoyés tant qu'ils n'ont pas accepté. Ils peuvent cocher la case dans l'app de l'église ou envoyer START au numéro de l'église, ou vous pouvez enregistrer leur accord sur leur fiche personne.",
+      "notAgreedSkipped": "{count} ignorés car ils n'ont pas encore accepté les SMS."
     },
     "serviceTimes": {
       "services": "Service(s) :"
@@ -2673,6 +2679,32 @@
       "update": "Mettre à jour l'adresse",
       "updateAddressAndPhone": "Mettre à jour l'adresse et le téléphone fixe",
       "updateHomePhone": "Mettre à jour le téléphone fixe"
+    },
+    "textsConsent": {
+      "viaStaff": "enregistré par l'équipe de l'église",
+      "viaText": "en envoyant START par SMS",
+      "viaApp": "dans l'app de l'église",
+      "saveError": "Impossible d'enregistrer. Réessayez.",
+      "statusStopped": "A répondu STOP",
+      "statusAgreed": "Accepté",
+      "statusNotAsked": "Pas encore demandé",
+      "title": "SMS",
+      "mobile": "Mobile {}",
+      "agreedLine": "A accepté les SMS le {date} {how}.",
+      "agreedNoDate": "A accepté les SMS.",
+      "stoppedLine": "{name} a répondu STOP, l'église ne peut donc plus lui envoyer de SMS. Seule cette personne peut les réactiver, en envoyant START au {number}.",
+      "stoppedLineNoNumber": "{name} a répondu STOP, l'église ne peut donc plus lui envoyer de SMS. Seule cette personne peut les réactiver, en envoyant START.",
+      "notAskedLine": "{name} n'a pas encore accepté les SMS, les SMS de groupe ne lui sont donc pas envoyés. Cette personne peut cocher la case dans l'app de l'église ou envoyer START au {number}.",
+      "notAskedLineNoNumber": "{name} n'a pas encore accepté les SMS, les SMS de groupe ne lui sont donc pas envoyés. Cette personne peut cocher la case dans l'app de l'église.",
+      "remove": "Retirer l'accord",
+      "record": "Accord donné en personne ou sur papier",
+      "removeTitle": "Retirer l'accord de {name} pour les SMS ?",
+      "recordTitle": "Enregistrer que {name} accepte de recevoir des SMS ?",
+      "removeHelp": "Les SMS de groupe et les rappels par SMS ne lui seront plus envoyés jusqu'à un nouvel accord.",
+      "recordHelp": "Faites-le uniquement si la personne vous a dit oui, en personne ou sur une carte signée. Elle peut répondre STOP à tout moment.",
+      "recordNote": "Nous noterons la date du jour et que l'équipe de l'église l'a enregistré.",
+      "removeConfirm": "Retirer l'accord",
+      "recordConfirm": "Enregistrer l'accord"
     }
   },
   "person": {

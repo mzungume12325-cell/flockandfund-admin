@@ -7,6 +7,7 @@ import { ChatBubbleOutline as TextIcon, PhoneIphone as InviteIcon, ErrorOutline 
 import { SendEmailDialog } from "../../groups/components/SendEmailDialog";
 import { SendTextDialog } from "../../groups/components/SendTextDialog";
 import { InviteByTextDialog } from "./InviteByTextDialog";
+import { PersonTextsConsent } from "./PersonTextsConsent";
 import { useCampuses } from "../../hooks/useCampuses";
 import { AddToWorkflowDialog } from "./AddToWorkflowDialog";
 import CopyableText from "./CopyTextContainer";
@@ -225,6 +226,10 @@ export const PersonIdentity: React.FC<Props> = (props) => {
           {userEmail && <Typography sx={quiet}>{Locale.label("people.personView.hasLoginLabel").replace("{email}", userEmail)}</Typography>}
           <CustomSlot screenId="person.overview" slot="identity.details" layout="rows" context={slotContext} />
         </Stack>
+      )}
+
+      {person.id && contact.mobilePhone && (canEdit || canText) && (
+        <PersonTextsConsent personId={person.id} firstName={person.name?.nick || person.name?.first || ""} fullName={person.name?.display || ""} canEdit={canEdit} />
       )}
 
       {person.dateAdded && (

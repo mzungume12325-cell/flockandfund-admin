@@ -1914,7 +1914,13 @@
       "textPersonTitle": "SMS: {personName}",
       "textVolunteersTitle": "Invia SMS ai volontari",
       "volunteersSummary": "{eligibleCount} di {totalMembers} volontari riceveranno questo SMS.",
-      "volunteersSummarySingular": "{eligibleCount} di {totalMembers} volontario riceverà questo SMS."
+      "volunteersSummarySingular": "{eligibleCount} di {totalMembers} volontario riceverà questo SMS.",
+      "notAgreedNoticeSingular": "1 persona non ha ancora accettato gli SMS.",
+      "notAgreedNotice": "{count} non hanno ancora accettato gli SMS.",
+      "hide": "Nascondi",
+      "who": "Chi?",
+      "notAgreedHelp": "Gli SMS di gruppo li saltano finché non accettano. Possono spuntare la casella nell'app della chiesa o inviare START al numero della chiesa, oppure puoi registrare il loro sì nella loro pagina persona.",
+      "notAgreedSkipped": "{count} saltati perché non hanno ancora accettato gli SMS."
     },
     "serviceTimes": {
       "services": "Servizio/i:"
@@ -2673,6 +2679,32 @@
       "update": "Aggiorna Indirizzo",
       "updateAddressAndPhone": "Aggiorna indirizzo e telefono di casa",
       "updateHomePhone": "Aggiorna telefono di casa"
+    },
+    "textsConsent": {
+      "viaStaff": "registrato dallo staff della chiesa",
+      "viaText": "inviando START via SMS",
+      "viaApp": "nell'app della chiesa",
+      "saveError": "Impossibile salvare. Riprova.",
+      "statusStopped": "Ha risposto STOP",
+      "statusAgreed": "Ha accettato",
+      "statusNotAsked": "Non ancora chiesto",
+      "title": "SMS",
+      "mobile": "Cellulare {}",
+      "agreedLine": "Ha accettato gli SMS il {date} {how}.",
+      "agreedNoDate": "Ha accettato gli SMS.",
+      "stoppedLine": "{name} ha risposto STOP, quindi la chiesa non può inviargli SMS. Solo questa persona può riattivarli, inviando START al {number}.",
+      "stoppedLineNoNumber": "{name} ha risposto STOP, quindi la chiesa non può inviargli SMS. Solo questa persona può riattivarli, inviando START.",
+      "notAskedLine": "{name} non ha ancora accettato gli SMS, quindi gli SMS di gruppo lo saltano. Può spuntare la casella nell'app della chiesa o inviare START al {number}.",
+      "notAskedLineNoNumber": "{name} non ha ancora accettato gli SMS, quindi gli SMS di gruppo lo saltano. Può spuntare la casella nell'app della chiesa.",
+      "remove": "Rimuovi consenso",
+      "record": "Ha accettato di persona o per iscritto",
+      "removeTitle": "Rimuovere il consenso agli SMS di {name}?",
+      "recordTitle": "Registrare che {name} ha accettato di ricevere SMS?",
+      "removeHelp": "Gli SMS di gruppo e i promemoria via SMS lo salteranno finché non accetterà di nuovo.",
+      "recordHelp": "Fallo solo se ti ha detto di sì, di persona o su un modulo firmato. Può rispondere STOP in qualsiasi momento.",
+      "recordNote": "Annoteremo la data di oggi e che è stato registrato dallo staff della chiesa.",
+      "removeConfirm": "Rimuovi consenso",
+      "recordConfirm": "Registra consenso"
     }
   },
   "person": {

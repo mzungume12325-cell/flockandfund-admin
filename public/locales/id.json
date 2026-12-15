@@ -1914,7 +1914,13 @@
       "textPersonTitle": "SMS: {personName}",
       "textVolunteersTitle": "Kirim SMS ke Relawan",
       "volunteersSummary": "{eligibleCount} dari {totalMembers} relawan akan menerima SMS ini.",
-      "volunteersSummarySingular": "{eligibleCount} dari {totalMembers} relawan akan menerima SMS ini."
+      "volunteersSummarySingular": "{eligibleCount} dari {totalMembers} relawan akan menerima SMS ini.",
+      "notAgreedNoticeSingular": "1 orang belum setuju menerima SMS.",
+      "notAgreedNotice": "{count} orang belum setuju menerima SMS.",
+      "hide": "Sembunyikan",
+      "who": "Siapa?",
+      "notAgreedHelp": "SMS grup melewati mereka sampai mereka setuju. Mereka bisa mencentang kotak di aplikasi gereja atau mengirim START ke nomor gereja, atau Anda bisa mencatat persetujuan mereka di halaman orang tersebut.",
+      "notAgreedSkipped": "{count} dilewati karena belum setuju menerima SMS."
     },
     "serviceTimes": {
       "services": "Service(s):"
@@ -2673,6 +2679,32 @@
       "update": "Update Address",
       "updateAddressAndPhone": "Perbarui Alamat dan Telepon Rumah",
       "updateHomePhone": "Perbarui Telepon Rumah"
+    },
+    "textsConsent": {
+      "viaStaff": "dicatat oleh staf gereja",
+      "viaText": "dengan mengirim SMS START",
+      "viaApp": "di aplikasi gereja",
+      "saveError": "Tidak dapat menyimpan. Coba lagi.",
+      "statusStopped": "Membalas STOP",
+      "statusAgreed": "Setuju",
+      "statusNotAsked": "Belum ditanya",
+      "title": "SMS",
+      "mobile": "Ponsel {}",
+      "agreedLine": "Setuju menerima SMS pada {date} {how}.",
+      "agreedNoDate": "Setuju menerima SMS.",
+      "stoppedLine": "{name} membalas STOP, jadi gereja tidak bisa mengirim SMS kepadanya. Hanya dia sendiri yang bisa menyalakan SMS lagi, dengan mengirim START ke {number}.",
+      "stoppedLineNoNumber": "{name} membalas STOP, jadi gereja tidak bisa mengirim SMS kepadanya. Hanya dia sendiri yang bisa menyalakan SMS lagi, dengan mengirim START.",
+      "notAskedLine": "{name} belum setuju menerima SMS, jadi SMS grup melewatinya. Dia bisa mencentang kotak di aplikasi gereja atau mengirim START ke {number}.",
+      "notAskedLineNoNumber": "{name} belum setuju menerima SMS, jadi SMS grup melewatinya. Dia bisa mencentang kotak di aplikasi gereja.",
+      "remove": "Hapus persetujuan",
+      "record": "Setuju secara langsung atau tertulis",
+      "removeTitle": "Hapus persetujuan SMS dari {name}?",
+      "recordTitle": "Catat bahwa {name} setuju menerima SMS?",
+      "removeHelp": "SMS grup dan pengingat SMS akan melewatinya sampai dia setuju lagi.",
+      "recordHelp": "Lakukan ini hanya jika dia sudah bilang ya, secara langsung atau di kartu yang ditandatangani. Dia bisa membalas STOP kapan saja.",
+      "recordNote": "Kami akan mencatat tanggal hari ini dan bahwa staf gereja yang mencatatnya.",
+      "removeConfirm": "Hapus persetujuan",
+      "recordConfirm": "Catat persetujuan"
     }
   },
   "person": {

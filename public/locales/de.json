@@ -1914,7 +1914,13 @@
       "textPersonTitle": "SMS: {personName}",
       "textVolunteersTitle": "SMS an Freiwillige",
       "volunteersSummary": "{eligibleCount} von {totalMembers} Freiwilligen erhalten diese SMS.",
-      "volunteersSummarySingular": "{eligibleCount} von {totalMembers} Freiwilligen erhält diese SMS."
+      "volunteersSummarySingular": "{eligibleCount} von {totalMembers} Freiwilligen erhält diese SMS.",
+      "notAgreedNoticeSingular": "1 Person hat SMS noch nicht zugestimmt.",
+      "notAgreedNotice": "{count} haben SMS noch nicht zugestimmt.",
+      "hide": "Ausblenden",
+      "who": "Wer?",
+      "notAgreedHelp": "Gruppen-SMS überspringen sie, bis sie zustimmen. Sie können das Häkchen in der Gemeinde-App setzen oder START an die Nummer der Gemeinde senden, oder Sie erfassen ein Ja auf ihrer Personenseite.",
+      "notAgreedSkipped": "{count} übersprungen, weil sie SMS noch nicht zugestimmt haben."
     },
     "serviceTimes": {
       "services": "Dienst(e):"
@@ -2673,6 +2679,32 @@
       "update": "Adresse aktualisieren",
       "updateAddressAndPhone": "Adresse und Festnetztelefon aktualisieren",
       "updateHomePhone": "Festnetztelefon aktualisieren"
+    },
+    "textsConsent": {
+      "viaStaff": "von Gemeindemitarbeitern erfasst",
+      "viaText": "per SMS mit START",
+      "viaApp": "in der Gemeinde-App",
+      "saveError": "Das konnte nicht gespeichert werden. Bitte versuchen Sie es erneut.",
+      "statusStopped": "Hat mit STOP geantwortet",
+      "statusAgreed": "Zugestimmt",
+      "statusNotAsked": "Noch nicht gefragt",
+      "title": "SMS",
+      "mobile": "Mobil {}",
+      "agreedLine": "Hat am {date} {how} SMS zugestimmt.",
+      "agreedNoDate": "Hat SMS zugestimmt.",
+      "stoppedLine": "{name} hat mit STOP geantwortet, daher kann die Gemeinde keine SMS senden. Nur die Person selbst kann SMS wieder einschalten, indem sie START an {number} sendet.",
+      "stoppedLineNoNumber": "{name} hat mit STOP geantwortet, daher kann die Gemeinde keine SMS senden. Nur die Person selbst kann SMS wieder einschalten, indem sie START sendet.",
+      "notAskedLine": "{name} hat SMS noch nicht zugestimmt und erhält daher keine Gruppen-SMS. Zustimmen geht per Häkchen in der Gemeinde-App oder per SMS mit START an {number}.",
+      "notAskedLineNoNumber": "{name} hat SMS noch nicht zugestimmt und erhält daher keine Gruppen-SMS. Zustimmen geht per Häkchen in der Gemeinde-App.",
+      "remove": "Zustimmung entfernen",
+      "record": "Persönlich oder schriftlich zugestimmt",
+      "removeTitle": "Zustimmung von {name} zu SMS entfernen?",
+      "recordTitle": "Erfassen, dass {name} SMS zugestimmt hat?",
+      "removeHelp": "Gruppen-SMS und SMS-Erinnerungen werden übersprungen, bis die Person erneut zustimmt.",
+      "recordHelp": "Tun Sie das nur, wenn die Person persönlich oder auf einer unterschriebenen Karte Ja gesagt hat. Sie kann jederzeit mit STOP antworten.",
+      "recordNote": "Wir vermerken das heutige Datum und dass Gemeindemitarbeiter es erfasst haben.",
+      "removeConfirm": "Zustimmung entfernen",
+      "recordConfirm": "Zustimmung erfassen"
     }
   },
   "person": {

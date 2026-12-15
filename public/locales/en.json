@@ -1914,7 +1914,13 @@
       "textPersonTitle": "Text: {personName}",
       "textVolunteersTitle": "Text Volunteers",
       "volunteersSummary": "{eligibleCount} of {totalMembers} volunteers will receive this text.",
-      "volunteersSummarySingular": "{eligibleCount} of {totalMembers} volunteer will receive this text."
+      "volunteersSummarySingular": "{eligibleCount} of {totalMembers} volunteer will receive this text.",
+      "notAgreedNoticeSingular": "1 hasn't agreed to texts yet.",
+      "notAgreedNotice": "{count} haven't agreed to texts yet.",
+      "hide": "Hide",
+      "who": "Who?",
+      "notAgreedHelp": "Group texts skip them until they agree. They can tick the box in the church app or text START to the church's number, or you can record a yes on their person page.",
+      "notAgreedSkipped": "{count} skipped because they haven't agreed to texts yet."
     },
     "serviceTimes": {
       "services": "Service(s):"
@@ -2673,6 +2679,32 @@
       "update": "Update Address",
       "updateAddressAndPhone": "Update Address and Home Phone",
       "updateHomePhone": "Update Home Phone"
+    },
+    "textsConsent": {
+      "viaStaff": "recorded by church staff",
+      "viaText": "by texting START",
+      "viaApp": "in the church app",
+      "saveError": "Couldn't save that. Try again.",
+      "statusStopped": "Replied STOP",
+      "statusAgreed": "Agreed",
+      "statusNotAsked": "Not asked yet",
+      "title": "Texts",
+      "mobile": "Mobile {}",
+      "agreedLine": "Agreed to texts on {date} {how}.",
+      "agreedNoDate": "Agreed to texts.",
+      "stoppedLine": "{name} replied STOP, so the church can't text them. Only they can turn texts back on, by texting START to {number}.",
+      "stoppedLineNoNumber": "{name} replied STOP, so the church can't text them. Only they can turn texts back on, by texting START.",
+      "notAskedLine": "{name} hasn't agreed to texts yet, so group texts skip them. They can tick the box in the church app or text START to {number}.",
+      "notAskedLineNoNumber": "{name} hasn't agreed to texts yet, so group texts skip them. They can tick the box in the church app.",
+      "remove": "Remove agreement",
+      "record": "They agreed in person or on paper",
+      "removeTitle": "Remove {name}'s agreement to texts?",
+      "recordTitle": "Record that {name} agreed to get texts?",
+      "removeHelp": "Group texts and text reminders will skip them until they agree again.",
+      "recordHelp": "Only do this if they told you yes, in person or on a signed card. They can reply STOP at any time.",
+      "recordNote": "We'll note today's date and that church staff recorded it.",
+      "removeConfirm": "Remove agreement",
+      "recordConfirm": "Record agreement"
     }
   },
   "person": {

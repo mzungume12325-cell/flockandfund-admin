@@ -1914,7 +1914,13 @@
       "textPersonTitle": "SMS: {personName}",
       "textVolunteersTitle": "SMS az önkénteseknek",
       "volunteersSummary": "{totalMembers} önkéntesből {eligibleCount} kapja meg ezt az SMS-t.",
-      "volunteersSummarySingular": "{totalMembers} önkéntesből {eligibleCount} kapja meg ezt az SMS-t."
+      "volunteersSummarySingular": "{totalMembers} önkéntesből {eligibleCount} kapja meg ezt az SMS-t.",
+      "notAgreedNoticeSingular": "1 személy még nem járult hozzá az SMS-ekhez.",
+      "notAgreedNotice": "{count} személy még nem járult hozzá az SMS-ekhez.",
+      "hide": "Elrejtés",
+      "who": "Kik?",
+      "notAgreedHelp": "A csoportos SMS-ek kihagyják őket, amíg hozzá nem járulnak. Bejelölhetik a négyzetet a gyülekezet alkalmazásában, vagy elküldhetik a START szót a gyülekezet számára, vagy Ön rögzítheti az igenjüket a személyes oldalukon.",
+      "notAgreedSkipped": "{count} kihagyva, mert még nem járultak hozzá az SMS-ekhez."
     },
     "serviceTimes": {
       "services": "Service(s):"
@@ -2673,6 +2679,32 @@
       "update": "Update Address",
       "updateAddressAndPhone": "Cím és otthoni telefonszám frissítése",
       "updateHomePhone": "Otthoni telefonszám frissítése"
+    },
+    "textsConsent": {
+      "viaStaff": "a gyülekezet munkatársa rögzítette",
+      "viaText": "START SMS-sel",
+      "viaApp": "a gyülekezet alkalmazásában",
+      "saveError": "Nem sikerült menteni. Próbálja újra.",
+      "statusStopped": "STOP-pal válaszolt",
+      "statusAgreed": "Hozzájárult",
+      "statusNotAsked": "Még nem kérdeztük",
+      "title": "SMS-ek",
+      "mobile": "Mobil {}",
+      "agreedLine": "{date} napon hozzájárult az SMS-ekhez, {how}.",
+      "agreedNoDate": "Hozzájárult az SMS-ekhez.",
+      "stoppedLine": "{name} STOP-pal válaszolt, ezért a gyülekezet nem küldhet neki SMS-t. Csak ő maga kapcsolhatja vissza, ha elküldi a START szót a(z) {number} számra.",
+      "stoppedLineNoNumber": "{name} STOP-pal válaszolt, ezért a gyülekezet nem küldhet neki SMS-t. Csak ő maga kapcsolhatja vissza, ha elküldi a START szót.",
+      "notAskedLine": "{name} még nem járult hozzá az SMS-ekhez, ezért a csoportos SMS-ek kihagyják. Bejelölheti a négyzetet a gyülekezet alkalmazásában, vagy elküldheti a START szót a(z) {number} számra.",
+      "notAskedLineNoNumber": "{name} még nem járult hozzá az SMS-ekhez, ezért a csoportos SMS-ek kihagyják. Bejelölheti a négyzetet a gyülekezet alkalmazásában.",
+      "remove": "Hozzájárulás törlése",
+      "record": "Személyesen vagy papíron járult hozzá",
+      "removeTitle": "Törli {name} hozzájárulását az SMS-ekhez?",
+      "recordTitle": "Rögzíti, hogy {name} hozzájárult az SMS-ekhez?",
+      "removeHelp": "A csoportos SMS-ek és SMS-emlékeztetők kihagyják, amíg újra hozzá nem járul.",
+      "recordHelp": "Csak akkor tegye ezt, ha igent mondott Önnek személyesen vagy aláírt kártyán. Bármikor válaszolhat STOP-pal.",
+      "recordNote": "Feljegyezzük a mai dátumot, és hogy a gyülekezet munkatársa rögzítette.",
+      "removeConfirm": "Hozzájárulás törlése",
+      "recordConfirm": "Hozzájárulás rögzítése"
     }
   },
   "person": {

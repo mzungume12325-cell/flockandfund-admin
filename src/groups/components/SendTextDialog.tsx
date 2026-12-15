@@ -1,6 +1,6 @@
 import React from "react";
 import { flushSync } from "react-dom";
-import { TextField, Typography, Alert, Chip, Stack, Box, FormControl, InputLabel, MenuItem, Select } from "@mui/material";
+import { TextField, Typography, Alert, Chip, Stack, Box, FormControl, InputLabel, MenuItem, Select, Link } from "@mui/material";
 import type { SelectChangeEvent } from "@mui/material";
 import { ApiHelper, Locale, Permissions, UserHelper } from "@churchapps/apphelper";
 import { useSendDialog } from "./useSendDialog";
@@ -51,6 +51,9 @@ interface PreviewData {
   eligibleCount: number;
   optedOutCount: number;
   noPhoneCount: number;
+  // Flock & Fund: people with a number who have not agreed to texts yet (Figma 159:393, 159:436).
+  notAgreedCount?: number;
+  notAgreed?: { personId: string; displayName?: string }[];
 }
 
 interface SendResult {
@@ -60,7 +63,32 @@ interface SendResult {
   failCount: number;
   optedOutCount: number;
   noPhoneCount: number;
+  notAgreedCount?: number;
 }
+
+const TC = (key: string, fallback: string) => Locale.label("groups.sendTextDialog." + key, fallback);
+
+// "4 haven't agreed to texts yet. Who?" with the names one tap away.
+const NotAgreedLine: React.FC<{ count: number; people?: { personId: string; displayName?: string }[] }> = ({ count, people }) => {
+  const [open, setOpen] = React.useState(false);
+  const named = (people || []).filter((p) => p.displayName);
+  return (
+    <Box component="span" data-testid="send-text-not-agreed" sx={{ display: "block" }}>
+      {(count === 1 ? TC("notAgreedNoticeSingular", "1 hasn't agreed to texts yet.") : TC("notAgreedNotice", "{count} haven't agreed to texts yet.")).replace("{count}", count.toString())}
+      {named.length > 0 && (
+        <>{" "}<Link component="button" type="button" onClick={() => setOpen(!open)} aria-expanded={open} data-testid="send-text-not-agreed-toggle" sx={{ fontWeight: 600, verticalAlign: "baseline" }}>{open ? TC("hide", "Hide") : TC("who", "Who?")}</Link></>
+      )}
+      {open && (
+        <Box component="span" sx={{ display: "block", mt: 1 }}>
+          <Box component="ul" data-testid="send-text-not-agreed-list" sx={{ m: 0, p: 1, pl: 3, bgcolor: "background.paper", borderRadius: 1 }}>
+            {named.map((p) => <li key={p.personId}><Link href={withBase("/people/" + p.personId)} target="_blank" rel="noopener">{p.displayName}</Link></li>)}
+          </Box>
+          <Typography component="span" variant="caption" sx={{ display: "block", mt: 0.5 }}>{TC("notAgreedHelp", "Group texts skip them until they agree. They can tick the box in the church app or text START to the church's number, or you can record a yes on their person page.")}</Typography>
+        </Box>
+      )}
+    </Box>
+  );
+};
 
 export const SendTextDialog: React.FC<Props> = (props) => {
   const [message, setMessage] = React.useState("");
@@ -151,6 +179,7 @@ export const SendTextDialog: React.FC<Props> = (props) => {
         {eligibleSummary.replace("{eligibleCount}", preview.eligibleCount.toString()).replace("{totalMembers}", preview.totalMembers.toString())}
         {preview.optedOutCount > 0 && <><br />{Locale.label("groups.sendTextDialog.optedOutNotice").replace("{count}", preview.optedOutCount.toString())}</>}
         {preview.noPhoneCount > 0 && <><br />{noPhoneNotice.replace("{count}", preview.noPhoneCount.toString())}</>}
+        {(preview.notAgreedCount || 0) > 0 && <NotAgreedLine count={preview.notAgreedCount || 0} people={preview.notAgreed} />}
       </Alert>
     );
   };
@@ -167,10 +196,11 @@ export const SendTextDialog: React.FC<Props> = (props) => {
           {sentSummary.replace("{successCount}", result.successCount.toString()).replace("{recipientCount}", result.recipientCount.toString())}
           {result.failCount > 0 && <><br />{Locale.label("groups.sendTextDialog.sendFailedDetail").replace("{count}", result.failCount.toString())}</>}
         </Alert>
-        {isGroup && (result.optedOutCount > 0 || result.noPhoneCount > 0) && (
+        {isGroup && (result.optedOutCount > 0 || result.noPhoneCount > 0 || (result.notAgreedCount || 0) > 0) && (
           <Alert severity="info" sx={{ mt: 1 }}>
             {result.optedOutCount > 0 && <>{Locale.label("groups.sendTextDialog.optedOutSkipped").replace("{count}", result.optedOutCount.toString())}<br /></>}
-            {result.noPhoneCount > 0 && <>{Locale.label("groups.sendTextDialog.noPhoneSkipped").replace("{count}", result.noPhoneCount.toString())}</>}
+            {result.noPhoneCount > 0 && <>{Locale.label("groups.sendTextDialog.noPhoneSkipped").replace("{count}", result.noPhoneCount.toString())}<br /></>}
+            {(result.notAgreedCount || 0) > 0 && <>{TC("notAgreedSkipped", "{count} skipped because they haven't agreed to texts yet.").replace("{count}", String(result.notAgreedCount))}</>}
           </Alert>
         )}
       </>

@@ -1914,7 +1914,13 @@
       "textPersonTitle": "رسالة: {personName}",
       "textVolunteersTitle": "مراسلة المتطوعين نصيًا",
       "volunteersSummary": "سيتلقى {eligibleCount} من {totalMembers} متطوعين هذه الرسالة.",
-      "volunteersSummarySingular": "سيتلقى {eligibleCount} من {totalMembers} متطوع هذه الرسالة."
+      "volunteersSummarySingular": "سيتلقى {eligibleCount} من {totalMembers} متطوع هذه الرسالة.",
+      "notAgreedNoticeSingular": "1 لم يوافق على الرسائل النصية بعد.",
+      "notAgreedNotice": "{count} لم يوافقوا على الرسائل النصية بعد.",
+      "hide": "إخفاء",
+      "who": "من؟",
+      "notAgreedHelp": "تتخطاهم رسائل المجموعة حتى يوافقوا. يمكنهم تحديد المربع في تطبيق الكنيسة أو إرسال START إلى رقم الكنيسة، أو يمكنك تسجيل موافقتهم في صفحة الشخص.",
+      "notAgreedSkipped": "تم تخطي {count} لأنهم لم يوافقوا على الرسائل النصية بعد."
     },
     "serviceTimes": {
       "services": "Service(s):"
@@ -2673,6 +2679,32 @@
       "update": "Update Address",
       "updateAddressAndPhone": "تحديث العنوان وهاتف المنزل",
       "updateHomePhone": "تحديث هاتف المنزل"
+    },
+    "textsConsent": {
+      "viaStaff": "سجّلها فريق الكنيسة",
+      "viaText": "بإرسال START في رسالة نصية",
+      "viaApp": "في تطبيق الكنيسة",
+      "saveError": "تعذّر الحفظ. حاول مرة أخرى.",
+      "statusStopped": "ردّ بـ STOP",
+      "statusAgreed": "وافق",
+      "statusNotAsked": "لم يُسأل بعد",
+      "title": "الرسائل النصية",
+      "mobile": "الجوال {}",
+      "agreedLine": "وافق على الرسائل النصية في {date} {how}.",
+      "agreedNoDate": "وافق على الرسائل النصية.",
+      "stoppedLine": "ردّ {name} بـ STOP، لذا لا تستطيع الكنيسة مراسلته نصيًا. هو وحده يستطيع إعادة تفعيل الرسائل بإرسال START إلى {number}.",
+      "stoppedLineNoNumber": "ردّ {name} بـ STOP، لذا لا تستطيع الكنيسة مراسلته نصيًا. هو وحده يستطيع إعادة تفعيل الرسائل بإرسال START.",
+      "notAskedLine": "لم يوافق {name} على الرسائل النصية بعد، لذا تتخطاه رسائل المجموعة. يمكنه تحديد المربع في تطبيق الكنيسة أو إرسال START إلى {number}.",
+      "notAskedLineNoNumber": "لم يوافق {name} على الرسائل النصية بعد، لذا تتخطاه رسائل المجموعة. يمكنه تحديد المربع في تطبيق الكنيسة.",
+      "remove": "إزالة الموافقة",
+      "record": "وافق شخصيًا أو على الورق",
+      "removeTitle": "إزالة موافقة {name} على الرسائل النصية؟",
+      "recordTitle": "تسجيل أن {name} وافق على تلقي الرسائل النصية؟",
+      "removeHelp": "ستتخطاه رسائل المجموعة والتذكيرات النصية حتى يوافق مرة أخرى.",
+      "recordHelp": "افعل هذا فقط إذا قال لك نعم، شخصيًا أو على بطاقة موقّعة. يمكنه الرد بـ STOP في أي وقت.",
+      "recordNote": "سنسجّل تاريخ اليوم وأن فريق الكنيسة هو من سجّل الموافقة.",
+      "removeConfirm": "إزالة الموافقة",
+      "recordConfirm": "تسجيل الموافقة"
     }
   },
   "person": {

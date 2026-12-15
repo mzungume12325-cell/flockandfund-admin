@@ -1914,7 +1914,13 @@
       "textPersonTitle": "Sms: {personName}",
       "textVolunteersTitle": "Send sms til frivillige",
       "volunteersSummary": "{eligibleCount} af {totalMembers} frivillige modtager denne sms.",
-      "volunteersSummarySingular": "{eligibleCount} af {totalMembers} frivillig modtager denne sms."
+      "volunteersSummarySingular": "{eligibleCount} af {totalMembers} frivillig modtager denne sms.",
+      "notAgreedNoticeSingular": "1 har ikke sagt ja til sms'er endnu.",
+      "notAgreedNotice": "{count} har ikke sagt ja til sms'er endnu.",
+      "hide": "Skjul",
+      "who": "Hvem?",
+      "notAgreedHelp": "Gruppe-sms'er springer dem over, indtil de siger ja. De kan sætte flueben i kirkens app eller sende START til kirkens nummer, eller du kan registrere et ja på deres personside.",
+      "notAgreedSkipped": "{count} sprunget over, fordi de ikke har sagt ja til sms'er endnu."
     },
     "serviceTimes": {
       "services": "Gudstjeneste(r):"
@@ -2673,6 +2679,32 @@
       "update": "Opdater adresse",
       "updateAddressAndPhone": "Opdater adresse og hjemmetelefon",
       "updateHomePhone": "Opdater hjemmetelefon"
+    },
+    "textsConsent": {
+      "viaStaff": "registreret af kirkens personale",
+      "viaText": "ved at sende START på sms",
+      "viaApp": "i kirkens app",
+      "saveError": "Det kunne ikke gemmes. Prøv igen.",
+      "statusStopped": "Svarede STOP",
+      "statusAgreed": "Har sagt ja",
+      "statusNotAsked": "Ikke spurgt endnu",
+      "title": "Sms'er",
+      "mobile": "Mobil {}",
+      "agreedLine": "Sagde ja til sms'er den {date} {how}.",
+      "agreedNoDate": "Har sagt ja til sms'er.",
+      "stoppedLine": "{name} svarede STOP, så kirken kan ikke sende sms'er til personen. Kun personen selv kan slå sms'er til igen ved at sende START til {number}.",
+      "stoppedLineNoNumber": "{name} svarede STOP, så kirken kan ikke sende sms'er til personen. Kun personen selv kan slå sms'er til igen ved at sende START.",
+      "notAskedLine": "{name} har ikke sagt ja til sms'er endnu, så gruppe-sms'er springer personen over. Personen kan sætte flueben i kirkens app eller sende START til {number}.",
+      "notAskedLineNoNumber": "{name} har ikke sagt ja til sms'er endnu, så gruppe-sms'er springer personen over. Personen kan sætte flueben i kirkens app.",
+      "remove": "Fjern samtykke",
+      "record": "Sagde ja personligt eller på papir",
+      "removeTitle": "Fjern {name}s samtykke til sms'er?",
+      "recordTitle": "Registrer, at {name} har sagt ja til sms'er?",
+      "removeHelp": "Gruppe-sms'er og sms-påmindelser springer personen over, indtil personen siger ja igen.",
+      "recordHelp": "Gør kun dette, hvis personen har sagt ja til dig, personligt eller på et underskrevet kort. Personen kan altid svare STOP.",
+      "recordNote": "Vi noterer dagens dato, og at kirkens personale har registreret det.",
+      "removeConfirm": "Fjern samtykke",
+      "recordConfirm": "Registrer samtykke"
     }
   },
   "person": {

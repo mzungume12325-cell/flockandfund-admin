@@ -1914,7 +1914,13 @@
       "textPersonTitle": "Mesaj: {personName}",
       "textVolunteersTitle": "Gönüllülere SMS Gönder",
       "volunteersSummary": "{totalMembers} gönüllüden {eligibleCount} tanesi bu SMS'i alacak.",
-      "volunteersSummarySingular": "{totalMembers} gönüllüden {eligibleCount} tanesi bu SMS'i alacak."
+      "volunteersSummarySingular": "{totalMembers} gönüllüden {eligibleCount} tanesi bu SMS'i alacak.",
+      "notAgreedNoticeSingular": "1 kişi henüz SMS almayı kabul etmedi.",
+      "notAgreedNotice": "{count} kişi henüz SMS almayı kabul etmedi.",
+      "hide": "Gizle",
+      "who": "Kimler?",
+      "notAgreedHelp": "Onay verene kadar grup SMS'leri onları atlar. Kilise uygulamasında kutuyu işaretleyebilir veya kilisenin numarasına START gönderebilirler; ya da siz kişi sayfalarına evet yanıtlarını kaydedebilirsiniz.",
+      "notAgreedSkipped": "{count} kişi henüz SMS almayı kabul etmediği için atlandı."
     },
     "serviceTimes": {
       "services": "Service(s):"
@@ -2673,6 +2679,32 @@
       "update": "Update Address",
       "updateAddressAndPhone": "Adresi ve Ev Telefonunu Güncelle",
       "updateHomePhone": "Ev Telefonunu Güncelle"
+    },
+    "textsConsent": {
+      "viaStaff": "kilise personeli tarafından kaydedildi",
+      "viaText": "START mesajı göndererek",
+      "viaApp": "kilise uygulamasında",
+      "saveError": "Kaydedilemedi. Tekrar deneyin.",
+      "statusStopped": "STOP yanıtı verdi",
+      "statusAgreed": "Onay verdi",
+      "statusNotAsked": "Henüz sorulmadı",
+      "title": "SMS'ler",
+      "mobile": "Cep {}",
+      "agreedLine": "{date} tarihinde {how} SMS almayı kabul etti.",
+      "agreedNoDate": "SMS almayı kabul etti.",
+      "stoppedLine": "{name} STOP yanıtı verdi, bu yüzden kilise ona SMS gönderemez. SMS'leri yalnızca kendisi {number} numarasına START göndererek yeniden açabilir.",
+      "stoppedLineNoNumber": "{name} STOP yanıtı verdi, bu yüzden kilise ona SMS gönderemez. SMS'leri yalnızca kendisi START göndererek yeniden açabilir.",
+      "notAskedLine": "{name} henüz SMS almayı kabul etmedi, bu yüzden grup SMS'leri onu atlıyor. Kilise uygulamasında kutuyu işaretleyebilir veya {number} numarasına START gönderebilir.",
+      "notAskedLineNoNumber": "{name} henüz SMS almayı kabul etmedi, bu yüzden grup SMS'leri onu atlıyor. Kilise uygulamasında kutuyu işaretleyebilir.",
+      "remove": "Onayı kaldır",
+      "record": "Yüz yüze veya kâğıt üzerinde onay verdi",
+      "removeTitle": "{name} için SMS onayı kaldırılsın mı?",
+      "recordTitle": "{name} adlı kişinin SMS almayı kabul ettiği kaydedilsin mi?",
+      "removeHelp": "Yeniden onay verene kadar grup SMS'leri ve SMS hatırlatıcıları onu atlayacak.",
+      "recordHelp": "Bunu yalnızca size yüz yüze veya imzalı bir kartla evet dediyse yapın. İstediği zaman STOP yanıtı verebilir.",
+      "recordNote": "Bugünün tarihini ve kilise personeli tarafından kaydedildiğini not edeceğiz.",
+      "removeConfirm": "Onayı kaldır",
+      "recordConfirm": "Onayı kaydet"
     }
   },
   "person": {

@@ -1914,7 +1914,13 @@
       "textPersonTitle": "SMS: {personName}",
       "textVolunteersTitle": "SMS dobrovoľníkom",
       "volunteersSummary": "Túto SMS dostane {eligibleCount} z {totalMembers} dobrovoľníkov.",
-      "volunteersSummarySingular": "Túto SMS dostane {eligibleCount} z {totalMembers} dobrovoľníka."
+      "volunteersSummarySingular": "Túto SMS dostane {eligibleCount} z {totalMembers} dobrovoľníka.",
+      "notAgreedNoticeSingular": "1 zatiaľ nesúhlasí so SMS.",
+      "notAgreedNotice": "{count} zatiaľ nesúhlasí so SMS.",
+      "hide": "Skryť",
+      "who": "Kto?",
+      "notAgreedHelp": "Skupinové SMS ich vynechajú, kým nebudú súhlasiť. Môžu zaškrtnúť políčko v aplikácii cirkvi alebo poslať START na číslo cirkvi, prípadne môžete súhlas zaznamenať na ich stránke osoby.",
+      "notAgreedSkipped": "{count} vynechaných, pretože zatiaľ nesúhlasia so SMS."
     },
     "serviceTimes": {
       "services": "Service(s):"
@@ -2673,6 +2679,32 @@
       "update": "Update Address",
       "updateAddressAndPhone": "Aktualizovať adresu a telefón domov",
       "updateHomePhone": "Aktualizovať telefón domov"
+    },
+    "textsConsent": {
+      "viaStaff": "zaznamenal personál cirkvi",
+      "viaText": "poslaním SMS START",
+      "viaApp": "v aplikácii cirkvi",
+      "saveError": "Nepodarilo sa uložiť. Skúste to znova.",
+      "statusStopped": "Odpovedal(a) STOP",
+      "statusAgreed": "Súhlasí",
+      "statusNotAsked": "Zatiaľ sa nepýtali",
+      "title": "SMS",
+      "mobile": "Mobil {}",
+      "agreedLine": "Súhlas so SMS {date}, {how}.",
+      "agreedNoDate": "Súhlasí so SMS.",
+      "stoppedLine": "{name} odpovedal(a) STOP, takže cirkev mu/jej nemôže posielať SMS. Znova ich zapnúť môže len on/ona sám/sama, poslaním START na {number}.",
+      "stoppedLineNoNumber": "{name} odpovedal(a) STOP, takže cirkev mu/jej nemôže posielať SMS. Znova ich zapnúť môže len on/ona sám/sama, poslaním START.",
+      "notAskedLine": "{name} zatiaľ nesúhlasí so SMS, takže skupinové SMS ho/ju vynechajú. Súhlas môže dať zaškrtnutím políčka v aplikácii cirkvi alebo poslaním START na {number}.",
+      "notAskedLineNoNumber": "{name} zatiaľ nesúhlasí so SMS, takže skupinové SMS ho/ju vynechajú. Súhlas môže dať zaškrtnutím políčka v aplikácii cirkvi.",
+      "remove": "Odobrať súhlas",
+      "record": "Súhlasil(a) osobne alebo písomne",
+      "removeTitle": "Odobrať súhlas so SMS pre {name}?",
+      "recordTitle": "Zaznamenať, že {name} súhlasí so zasielaním SMS?",
+      "removeHelp": "Skupinové SMS a pripomienky cez SMS ho/ju vynechajú, kým znova nesúhlasí.",
+      "recordHelp": "Urobte to len vtedy, ak vám povedal(a) áno osobne alebo na podpísanej kartičke. Kedykoľvek môže odpovedať STOP.",
+      "recordNote": "Zaznamenáme dnešný dátum a to, že to zapísal personál cirkvi.",
+      "removeConfirm": "Odobrať súhlas",
+      "recordConfirm": "Zaznamenať súhlas"
     }
   },
   "person": {

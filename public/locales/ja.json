@@ -1914,7 +1914,13 @@
       "textPersonTitle": "テキスト：{personName}",
       "textVolunteersTitle": "ボランティアにテキストを送信",
       "volunteersSummary": "{totalMembers} 人のボランティアのうち {eligibleCount} 人がこのテキストを受信します。",
-      "volunteersSummarySingular": "{totalMembers} 人のボランティアのうち {eligibleCount} 人がこのテキストを受信します。"
+      "volunteersSummarySingular": "{totalMembers} 人のボランティアのうち {eligibleCount} 人がこのテキストを受信します。",
+      "notAgreedNoticeSingular": "1人がまだテキストの受信に同意していません。",
+      "notAgreedNotice": "{count}人がまだテキストの受信に同意していません。",
+      "hide": "非表示",
+      "who": "誰ですか？",
+      "notAgreedHelp": "同意するまで、グループへのテキストは送られません。教会アプリでチェックを入れるか、教会の番号にSTARTを送ると同意できます。または、その人のページで同意を記録することもできます。",
+      "notAgreedSkipped": "テキストの受信に同意していないため、{count}人をスキップしました。"
     },
     "serviceTimes": {
       "services": "礼拝:"
@@ -2673,6 +2679,32 @@
       "update": "住所を更新",
       "updateAddressAndPhone": "住所と自宅電話番号を更新",
       "updateHomePhone": "自宅電話番号を更新"
+    },
+    "textsConsent": {
+      "viaStaff": "教会スタッフが記録",
+      "viaText": "STARTをテキストで送信",
+      "viaApp": "教会アプリで",
+      "saveError": "保存できませんでした。もう一度お試しください。",
+      "statusStopped": "STOPと返信済み",
+      "statusAgreed": "同意済み",
+      "statusNotAsked": "まだ確認していません",
+      "title": "テキスト",
+      "mobile": "携帯 {}",
+      "agreedLine": "{date}に{how}テキストの受信に同意しました。",
+      "agreedNoDate": "テキストの受信に同意しました。",
+      "stoppedLine": "{name}さんはSTOPと返信したため、教会からテキストを送れません。テキストを再開できるのはご本人だけで、{number}にSTARTを送ると再開されます。",
+      "stoppedLineNoNumber": "{name}さんはSTOPと返信したため、教会からテキストを送れません。テキストを再開できるのはご本人だけで、STARTを送ると再開されます。",
+      "notAskedLine": "{name}さんはまだテキストの受信に同意していないため、グループへのテキストは送られません。教会アプリでチェックを入れるか、{number}にSTARTを送ると同意できます。",
+      "notAskedLineNoNumber": "{name}さんはまだテキストの受信に同意していないため、グループへのテキストは送られません。教会アプリでチェックを入れると同意できます。",
+      "remove": "同意を取り消す",
+      "record": "対面または書面で同意済み",
+      "removeTitle": "{name}さんのテキスト受信の同意を取り消しますか？",
+      "recordTitle": "{name}さんがテキストの受信に同意したことを記録しますか？",
+      "removeHelp": "再び同意するまで、グループへのテキストやテキストのリマインダーは送られません。",
+      "recordHelp": "ご本人が対面または署名済みのカードで「はい」と答えた場合にのみ行ってください。ご本人はいつでもSTOPと返信できます。",
+      "recordNote": "今日の日付と、教会スタッフが記録したことを残します。",
+      "removeConfirm": "同意を取り消す",
+      "recordConfirm": "同意を記録"
     }
   },
   "person": {

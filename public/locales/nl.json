@@ -1914,7 +1914,13 @@
       "textPersonTitle": "Sms: {personName}",
       "textVolunteersTitle": "Vrijwilligers sms'en",
       "volunteersSummary": "{eligibleCount} van {totalMembers} vrijwilligers ontvangen dit sms'je.",
-      "volunteersSummarySingular": "{eligibleCount} van {totalMembers} vrijwilliger ontvangt dit sms'je."
+      "volunteersSummarySingular": "{eligibleCount} van {totalMembers} vrijwilliger ontvangt dit sms'je.",
+      "notAgreedNoticeSingular": "1 persoon is nog niet akkoord met sms'jes.",
+      "notAgreedNotice": "{count} zijn nog niet akkoord met sms'jes.",
+      "hide": "Verbergen",
+      "who": "Wie?",
+      "notAgreedHelp": "Groeps-sms'jes slaan hen over tot ze akkoord gaan. Ze kunnen het vinkje zetten in de kerkapp of START sturen naar het nummer van de kerk, of je legt een ja vast op hun persoonspagina.",
+      "notAgreedSkipped": "{count} overgeslagen omdat ze nog niet akkoord zijn met sms'jes."
     },
     "serviceTimes": {
       "services": "Dienst(en):"
@@ -2673,6 +2679,32 @@
       "update": "Adres bijwerken",
       "updateAddressAndPhone": "Adres en huistelefoon bijwerken",
       "updateHomePhone": "Huistelefoon bijwerken"
+    },
+    "textsConsent": {
+      "viaStaff": "vastgelegd door kerkmedewerkers",
+      "viaText": "door START te sms'en",
+      "viaApp": "in de kerkapp",
+      "saveError": "Opslaan is niet gelukt. Probeer het opnieuw.",
+      "statusStopped": "Heeft STOP geantwoord",
+      "statusAgreed": "Akkoord",
+      "statusNotAsked": "Nog niet gevraagd",
+      "title": "Sms'jes",
+      "mobile": "Mobiel {}",
+      "agreedLine": "Akkoord met sms'jes op {date} {how}.",
+      "agreedNoDate": "Akkoord met sms'jes.",
+      "stoppedLine": "{name} heeft STOP geantwoord, dus de kerk kan geen sms'jes sturen. Alleen diegene zelf kan sms'jes weer aanzetten, door START te sturen naar {number}.",
+      "stoppedLineNoNumber": "{name} heeft STOP geantwoord, dus de kerk kan geen sms'jes sturen. Alleen diegene zelf kan sms'jes weer aanzetten, door START te sturen.",
+      "notAskedLine": "{name} is nog niet akkoord met sms'jes, dus groeps-sms'jes slaan diegene over. Akkoord geven kan met het vinkje in de kerkapp of door START te sturen naar {number}.",
+      "notAskedLineNoNumber": "{name} is nog niet akkoord met sms'jes, dus groeps-sms'jes slaan diegene over. Akkoord geven kan met het vinkje in de kerkapp.",
+      "remove": "Akkoord intrekken",
+      "record": "Persoonlijk of op papier akkoord gegeven",
+      "removeTitle": "Akkoord van {name} voor sms'jes intrekken?",
+      "recordTitle": "Vastleggen dat {name} akkoord is met sms'jes?",
+      "removeHelp": "Groeps-sms'jes en sms-herinneringen slaan diegene over tot er opnieuw akkoord wordt gegeven.",
+      "recordHelp": "Doe dit alleen als diegene ja heeft gezegd, persoonlijk of op een ondertekende kaart. Diegene kan altijd STOP antwoorden.",
+      "recordNote": "We noteren de datum van vandaag en dat kerkmedewerkers het hebben vastgelegd.",
+      "removeConfirm": "Akkoord intrekken",
+      "recordConfirm": "Akkoord vastleggen"
     }
   },
   "person": {

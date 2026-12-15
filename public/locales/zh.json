@@ -1914,7 +1914,13 @@
       "textPersonTitle": "短信：{personName}",
       "textVolunteersTitle": "给志愿者发短信",
       "volunteersSummary": "{totalMembers} 位志愿者中有 {eligibleCount} 位将收到此短信。",
-      "volunteersSummarySingular": "{totalMembers} 位志愿者中有 {eligibleCount} 位将收到此短信。"
+      "volunteersSummarySingular": "{totalMembers} 位志愿者中有 {eligibleCount} 位将收到此短信。",
+      "notAgreedNoticeSingular": "1 人尚未同意接收短信。",
+      "notAgreedNotice": "{count} 人尚未同意接收短信。",
+      "hide": "隐藏",
+      "who": "是谁？",
+      "notAgreedHelp": "在他们同意之前，群组短信会跳过他们。他们可以在教会应用中勾选，或发送 START 到教会的号码，您也可以在其个人页面上记录同意。",
+      "notAgreedSkipped": "已跳过 {count} 人，因为他们尚未同意接收短信。"
     },
     "serviceTimes": {
       "services": "服务："
@@ -2673,6 +2679,32 @@
       "update": "更新地址",
       "updateAddressAndPhone": "更新地址和家庭电话",
       "updateHomePhone": "更新家庭电话"
+    },
+    "textsConsent": {
+      "viaStaff": "由教会同工记录",
+      "viaText": "通过短信发送 START",
+      "viaApp": "在教会应用中",
+      "saveError": "无法保存，请重试。",
+      "statusStopped": "已回复 STOP",
+      "statusAgreed": "已同意",
+      "statusNotAsked": "尚未询问",
+      "title": "短信",
+      "mobile": "手机 {}",
+      "agreedLine": "已于 {date} {how}同意接收短信。",
+      "agreedNoDate": "已同意接收短信。",
+      "stoppedLine": "{name} 已回复 STOP，因此教会无法给其发送短信。只有本人可以重新开启，方法是发送 START 到 {number}。",
+      "stoppedLineNoNumber": "{name} 已回复 STOP，因此教会无法给其发送短信。只有本人可以重新开启，方法是发送 START。",
+      "notAskedLine": "{name} 尚未同意接收短信，因此群组短信会跳过此人。此人可以在教会应用中勾选，或发送 START 到 {number}。",
+      "notAskedLineNoNumber": "{name} 尚未同意接收短信，因此群组短信会跳过此人。此人可以在教会应用中勾选。",
+      "remove": "撤销同意",
+      "record": "本人当面或书面同意",
+      "removeTitle": "撤销 {name} 接收短信的同意？",
+      "recordTitle": "记录 {name} 已同意接收短信？",
+      "removeHelp": "在此人再次同意之前，群组短信和短信提醒都会跳过此人。",
+      "recordHelp": "只有在对方当面或在签名卡片上同意时才这样做。对方随时可以回复 STOP。",
+      "recordNote": "我们会记下今天的日期，并注明由教会同工记录。",
+      "removeConfirm": "撤销同意",
+      "recordConfirm": "记录同意"
     }
   },
   "person": {

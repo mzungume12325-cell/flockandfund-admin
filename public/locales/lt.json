@@ -1914,7 +1914,13 @@
       "textPersonTitle": "SMS: {personName}",
       "textVolunteersTitle": "SMS savanoriams",
       "volunteersSummary": "Šią žinutę gaus savanorių: {eligibleCount} iš {totalMembers}.",
-      "volunteersSummarySingular": "Šią žinutę gaus savanorių: {eligibleCount} iš {totalMembers}."
+      "volunteersSummarySingular": "Šią žinutę gaus savanorių: {eligibleCount} iš {totalMembers}.",
+      "notAgreedNoticeSingular": "1 dar nesutiko gauti SMS žinučių.",
+      "notAgreedNotice": "{count} dar nesutiko gauti SMS žinučių.",
+      "hide": "Slėpti",
+      "who": "Kas?",
+      "notAgreedHelp": "Grupės žinutės jiems nesiunčiamos, kol jie nesutiks. Jie gali pažymėti langelį bažnyčios programėlėje arba išsiųsti START bažnyčios numeriu, arba jūs galite užregistruoti jų sutikimą jų asmens puslapyje.",
+      "notAgreedSkipped": "{count} praleista, nes dar nesutiko gauti SMS žinučių."
     },
     "serviceTimes": {
       "services": "Service(s):"
@@ -2673,6 +2679,32 @@
       "update": "Update Address",
       "updateAddressAndPhone": "Atnaujinti adresą ir namų telefoną",
       "updateHomePhone": "Atnaujinti namų telefoną"
+    },
+    "textsConsent": {
+      "viaStaff": "užregistravo bažnyčios darbuotojai",
+      "viaText": "išsiuntus SMS žinutę START",
+      "viaApp": "bažnyčios programėlėje",
+      "saveError": "Nepavyko išsaugoti. Bandykite dar kartą.",
+      "statusStopped": "Atsakė STOP",
+      "statusAgreed": "Sutiko",
+      "statusNotAsked": "Dar neklausta",
+      "title": "SMS žinutės",
+      "mobile": "Mobilusis {}",
+      "agreedLine": "Sutiko gauti SMS žinutes {date} {how}.",
+      "agreedNoDate": "Sutiko gauti SMS žinutes.",
+      "stoppedLine": "{name} atsakė STOP, todėl bažnyčia negali siųsti šiam žmogui SMS žinučių. Vėl jas įjungti gali tik jis pats, išsiuntęs START numeriu {number}.",
+      "stoppedLineNoNumber": "{name} atsakė STOP, todėl bažnyčia negali siųsti šiam žmogui SMS žinučių. Vėl jas įjungti gali tik jis pats, išsiuntęs START.",
+      "notAskedLine": "{name} dar nesutiko gauti SMS žinučių, todėl grupės žinutės jam nesiunčiamos. Jis gali pažymėti langelį bažnyčios programėlėje arba išsiųsti START numeriu {number}.",
+      "notAskedLineNoNumber": "{name} dar nesutiko gauti SMS žinučių, todėl grupės žinutės jam nesiunčiamos. Jis gali pažymėti langelį bažnyčios programėlėje.",
+      "remove": "Pašalinti sutikimą",
+      "record": "Sutiko asmeniškai arba raštu",
+      "removeTitle": "Pašalinti {name} sutikimą gauti SMS žinutes?",
+      "recordTitle": "Užregistruoti, kad {name} sutiko gauti SMS žinutes?",
+      "removeHelp": "Grupės žinutės ir SMS priminimai nebus siunčiami, kol žmogus vėl nesutiks.",
+      "recordHelp": "Darykite tai tik tada, jei žmogus jums pasakė „taip“ asmeniškai arba pasirašytoje kortelėje. Jis bet kada gali atsakyti STOP.",
+      "recordNote": "Pažymėsime šiandienos datą ir tai, kad užregistravo bažnyčios darbuotojai.",
+      "removeConfirm": "Pašalinti sutikimą",
+      "recordConfirm": "Užregistruoti sutikimą"
     }
   },
   "person": {

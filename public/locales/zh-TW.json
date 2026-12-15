@@ -1914,7 +1914,13 @@
       "textPersonTitle": "簡訊：{personName}",
       "textVolunteersTitle": "傳簡訊給志工",
       "volunteersSummary": "{totalMembers} 位志工中有 {eligibleCount} 位將收到此簡訊。",
-      "volunteersSummarySingular": "{totalMembers} 位志工中有 {eligibleCount} 位將收到此簡訊。"
+      "volunteersSummarySingular": "{totalMembers} 位志工中有 {eligibleCount} 位將收到此簡訊。",
+      "notAgreedNoticeSingular": "1 人尚未同意接收簡訊。",
+      "notAgreedNotice": "{count} 人尚未同意接收簡訊。",
+      "hide": "隱藏",
+      "who": "是誰？",
+      "notAgreedHelp": "在他們同意之前，群組簡訊會略過他們。他們可以在教會 App 中勾選，或傳送 START 到教會的號碼，您也可以在其個人頁面上記錄同意。",
+      "notAgreedSkipped": "已略過 {count} 人，因為他們尚未同意接收簡訊。"
     },
     "serviceTimes": {
       "services": "服務："
@@ -2673,6 +2679,32 @@
       "update": "更新地址",
       "updateAddressAndPhone": "更新地址和住家電話",
       "updateHomePhone": "更新住家電話"
+    },
+    "textsConsent": {
+      "viaStaff": "由教會同工記錄",
+      "viaText": "透過簡訊傳送 START",
+      "viaApp": "在教會 App 中",
+      "saveError": "無法儲存，請再試一次。",
+      "statusStopped": "已回覆 STOP",
+      "statusAgreed": "已同意",
+      "statusNotAsked": "尚未詢問",
+      "title": "簡訊",
+      "mobile": "手機 {}",
+      "agreedLine": "已於 {date} {how}同意接收簡訊。",
+      "agreedNoDate": "已同意接收簡訊。",
+      "stoppedLine": "{name} 已回覆 STOP，因此教會無法傳簡訊給對方。只有本人可以重新開啟，方法是傳送 START 到 {number}。",
+      "stoppedLineNoNumber": "{name} 已回覆 STOP，因此教會無法傳簡訊給對方。只有本人可以重新開啟，方法是傳送 START。",
+      "notAskedLine": "{name} 尚未同意接收簡訊，因此群組簡訊會略過此人。此人可以在教會 App 中勾選，或傳送 START 到 {number}。",
+      "notAskedLineNoNumber": "{name} 尚未同意接收簡訊，因此群組簡訊會略過此人。此人可以在教會 App 中勾選。",
+      "remove": "撤銷同意",
+      "record": "本人當面或書面同意",
+      "removeTitle": "撤銷 {name} 接收簡訊的同意？",
+      "recordTitle": "記錄 {name} 已同意接收簡訊？",
+      "removeHelp": "在此人再次同意之前，群組簡訊和簡訊提醒都會略過此人。",
+      "recordHelp": "只有在對方當面或在簽名卡片上同意時才這樣做。對方隨時可以回覆 STOP。",
+      "recordNote": "我們會記下今天的日期，並註明由教會同工記錄。",
+      "removeConfirm": "撤銷同意",
+      "recordConfirm": "記錄同意"
     }
   },
   "person": {

@@ -1914,7 +1914,13 @@
       "textPersonTitle": "Mensagem: {personName}",
       "textVolunteersTitle": "Enviar SMS aos voluntários",
       "volunteersSummary": "{eligibleCount} de {totalMembers} voluntários receberão esta mensagem.",
-      "volunteersSummarySingular": "{eligibleCount} de {totalMembers} voluntário receberá esta mensagem."
+      "volunteersSummarySingular": "{eligibleCount} de {totalMembers} voluntário receberá esta mensagem.",
+      "notAgreedNoticeSingular": "1 ainda não concordou em receber mensagens de texto.",
+      "notAgreedNotice": "{count} ainda não concordaram em receber mensagens de texto.",
+      "hide": "Ocultar",
+      "who": "Quem?",
+      "notAgreedHelp": "As mensagens do grupo não chegam a essas pessoas até que concordem. Elas podem marcar a caixa no app da igreja ou enviar START para o número da igreja, ou você pode registrar o sim na página da pessoa.",
+      "notAgreedSkipped": "{count} ignorados porque ainda não concordaram em receber mensagens de texto."
     },
     "serviceTimes": {
       "services": "Serviço(s):"
@@ -2673,6 +2679,32 @@
       "update": "Atualizar Endereço",
       "updateAddressAndPhone": "Atualizar endereço e telefone residencial",
       "updateHomePhone": "Atualizar telefone residencial"
+    },
+    "textsConsent": {
+      "viaStaff": "registrado pela equipe da igreja",
+      "viaText": "enviando START por SMS",
+      "viaApp": "no app da igreja",
+      "saveError": "Não foi possível salvar. Tente novamente.",
+      "statusStopped": "Respondeu STOP",
+      "statusAgreed": "Concordou",
+      "statusNotAsked": "Ainda não perguntado",
+      "title": "Mensagens de texto",
+      "mobile": "Celular {}",
+      "agreedLine": "Concordou em receber mensagens de texto em {date} {how}.",
+      "agreedNoDate": "Concordou em receber mensagens de texto.",
+      "stoppedLine": "{name} respondeu STOP, então a igreja não pode enviar mensagens de texto. Só essa pessoa pode reativá-las, enviando START para {number}.",
+      "stoppedLineNoNumber": "{name} respondeu STOP, então a igreja não pode enviar mensagens de texto. Só essa pessoa pode reativá-las, enviando START.",
+      "notAskedLine": "{name} ainda não concordou em receber mensagens de texto, então as mensagens do grupo não chegam a essa pessoa. Ela pode marcar a caixa no app da igreja ou enviar START para {number}.",
+      "notAskedLineNoNumber": "{name} ainda não concordou em receber mensagens de texto, então as mensagens do grupo não chegam a essa pessoa. Ela pode marcar a caixa no app da igreja.",
+      "remove": "Remover consentimento",
+      "record": "Concordou pessoalmente ou por escrito",
+      "removeTitle": "Remover o consentimento de {name} para mensagens de texto?",
+      "recordTitle": "Registrar que {name} concordou em receber mensagens de texto?",
+      "removeHelp": "Mensagens do grupo e lembretes por SMS não serão enviados até que concorde de novo.",
+      "recordHelp": "Faça isso só se a pessoa disse sim, pessoalmente ou em um cartão assinado. Ela pode responder STOP a qualquer momento.",
+      "recordNote": "Vamos anotar a data de hoje e que a equipe da igreja registrou.",
+      "removeConfirm": "Remover consentimento",
+      "recordConfirm": "Registrar consentimento"
     }
   },
   "person": {

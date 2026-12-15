@@ -1914,7 +1914,13 @@
       "textPersonTitle": "SMS: {personName}",
       "textVolunteersTitle": "SMS prostovoljcem",
       "volunteersSummary": "To sporočilo bo prejelo {eligibleCount} od {totalMembers} prostovoljcev.",
-      "volunteersSummarySingular": "To sporočilo bo prejel {eligibleCount} od {totalMembers} prostovoljca."
+      "volunteersSummarySingular": "To sporočilo bo prejel {eligibleCount} od {totalMembers} prostovoljca.",
+      "notAgreedNoticeSingular": "1 oseba še ni soglašala s SMS sporočili.",
+      "notAgreedNotice": "{count} še ni soglašalo s SMS sporočili.",
+      "hide": "Skrij",
+      "who": "Kdo?",
+      "notAgreedHelp": "Skupinska sporočila jih izpustijo, dokler ne soglašajo. Lahko označijo polje v aplikaciji cerkve ali pošljejo START na številko cerkve, ali pa soglasje zabeležite na njihovi strani osebe.",
+      "notAgreedSkipped": "{count} izpuščenih, ker še niso soglašali s SMS sporočili."
     },
     "serviceTimes": {
       "services": "Service(s):"
@@ -2673,6 +2679,32 @@
       "update": "Update Address",
       "updateAddressAndPhone": "Posodobi naslov in domači telefon",
       "updateHomePhone": "Posodobi domači telefon"
+    },
+    "textsConsent": {
+      "viaStaff": "zabeležilo osebje cerkve",
+      "viaText": "s SMS sporočilom START",
+      "viaApp": "v aplikaciji cerkve",
+      "saveError": "Shranjevanje ni uspelo. Poskusite znova.",
+      "statusStopped": "Odgovoril(a) STOP",
+      "statusAgreed": "Soglaša",
+      "statusNotAsked": "Še ni vprašan(a)",
+      "title": "SMS sporočila",
+      "mobile": "Mobilni {}",
+      "agreedLine": "Soglaša s SMS sporočili od {date}, {how}.",
+      "agreedNoDate": "Soglaša s SMS sporočili.",
+      "stoppedLine": "{name} je odgovoril(a) STOP, zato mu/ji cerkev ne more pošiljati SMS sporočil. Znova jih lahko vklopi samo on/ona, tako da pošlje START na {number}.",
+      "stoppedLineNoNumber": "{name} je odgovoril(a) STOP, zato mu/ji cerkev ne more pošiljati SMS sporočil. Znova jih lahko vklopi samo on/ona, tako da pošlje START.",
+      "notAskedLine": "{name} še ni soglašal(a) s SMS sporočili, zato ga/jo skupinska sporočila izpustijo. Soglasje lahko da tako, da označi polje v aplikaciji cerkve ali pošlje START na {number}.",
+      "notAskedLineNoNumber": "{name} še ni soglašal(a) s SMS sporočili, zato ga/jo skupinska sporočila izpustijo. Soglasje lahko da tako, da označi polje v aplikaciji cerkve.",
+      "remove": "Odstrani soglasje",
+      "record": "Soglašal(a) osebno ali pisno",
+      "removeTitle": "Odstranim soglasje za SMS sporočila za {name}?",
+      "recordTitle": "Zabeležim, da {name} soglaša s prejemanjem SMS sporočil?",
+      "removeHelp": "Skupinska sporočila in SMS opomniki ga/jo bodo izpuščali, dokler znova ne soglaša.",
+      "recordHelp": "To naredite le, če vam je rekel(a) da, osebno ali na podpisani kartici. Kadar koli lahko odgovori STOP.",
+      "recordNote": "Zabeležili bomo današnji datum in da je to zabeležilo osebje cerkve.",
+      "removeConfirm": "Odstrani soglasje",
+      "recordConfirm": "Zabeleži soglasje"
     }
   },
   "person": {

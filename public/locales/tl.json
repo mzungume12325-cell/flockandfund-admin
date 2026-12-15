@@ -1914,7 +1914,13 @@
       "textPersonTitle": "Text: {personName}",
       "textVolunteersTitle": "I-text ang mga Boluntaryo",
       "volunteersSummary": "{eligibleCount} sa {totalMembers} boluntaryo ang makakatanggap ng text na ito.",
-      "volunteersSummarySingular": "{eligibleCount} sa {totalMembers} boluntaryo ang makakatanggap ng text na ito."
+      "volunteersSummarySingular": "{eligibleCount} sa {totalMembers} boluntaryo ang makakatanggap ng text na ito.",
+      "notAgreedNoticeSingular": "1 ang hindi pa pumapayag sa mga text.",
+      "notAgreedNotice": "{count} ang hindi pa pumapayag sa mga text.",
+      "hide": "Itago",
+      "who": "Sino?",
+      "notAgreedHelp": "Nilalaktawan sila ng mga group text hanggang pumayag sila. Puwede nilang i-tick ang box sa app ng simbahan o i-text ang START sa numero ng simbahan, o puwede ninyong itala ang kanilang oo sa kanilang person page.",
+      "notAgreedSkipped": "{count} ang nilaktawan dahil hindi pa sila pumapayag sa mga text."
     },
     "serviceTimes": {
       "services": "Mga Serbisyo:"
@@ -2673,6 +2679,32 @@
       "update": "I-update ang Address",
       "updateAddressAndPhone": "I-update ang Address at Telepono sa Bahay",
       "updateHomePhone": "I-update ang Telepono sa Bahay"
+    },
+    "textsConsent": {
+      "viaStaff": "itinala ng staff ng simbahan",
+      "viaText": "sa pag-text ng START",
+      "viaApp": "sa app ng simbahan",
+      "saveError": "Hindi ma-save. Subukan ulit.",
+      "statusStopped": "Nag-reply ng STOP",
+      "statusAgreed": "Pumayag",
+      "statusNotAsked": "Hindi pa natatanong",
+      "title": "Mga text",
+      "mobile": "Mobile {}",
+      "agreedLine": "Pumayag sa mga text noong {date} {how}.",
+      "agreedNoDate": "Pumayag sa mga text.",
+      "stoppedLine": "Nag-reply si {name} ng STOP, kaya hindi siya ma-text ng simbahan. Siya lang ang makakapag-on ulit ng mga text, sa pag-text ng START sa {number}.",
+      "stoppedLineNoNumber": "Nag-reply si {name} ng STOP, kaya hindi siya ma-text ng simbahan. Siya lang ang makakapag-on ulit ng mga text, sa pag-text ng START.",
+      "notAskedLine": "Hindi pa pumapayag si {name} sa mga text, kaya nilalaktawan siya ng mga group text. Puwede niyang i-tick ang box sa app ng simbahan o i-text ang START sa {number}.",
+      "notAskedLineNoNumber": "Hindi pa pumapayag si {name} sa mga text, kaya nilalaktawan siya ng mga group text. Puwede niyang i-tick ang box sa app ng simbahan.",
+      "remove": "Alisin ang pagpayag",
+      "record": "Pumayag nang personal o sa papel",
+      "removeTitle": "Alisin ang pagpayag ni {name} sa mga text?",
+      "recordTitle": "Itala na pumayag si {name} na makatanggap ng mga text?",
+      "removeHelp": "Lalaktawan siya ng mga group text at text reminder hanggang pumayag ulit siya.",
+      "recordHelp": "Gawin lang ito kung nag-oo siya sa inyo, nang personal o sa isang pinirmahang card. Puwede siyang mag-reply ng STOP anumang oras.",
+      "recordNote": "Itatala namin ang petsa ngayon at na ang staff ng simbahan ang nagtala nito.",
+      "removeConfirm": "Alisin ang pagpayag",
+      "recordConfirm": "Itala ang pagpayag"
     }
   },
   "person": {

@@ -1914,7 +1914,13 @@
       "textPersonTitle": "SMS către: {personName}",
       "textVolunteersTitle": "SMS către voluntari",
       "volunteersSummary": "{eligibleCount} din {totalMembers} voluntari vor primi acest SMS.",
-      "volunteersSummarySingular": "{eligibleCount} din {totalMembers} voluntari va primi acest SMS."
+      "volunteersSummarySingular": "{eligibleCount} din {totalMembers} voluntari va primi acest SMS.",
+      "notAgreedNoticeSingular": "1 persoană nu și-a dat încă acordul pentru SMS-uri.",
+      "notAgreedNotice": "{count} nu și-au dat încă acordul pentru SMS-uri.",
+      "hide": "Ascunde",
+      "who": "Cine?",
+      "notAgreedHelp": "SMS-urile de grup îi omit până își dau acordul. Pot bifa căsuța în aplicația bisericii sau trimite START la numărul bisericii, ori puteți înregistra acordul lor pe pagina persoanei.",
+      "notAgreedSkipped": "{count} omiși pentru că nu și-au dat încă acordul pentru SMS-uri."
     },
     "serviceTimes": {
       "services": "Servicii:"
@@ -2673,6 +2679,32 @@
       "update": "Actualizează adresa",
       "updateAddressAndPhone": "Actualizează adresa și telefonul de acasă",
       "updateHomePhone": "Actualizează telefonul de acasă"
+    },
+    "textsConsent": {
+      "viaStaff": "înregistrat de personalul bisericii",
+      "viaText": "prin SMS cu START",
+      "viaApp": "în aplicația bisericii",
+      "saveError": "Nu s-a putut salva. Încercați din nou.",
+      "statusStopped": "A răspuns STOP",
+      "statusAgreed": "Și-a dat acordul",
+      "statusNotAsked": "Încă nu a fost întrebat",
+      "title": "SMS-uri",
+      "mobile": "Mobil {}",
+      "agreedLine": "Și-a dat acordul pentru SMS-uri pe {date}, {how}.",
+      "agreedNoDate": "Și-a dat acordul pentru SMS-uri.",
+      "stoppedLine": "{name} a răspuns STOP, așa că biserica nu îi poate trimite SMS-uri. Doar persoana respectivă le poate reactiva, trimițând START la {number}.",
+      "stoppedLineNoNumber": "{name} a răspuns STOP, așa că biserica nu îi poate trimite SMS-uri. Doar persoana respectivă le poate reactiva, trimițând START.",
+      "notAskedLine": "{name} nu și-a dat încă acordul pentru SMS-uri, așa că SMS-urile de grup o omit. Poate bifa căsuța în aplicația bisericii sau trimite START la {number}.",
+      "notAskedLineNoNumber": "{name} nu și-a dat încă acordul pentru SMS-uri, așa că SMS-urile de grup o omit. Poate bifa căsuța în aplicația bisericii.",
+      "remove": "Elimină acordul",
+      "record": "Acord dat personal sau pe hârtie",
+      "removeTitle": "Eliminați acordul lui {name} pentru SMS-uri?",
+      "recordTitle": "Înregistrați că {name} și-a dat acordul pentru SMS-uri?",
+      "removeHelp": "SMS-urile de grup și mementourile prin SMS o vor omite până își dă din nou acordul.",
+      "recordHelp": "Faceți asta doar dacă v-a spus da, personal sau pe un card semnat. Poate răspunde STOP oricând.",
+      "recordNote": "Vom nota data de azi și faptul că a fost înregistrat de personalul bisericii.",
+      "removeConfirm": "Elimină acordul",
+      "recordConfirm": "Înregistrează acordul"
     }
   },
   "person": {

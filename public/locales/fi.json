@@ -1914,7 +1914,13 @@
       "textPersonTitle": "Tekstaa: {personName}",
       "textVolunteersTitle": "Tekstiviesti vapaaehtoisille",
       "volunteersSummary": "{eligibleCount} / {totalMembers} vapaaehtoisesta saa tämän viestin.",
-      "volunteersSummarySingular": "{eligibleCount} / {totalMembers} vapaaehtoisesta saa tämän viestin."
+      "volunteersSummarySingular": "{eligibleCount} / {totalMembers} vapaaehtoisesta saa tämän viestin.",
+      "notAgreedNoticeSingular": "1 ei ole vielä suostunut tekstiviesteihin.",
+      "notAgreedNotice": "{count} ei ole vielä suostunut tekstiviesteihin.",
+      "hide": "Piilota",
+      "who": "Ketkä?",
+      "notAgreedHelp": "Ryhmäviestit ohittavat heidät, kunnes he suostuvat. He voivat rastittaa ruudun seurakunnan sovelluksessa tai lähettää START seurakunnan numeroon, tai voit kirjata kyllä-vastauksen heidän henkilösivulleen.",
+      "notAgreedSkipped": "{count} ohitettiin, koska he eivät ole vielä suostuneet tekstiviesteihin."
     },
     "serviceTimes": {
       "services": "Palvelu(t):"
@@ -2673,6 +2679,32 @@
       "update": "Päivitä osoite",
       "updateAddressAndPhone": "Päivitä osoite ja kotipuhelin",
       "updateHomePhone": "Päivitä kotipuhelin"
+    },
+    "textsConsent": {
+      "viaStaff": "seurakunnan työntekijän kirjaamana",
+      "viaText": "lähettämällä tekstiviestin START",
+      "viaApp": "seurakunnan sovelluksessa",
+      "saveError": "Tallennus ei onnistunut. Yritä uudelleen.",
+      "statusStopped": "Vastasi STOP",
+      "statusAgreed": "Suostunut",
+      "statusNotAsked": "Ei vielä kysytty",
+      "title": "Tekstiviestit",
+      "mobile": "Matkapuhelin {}",
+      "agreedLine": "Suostui tekstiviesteihin {date} {how}.",
+      "agreedNoDate": "Suostui tekstiviesteihin.",
+      "stoppedLine": "{name} vastasi STOP, joten seurakunta ei voi lähettää hänelle tekstiviestejä. Vain hän itse voi ottaa ne taas käyttöön lähettämällä START numeroon {number}.",
+      "stoppedLineNoNumber": "{name} vastasi STOP, joten seurakunta ei voi lähettää hänelle tekstiviestejä. Vain hän itse voi ottaa ne taas käyttöön lähettämällä START.",
+      "notAskedLine": "{name} ei ole vielä suostunut tekstiviesteihin, joten ryhmäviestit ohittavat hänet. Hän voi rastittaa ruudun seurakunnan sovelluksessa tai lähettää START numeroon {number}.",
+      "notAskedLineNoNumber": "{name} ei ole vielä suostunut tekstiviesteihin, joten ryhmäviestit ohittavat hänet. Hän voi rastittaa ruudun seurakunnan sovelluksessa.",
+      "remove": "Poista suostumus",
+      "record": "Suostui henkilökohtaisesti tai paperilla",
+      "removeTitle": "Poistetaanko henkilön {name} suostumus tekstiviesteihin?",
+      "recordTitle": "Kirjataanko, että {name} suostui tekstiviesteihin?",
+      "removeHelp": "Ryhmäviestit ja tekstiviestimuistutukset ohittavat hänet, kunnes hän suostuu uudelleen.",
+      "recordHelp": "Tee tämä vain, jos hän sanoi kyllä henkilökohtaisesti tai allekirjoitetulla kortilla. Hän voi vastata STOP milloin tahansa.",
+      "recordNote": "Kirjaamme tämän päivän päivämäärän ja sen, että seurakunnan työntekijä kirjasi sen.",
+      "removeConfirm": "Poista suostumus",
+      "recordConfirm": "Kirjaa suostumus"
     }
   },
   "person": {

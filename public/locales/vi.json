@@ -1914,7 +1914,13 @@
       "textPersonTitle": "Nhắn tin: {personName}",
       "textVolunteersTitle": "Nhắn tin cho tình nguyện viên",
       "volunteersSummary": "{eligibleCount} trong {totalMembers} tình nguyện viên sẽ nhận tin nhắn này.",
-      "volunteersSummarySingular": "{eligibleCount} trong {totalMembers} tình nguyện viên sẽ nhận tin nhắn này."
+      "volunteersSummarySingular": "{eligibleCount} trong {totalMembers} tình nguyện viên sẽ nhận tin nhắn này.",
+      "notAgreedNoticeSingular": "1 người chưa đồng ý nhận tin nhắn.",
+      "notAgreedNotice": "{count} người chưa đồng ý nhận tin nhắn.",
+      "hide": "Ẩn",
+      "who": "Những ai?",
+      "notAgreedHelp": "Tin nhắn nhóm sẽ bỏ qua họ cho đến khi họ đồng ý. Họ có thể đánh dấu ô trong ứng dụng nhà thờ hoặc nhắn START đến số của nhà thờ, hoặc bạn có thể ghi nhận đồng ý trên trang cá nhân của họ.",
+      "notAgreedSkipped": "Đã bỏ qua {count} người vì họ chưa đồng ý nhận tin nhắn."
     },
     "serviceTimes": {
       "services": "Buổi lễ(s):"
@@ -2673,6 +2679,32 @@
       "update": "Cập nhật Địa chỉ",
       "updateAddressAndPhone": "Cập nhật địa chỉ và điện thoại nhà",
       "updateHomePhone": "Cập nhật điện thoại nhà"
+    },
+    "textsConsent": {
+      "viaStaff": "do nhân viên nhà thờ ghi nhận",
+      "viaText": "bằng cách nhắn START",
+      "viaApp": "trong ứng dụng nhà thờ",
+      "saveError": "Không lưu được. Hãy thử lại.",
+      "statusStopped": "Đã trả lời STOP",
+      "statusAgreed": "Đã đồng ý",
+      "statusNotAsked": "Chưa hỏi",
+      "title": "Tin nhắn",
+      "mobile": "Di động {}",
+      "agreedLine": "Đã đồng ý nhận tin nhắn vào {date} {how}.",
+      "agreedNoDate": "Đã đồng ý nhận tin nhắn.",
+      "stoppedLine": "{name} đã trả lời STOP, nên nhà thờ không thể nhắn tin cho họ. Chỉ họ mới có thể bật lại tin nhắn, bằng cách nhắn START đến {number}.",
+      "stoppedLineNoNumber": "{name} đã trả lời STOP, nên nhà thờ không thể nhắn tin cho họ. Chỉ họ mới có thể bật lại tin nhắn, bằng cách nhắn START.",
+      "notAskedLine": "{name} chưa đồng ý nhận tin nhắn, nên tin nhắn nhóm sẽ bỏ qua họ. Họ có thể đánh dấu ô trong ứng dụng nhà thờ hoặc nhắn START đến {number}.",
+      "notAskedLineNoNumber": "{name} chưa đồng ý nhận tin nhắn, nên tin nhắn nhóm sẽ bỏ qua họ. Họ có thể đánh dấu ô trong ứng dụng nhà thờ.",
+      "remove": "Gỡ đồng ý",
+      "record": "Đã đồng ý trực tiếp hoặc trên giấy",
+      "removeTitle": "Gỡ đồng ý nhận tin nhắn của {name}?",
+      "recordTitle": "Ghi nhận rằng {name} đã đồng ý nhận tin nhắn?",
+      "removeHelp": "Tin nhắn nhóm và lời nhắc qua tin nhắn sẽ bỏ qua họ cho đến khi họ đồng ý lại.",
+      "recordHelp": "Chỉ làm việc này nếu họ đã nói đồng ý với bạn, trực tiếp hoặc trên một thẻ có chữ ký. Họ có thể trả lời STOP bất cứ lúc nào.",
+      "recordNote": "Chúng tôi sẽ ghi lại ngày hôm nay và việc nhân viên nhà thờ đã ghi nhận.",
+      "removeConfirm": "Gỡ đồng ý",
+      "recordConfirm": "Ghi nhận đồng ý"
     }
   },
   "person": {

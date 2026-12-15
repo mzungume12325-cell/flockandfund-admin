@@ -1914,7 +1914,13 @@
       "textPersonTitle": "SMS: {personName}",
       "textVolunteersTitle": "SMS dobrovolníkům",
       "volunteersSummary": "Tuto SMS obdrží {eligibleCount} z {totalMembers} dobrovolníků.",
-      "volunteersSummarySingular": "Tuto SMS obdrží {eligibleCount} z {totalMembers} dobrovolníka."
+      "volunteersSummarySingular": "Tuto SMS obdrží {eligibleCount} z {totalMembers} dobrovolníka.",
+      "notAgreedNoticeSingular": "1 zatím nesouhlasí se SMS.",
+      "notAgreedNotice": "{count} zatím nesouhlasí se SMS.",
+      "hide": "Skrýt",
+      "who": "Kdo?",
+      "notAgreedHelp": "Skupinové SMS je vynechají, dokud nebudou souhlasit. Mohou zaškrtnout políčko v aplikaci sboru nebo poslat START na číslo sboru, případně můžete souhlas zaznamenat na jejich stránce osoby.",
+      "notAgreedSkipped": "{count} vynecháno, protože zatím nesouhlasí se SMS."
     },
     "serviceTimes": {
       "services": "Bohoslužba(y):"
@@ -2673,6 +2679,32 @@
       "update": "Aktualizovat adresu",
       "updateAddressAndPhone": "Aktualizovat adresu a domácí telefon",
       "updateHomePhone": "Aktualizovat domácí telefon"
+    },
+    "textsConsent": {
+      "viaStaff": "zaznamenal personál sboru",
+      "viaText": "odesláním SMS START",
+      "viaApp": "v aplikaci sboru",
+      "saveError": "Uložení se nezdařilo. Zkuste to znovu.",
+      "statusStopped": "Odpověděl(a) STOP",
+      "statusAgreed": "Souhlasí",
+      "statusNotAsked": "Zatím nedotázán(a)",
+      "title": "SMS",
+      "mobile": "Mobil {}",
+      "agreedLine": "Souhlas se SMS {date}, {how}.",
+      "agreedNoDate": "Souhlasí se SMS.",
+      "stoppedLine": "{name} odpověděl(a) STOP, takže mu/jí sbor nemůže posílat SMS. Znovu je zapnout může jen on/ona sám/sama, odesláním START na {number}.",
+      "stoppedLineNoNumber": "{name} odpověděl(a) STOP, takže mu/jí sbor nemůže posílat SMS. Znovu je zapnout může jen on/ona sám/sama, odesláním START.",
+      "notAskedLine": "{name} zatím nesouhlasí se SMS, takže skupinové SMS ho/ji vynechají. Souhlas může dát zaškrtnutím políčka v aplikaci sboru nebo odesláním START na {number}.",
+      "notAskedLineNoNumber": "{name} zatím nesouhlasí se SMS, takže skupinové SMS ho/ji vynechají. Souhlas může dát zaškrtnutím políčka v aplikaci sboru.",
+      "remove": "Odebrat souhlas",
+      "record": "Souhlasil(a) osobně nebo písemně",
+      "removeTitle": "Odebrat souhlas se SMS pro {name}?",
+      "recordTitle": "Zaznamenat, že {name} souhlasí se zasíláním SMS?",
+      "removeHelp": "Skupinové SMS a připomenutí přes SMS ho/ji vynechají, dokud znovu nesouhlasí.",
+      "recordHelp": "Udělejte to jen tehdy, když vám řekl(a) ano osobně nebo na podepsané kartičce. Kdykoli může odpovědět STOP.",
+      "recordNote": "Zaznamenáme dnešní datum a to, že to zapsal personál sboru.",
+      "removeConfirm": "Odebrat souhlas",
+      "recordConfirm": "Zaznamenat souhlas"
     }
   },
   "person": {

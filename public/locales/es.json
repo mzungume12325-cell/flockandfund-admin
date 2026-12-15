@@ -1914,7 +1914,13 @@
       "textPersonTitle": "Texto: {personName}",
       "textVolunteersTitle": "Enviar texto a voluntarios",
       "volunteersSummary": "{eligibleCount} de {totalMembers} voluntarios recibirán este mensaje.",
-      "volunteersSummarySingular": "{eligibleCount} de {totalMembers} voluntario recibirá este mensaje."
+      "volunteersSummarySingular": "{eligibleCount} de {totalMembers} voluntario recibirá este mensaje.",
+      "notAgreedNoticeSingular": "1 aún no ha aceptado recibir mensajes de texto.",
+      "notAgreedNotice": "{count} aún no han aceptado recibir mensajes de texto.",
+      "hide": "Ocultar",
+      "who": "¿Quiénes?",
+      "notAgreedHelp": "Los mensajes al grupo no les llegan hasta que acepten. Pueden marcar la casilla en la app de la iglesia o enviar START al número de la iglesia, o usted puede registrar un sí en su página de persona.",
+      "notAgreedSkipped": "{count} omitidos porque aún no han aceptado recibir mensajes de texto."
     },
     "serviceTimes": {
       "services": "Servicio(s):"
@@ -2673,6 +2679,32 @@
       "update": "Actualizar Dirección",
       "updateAddressAndPhone": "Actualizar dirección y teléfono de casa",
       "updateHomePhone": "Actualizar teléfono de casa"
+    },
+    "textsConsent": {
+      "viaStaff": "registrado por el personal de la iglesia",
+      "viaText": "enviando START por mensaje de texto",
+      "viaApp": "en la app de la iglesia",
+      "saveError": "No se pudo guardar. Inténtelo de nuevo.",
+      "statusStopped": "Respondió STOP",
+      "statusAgreed": "Aceptó",
+      "statusNotAsked": "Aún no se le ha preguntado",
+      "title": "Mensajes de texto",
+      "mobile": "Móvil {}",
+      "agreedLine": "Aceptó recibir mensajes de texto el {date} {how}.",
+      "agreedNoDate": "Aceptó recibir mensajes de texto.",
+      "stoppedLine": "{name} respondió STOP, así que la iglesia no puede enviarle mensajes de texto. Solo esa persona puede volver a activarlos, enviando START al {number}.",
+      "stoppedLineNoNumber": "{name} respondió STOP, así que la iglesia no puede enviarle mensajes de texto. Solo esa persona puede volver a activarlos, enviando START.",
+      "notAskedLine": "{name} aún no ha aceptado recibir mensajes de texto, así que los mensajes al grupo no le llegan. Puede marcar la casilla en la app de la iglesia o enviar START al {number}.",
+      "notAskedLineNoNumber": "{name} aún no ha aceptado recibir mensajes de texto, así que los mensajes al grupo no le llegan. Puede marcar la casilla en la app de la iglesia.",
+      "remove": "Quitar aceptación",
+      "record": "Aceptó en persona o por escrito",
+      "removeTitle": "¿Quitar la aceptación de mensajes de texto de {name}?",
+      "recordTitle": "¿Registrar que {name} aceptó recibir mensajes de texto?",
+      "removeHelp": "Los mensajes al grupo y los recordatorios por texto no le llegarán hasta que vuelva a aceptar.",
+      "recordHelp": "Hágalo solo si le dijo que sí, en persona o en una tarjeta firmada. Puede responder STOP en cualquier momento.",
+      "recordNote": "Anotaremos la fecha de hoy y que lo registró el personal de la iglesia.",
+      "removeConfirm": "Quitar aceptación",
+      "recordConfirm": "Registrar aceptación"
     }
   },
   "person": {

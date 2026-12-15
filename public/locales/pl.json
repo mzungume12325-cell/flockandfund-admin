@@ -1914,7 +1914,13 @@
       "textPersonTitle": "SMS: {personName}",
       "textVolunteersTitle": "SMS do wolontariuszy",
       "volunteersSummary": "Ten SMS otrzyma {eligibleCount} z {totalMembers} wolontariuszy.",
-      "volunteersSummarySingular": "Ten SMS otrzyma {eligibleCount} z {totalMembers} wolontariusza."
+      "volunteersSummarySingular": "Ten SMS otrzyma {eligibleCount} z {totalMembers} wolontariusza.",
+      "notAgreedNoticeSingular": "1 osoba nie zgodziła się jeszcze na SMS-y.",
+      "notAgreedNotice": "{count} nie zgodziło się jeszcze na SMS-y.",
+      "hide": "Ukryj",
+      "who": "Kto?",
+      "notAgreedHelp": "SMS-y grupowe pomijają te osoby, dopóki się nie zgodzą. Mogą zaznaczyć pole w aplikacji kościoła albo wysłać START na numer kościoła, albo Ty możesz zapisać ich zgodę na ich stronie osoby.",
+      "notAgreedSkipped": "{count} pominięto, bo nie zgodzili się jeszcze na SMS-y."
     },
     "serviceTimes": {
       "services": "Service(s):"
@@ -2673,6 +2679,32 @@
       "update": "Update Address",
       "updateAddressAndPhone": "Zaktualizuj adres i telefon domowy",
       "updateHomePhone": "Zaktualizuj telefon domowy"
+    },
+    "textsConsent": {
+      "viaStaff": "zapisane przez pracowników kościoła",
+      "viaText": "wysyłając SMS o treści START",
+      "viaApp": "w aplikacji kościoła",
+      "saveError": "Nie udało się zapisać. Spróbuj ponownie.",
+      "statusStopped": "Odpowiedział(a) STOP",
+      "statusAgreed": "Zgoda",
+      "statusNotAsked": "Jeszcze nie zapytano",
+      "title": "SMS-y",
+      "mobile": "Komórka {}",
+      "agreedLine": "Zgoda na SMS-y {date}, {how}.",
+      "agreedNoDate": "Zgoda na SMS-y.",
+      "stoppedLine": "{name} odpowiedział(a) STOP, więc kościół nie może wysyłać do tej osoby SMS-ów. Tylko ona sama może je ponownie włączyć, wysyłając START na numer {number}.",
+      "stoppedLineNoNumber": "{name} odpowiedział(a) STOP, więc kościół nie może wysyłać do tej osoby SMS-ów. Tylko ona sama może je ponownie włączyć, wysyłając START.",
+      "notAskedLine": "{name} nie zgodził(a) się jeszcze na SMS-y, więc SMS-y grupowe tę osobę pomijają. Może zaznaczyć pole w aplikacji kościoła albo wysłać START na numer {number}.",
+      "notAskedLineNoNumber": "{name} nie zgodził(a) się jeszcze na SMS-y, więc SMS-y grupowe tę osobę pomijają. Może zaznaczyć pole w aplikacji kościoła.",
+      "remove": "Usuń zgodę",
+      "record": "Zgoda osobiście lub na piśmie",
+      "removeTitle": "Usunąć zgodę na SMS-y dla: {name}?",
+      "recordTitle": "Zapisać, że {name} zgadza się na SMS-y?",
+      "removeHelp": "SMS-y grupowe i przypomnienia SMS będą tę osobę pomijać, dopóki znów się nie zgodzi.",
+      "recordHelp": "Rób to tylko wtedy, gdy ta osoba powiedziała Ci tak, osobiście lub na podpisanej karcie. W każdej chwili może odpowiedzieć STOP.",
+      "recordNote": "Zapiszemy dzisiejszą datę i to, że zgodę zapisał pracownik kościoła.",
+      "removeConfirm": "Usuń zgodę",
+      "recordConfirm": "Zapisz zgodę"
     }
   },
   "person": {

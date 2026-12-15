@@ -1914,7 +1914,13 @@
       "textPersonTitle": "SMS: {personName}",
       "textVolunteersTitle": "SMS волонтерам",
       "volunteersSummary": "Це SMS отримають {eligibleCount} з {totalMembers} волонтерів.",
-      "volunteersSummarySingular": "Це SMS отримає {eligibleCount} з {totalMembers} волонтерів."
+      "volunteersSummarySingular": "Це SMS отримає {eligibleCount} з {totalMembers} волонтерів.",
+      "notAgreedNoticeSingular": "1 людина ще не дала згоди на SMS.",
+      "notAgreedNotice": "{count} ще не дали згоди на SMS.",
+      "hide": "Сховати",
+      "who": "Хто?",
+      "notAgreedHelp": "Групові SMS їм не надходять, доки вони не погодяться. Вони можуть поставити позначку в застосунку церкви або надіслати START на номер церкви, або ви можете записати їхню згоду на сторінці людини.",
+      "notAgreedSkipped": "{count} пропущено, бо ще не дали згоди на SMS."
     },
     "serviceTimes": {
       "services": "Служба(и):"
@@ -2673,6 +2679,32 @@
       "update": "Оновити адресу",
       "updateAddressAndPhone": "Оновити адресу та домашній телефон",
       "updateHomePhone": "Оновити домашній телефон"
+    },
+    "textsConsent": {
+      "viaStaff": "записано працівниками церкви",
+      "viaText": "надіславши SMS зі словом START",
+      "viaApp": "у застосунку церкви",
+      "saveError": "Не вдалося зберегти. Спробуйте ще раз.",
+      "statusStopped": "Відповів(ла) STOP",
+      "statusAgreed": "Згоду надано",
+      "statusNotAsked": "Ще не питали",
+      "title": "SMS",
+      "mobile": "Мобільний {}",
+      "agreedLine": "Згоду на SMS надано {date} {how}.",
+      "agreedNoDate": "Згоду на SMS надано.",
+      "stoppedLine": "{name} відповів(ла) STOP, тож церква не може надсилати цій людині SMS. Увімкнути їх знову може лише вона сама, надіславши START на номер {number}.",
+      "stoppedLineNoNumber": "{name} відповів(ла) STOP, тож церква не може надсилати цій людині SMS. Увімкнути їх знову може лише вона сама, надіславши START.",
+      "notAskedLine": "{name} ще не дав(ла) згоди на SMS, тож групові SMS цій людині не надходять. Можна поставити позначку в застосунку церкви або надіслати START на номер {number}.",
+      "notAskedLineNoNumber": "{name} ще не дав(ла) згоди на SMS, тож групові SMS цій людині не надходять. Можна поставити позначку в застосунку церкви.",
+      "remove": "Відкликати згоду",
+      "record": "Згоду дано особисто або на папері",
+      "removeTitle": "Відкликати згоду {name} на SMS?",
+      "recordTitle": "Записати, що {name} погоджується отримувати SMS?",
+      "removeHelp": "Групові SMS і SMS-нагадування не надходитимуть, доки людина знову не дасть згоду.",
+      "recordHelp": "Робіть це, лише якщо людина сказала вам «так» особисто або на підписаній картці. Вона може будь-коли відповісти STOP.",
+      "recordNote": "Ми запишемо сьогоднішню дату й те, що це внесли працівники церкви.",
+      "removeConfirm": "Відкликати згоду",
+      "recordConfirm": "Записати згоду"
     }
   },
   "person": {
