@@ -12,6 +12,9 @@ import { CommandPalette, openCommandPalette } from "../commandPalette/CommandPal
 import { hasPlansEditAccess } from "../../helpers";
 import { canImportMissingGifts } from "../../donations/stripeGateway";
 import { usePendingApprovalsCount, usePendingJoinRequestsCount } from "../../hooks";
+import { acctGet } from "../../accounting/api";
+import { canSeeAccounting } from "../../accounting/access";
+import { PREPARED_CHANGED } from "../../accounting/smart/bookkeeper/keeper";
 import { buildAreas, findCurrent, GROUP_LABELS, L, type NavArea, type NavLeaf } from "./navAreas";
 import "./shell.css";
 
@@ -55,15 +58,30 @@ const useNav = () => {
   const isMinistryMember = (ministry.data?.length || 0) > 0;
   const canImport = canImportMissingGifts(gateways.data);
   const churchId = context?.userChurch?.church?.id;
+  const prepared = usePreparedCount(churchId);
   const areas = React.useMemo(
-    () => buildAreas({ formPermission, isFormMember, isMinistryMember, canImport, failedGifts, joinRequests, approvals }),
+    () => buildAreas({ formPermission, isFormMember, isMinistryMember, canImport, failedGifts, joinRequests, approvals, prepared }),
     // churchId: permissions change with the church.
     [
-      formPermission, isFormMember, isMinistryMember, canImport, failedGifts, joinRequests, approvals, churchId
+      formPermission, isFormMember, isMinistryMember, canImport, failedGifts, joinRequests, approvals, prepared, churchId
     ]
   );
   const current = findCurrent(areas, location.pathname);
   return { areas, current };
+};
+
+/** Smart plan: how many prepared things wait in Accounting > Prepared for you. Nothing is asked for people who can't see accounting; 0 when the plan is off. */
+const usePreparedCount = (churchId?: string) => {
+  const [n, setN] = React.useState(0);
+  React.useEffect(() => {
+    if (!churchId || !canSeeAccounting()) { setN(0); return; }
+    let live = true;
+    const load = () => acctGet<{ on: boolean; waiting: number }>("/smart/bookkeeper/count").then((r) => { if (live) setN(r.on ? r.waiting : 0); }).catch(() => { if (live) setN(0); });
+    void load();
+    window.addEventListener(PREPARED_CHANGED, load);
+    return () => { live = false; window.removeEventListener(PREPARED_CHANGED, load); };
+  }, [churchId]);
+  return n;
 };
 
 const Count: React.FC<{ n?: number }> = ({ n }) => (n ? <span className="ff-count" aria-label={L("nav.waiting", "{n} waiting").replace("{n}", String(n))}>{n}</span> : null);
@@ -138,7 +156,7 @@ const AreaItem: React.FC<{ a: NavArea; here: boolean; leaf?: NavLeaf; collapsed:
       {expanded && (
         <ul className="ff-sub" aria-label={a.label}>
           {a.children.map((c) => (
-            <li key={c.url}><Link to={c.url} className={"ff-subitem" + (leaf?.url === c.url ? " on" : "")} aria-current={leaf?.url === c.url ? "page" : undefined}>{c.label}</Link></li>
+            <li key={c.url}><Link to={c.url} className={"ff-subitem" + (leaf?.url === c.url ? " on" : "")} aria-current={leaf?.url === c.url ? "page" : undefined}><span>{c.label}</span><Count n={c.count} /></Link></li>
           ))}
         </ul>
       )}

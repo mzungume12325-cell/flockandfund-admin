@@ -29,6 +29,8 @@ export const HomePage: React.FC = () => {
   const [error, setError] = React.useState<string | null>(null);
   const [busy, setBusy] = React.useState(false);
   const may = access();
+  // Smart plan: what is prepared and waiting (0 and no line when the plan is off).
+  const prepared = useLoad(() => acctGet<{ on: boolean; waiting: number }>("/smart/bookkeeper/count").catch(() => ({ on: false, waiting: 0 })));
 
   if (home.error) return <div className="fhg-body"><ErrorNote error={home.error} /></div>;
   if (!home.data) return <Loading />;
@@ -47,6 +49,8 @@ export const HomePage: React.FC = () => {
   };
 
   const todo: { title: string; detail: string; to: string; action: string }[] = [];
+  const waiting = prepared.data?.on ? prepared.data.waiting : 0;
+  if (waiting) todo.push({ title: `${waiting} ${waiting === 1 ? "thing is" : "things are"} prepared for you`, detail: "Bank lines sorted and matched, and anything worth a look. Nothing is added until you approve it.", to: "/accounting/prepared", action: "Look them over" });
   if (h.toDo.undepositedCount) todo.push({ title: `${h.toDo.undepositedCount} ${h.toDo.undepositedCount === 1 ? "gift" : "gifts"} waiting to be deposited`, detail: "Cash and checks counted but not yet taken to the bank.", to: "/accounting/deposit", action: "Record a deposit" });
   if (h.toDo.bankLinesToMatch) todo.push({ title: `${h.toDo.bankLinesToMatch} bank ${h.toDo.bankLinesToMatch === 1 ? "line needs" : "lines need"} a match`, detail: "Lines from your bank file that aren't in the books yet.", to: "/accounting/bank", action: "Match them" });
   if (h.nextClose) todo.push({ title: `${monthName(h.nextClose)} is ready to close`, detail: "Lock the month so nothing in it can change.", to: "/accounting/close", action: "Close the month" });

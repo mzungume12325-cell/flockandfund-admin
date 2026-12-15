@@ -46,7 +46,17 @@ export const MoneyOutPage: React.FC = () => {
     const d = data.data;
     setDate((x) => x || d.status.today || "");
     setFromId((x) => x || d.chart.bankAccounts[0]?.accountId || "");
-    setLines((l) => (l.length ? l : [blank(d.status.settings?.generalFundId ?? "")]));
+    // "Start this bill" on Prepared for you opens this form with the usual payee, category, fund and amount filled in; nothing is saved until Save.
+    const start = new URLSearchParams(window.location.search);
+    const startPayee = start.get("payeeId") ? d.chart.payees.find((p) => p.id === start.get("payeeId"))?.name : start.get("payee");
+    if (startPayee) setPayee((x) => x || startPayee.slice(0, 100));
+    const startCents = Number(start.get("cents"));
+    const startLine = (): Line => ({
+      ...blank(d.chart.funds.some((f) => f.id === start.get("fundId") && f.active) ? start.get("fundId")! : d.status.settings?.generalFundId ?? ""),
+      accountId: d.chart.accounts.some((a) => a.id === start.get("accountId") && a.active && a.type === "expense") ? start.get("accountId")! : "",
+      amount: Number.isSafeInteger(startCents) && startCents > 0 ? (startCents / 100).toFixed(2) : ""
+    });
+    setLines((l) => (l.length ? l : [startPayee ? startLine() : blank(d.status.settings?.generalFundId ?? "")]));
   }, [data.data]);
 
   if (data.error) return <div className="fhg-body"><ErrorNote error={data.error} /></div>;

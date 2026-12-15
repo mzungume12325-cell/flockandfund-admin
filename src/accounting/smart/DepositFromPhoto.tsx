@@ -6,7 +6,8 @@ import { longDate, money, newId } from "../format";
 import { FundBadge, PageTop } from "../ui";
 import { Alert, Sparkle, Tick } from "./icons";
 import type { ReadyPhoto } from "./photo";
-import { keepPhoto, matchPeople } from "./smartApi";
+import { keepPhoto, matchPeople, photoOutcome } from "./smartApi";
+import { photoCounts } from "./bookkeeper/keeper";
 import {
   byFund, cents, entryMemo, formLines, giftBody, isOpenRed, mark, otherBody, roleFrom, roleValue, saveCheck, tickedCount, totalsCheck,
   type FormLine, type Mark, type Part, type Reading
@@ -124,6 +125,10 @@ export const DepositFromPhoto: React.FC<Props> = ({ reading, photo, chart, gener
       setBusy("Keeping the photo");
       let kept = true;
       try { await keepPhoto("deposit", depositId, photo); } catch { kept = false; }
+      void photoOutcome("deposit", photoCounts([
+        { read: !!reading.date, sure: reading.dateSure, edited: edited.has("date") },
+        { read: reading.totalCents !== null, sure: reading.totalSure, edited: edited.has("slip") }
+      ], lines, 3));
       onSaved(`Deposit of ${money(r.totalCents)} saved for ${longDate(date)} (entry no. ${r.entryNumber}).${gifts.length ? ` ${gifts.length} ${gifts.length === 1 ? "gift is" : "gifts are"} in Giving under "Deposit ${longDate(date)} (from a photo)".` : ""}${kept ? " The photo is kept with it." : " The photo couldn't be kept, but the deposit is saved."}`);
     } catch (e) {
       setError((e as Error).message || "Something went wrong. Nothing more was saved.");

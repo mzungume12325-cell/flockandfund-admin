@@ -1,5 +1,7 @@
 import React from "react";
 import { acctGet, acctPost, type BankItem, type BankLine, type BankLines, type Chart, type Status } from "./api";
+import { smartStatus } from "./smart/smartApi";
+import { PREPARED_CHANGED } from "./smart/bookkeeper/keeper";
 import { csvHeader, firstRowIsData, guessMapping, money, shortDate, type BankMapping } from "./format";
 import { access } from "./access";
 import { ErrorNote, Field, Loading, Money, PageTop, useLoad } from "./ui";
@@ -62,6 +64,8 @@ export const BankPage: React.FC = () => {
   const send = (fileName: string, text: string, mapping: Partial<BankMapping>) => run(async () => {
     const r = await acctPost<ImportResult>(`/bank/accounts/${bankId}/import`, { fileName, text, mapping });
     setPending(null);
+    // Smart plan: get the new lines ready for "Prepared for you" (one request for the whole file). Nothing is posted.
+    void smartStatus().then((s) => (s.bookkeeper ? acctPost("/smart/bookkeeper/prepare") : null)).then(() => window.dispatchEvent(new Event(PREPARED_CHANGED))).catch(() => { /* the lines still wait here */ });
     const bits = [`${r.added} new ${r.added === 1 ? "line" : "lines"}`];
     if (r.matched) bits.push(`${r.matched} matched by ${r.matched === 1 ? "itself" : "themselves"}`);
     if (r.skipped) bits.push(`${r.skipped} already here, skipped`);

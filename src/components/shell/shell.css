@@ -50,6 +50,7 @@
 .ff-dot { position: absolute; top: 8px; right: 12px; width: 8px; height: 8px; border-radius: 50%; background: var(--b1-accent); }
 .ff-sub { margin: 2px 0 4px !important; }
 .ff-subitem { display: block; padding: 8px 12px 8px 44px; margin: 1px 0; border-radius: 10px; color: var(--b1-muted); font: 400 15px/20px var(--b1-font); text-decoration: none; }
+.ff-sub .ff-subitem { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
 .ff-subitem:hover { background: var(--b1-hover); color: var(--b1-text); text-decoration: none; }
 .ff-subitem.on { background: var(--b1-selected); color: var(--b1-on-selected); font-weight: 600; }
 .ff-bottom { margin-top: auto; padding-top: 12px; }

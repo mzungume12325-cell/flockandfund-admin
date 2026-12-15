@@ -5,7 +5,8 @@ import { longDate, money, newId, parseMoney, shortDate } from "../format";
 import { PageTop } from "../ui";
 import { Sparkle, Tick, Alert } from "./icons";
 import type { ReadyPhoto } from "./photo";
-import { keepPhoto } from "./smartApi";
+import { keepPhoto, photoOutcome } from "./smartApi";
+import { photoCounts } from "./bookkeeper/keeper";
 import { byFund, entryMemo, isOpenRed, mark, saveCheck, totalsCheck, type FormLine, type Mark, type Part, type Reading } from "./smartForm";
 import { LineTick, PhotoPane, SmartBadge, SmartField } from "./SmartUI";
 
@@ -99,6 +100,7 @@ export const BillFromPhoto: React.FC<Props> = ({ reading, photo, chart, generalF
       });
       let kept = true;
       try { await keepPhoto("payment", payId, photo); } catch { kept = false; }
+      void photoOutcome("bill", photoCounts([{ read: !!reading.payee, sure: reading.payeeSure, edited: edited.has("payee") }], lines.slice(0, Math.max(1, reading.lines.length)), 2));
       onSaved(`Payment of ${money(r.totalCents)} to ${name} saved for ${longDate(date)} (entry no. ${r.entryNumber}).${r.warnings.length ? " " + r.warnings.join(" ") : ""}${kept ? " The photo of the bill is kept with it." : " The photo couldn't be kept, but the payment is saved."}`);
     } catch (e) { setError((e as Error).message); }
     setBusy(false);

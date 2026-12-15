@@ -12,7 +12,7 @@ import { canSeeAccounting } from "../../accounting/access";
 /** Wording for the staff app shell and Home; English is the fallback when a language file has no entry yet. */
 export const L = (key: string, fallback: string) => Locale.label("staff." + key, fallback);
 
-export interface NavLeaf { url: string; label: string }
+export interface NavLeaf { url: string; label: string; /** Things waiting on that page. */ count?: number }
 export type NavGroup = "main" | "money" | "ministry" | "online" | "bottom";
 export interface NavArea {
   key: string;
@@ -32,6 +32,8 @@ export interface NavFlags extends SecondaryMenuData {
   failedGifts?: number;
   joinRequests?: number;
   approvals?: number;
+  /** Smart plan: things prepared and waiting for the treasurer. */
+  prepared?: number;
 }
 
 export const GROUP_LABELS: Record<Exclude<NavGroup, "main" | "bottom">, () => string> = {
@@ -44,8 +46,9 @@ const can = (p: { api: string; contentType: string; action: string }) => UserHel
 
 // The accounting screens' own tab row is now these sidebar items. Overview is the old Home tab; "Funds and accounts" so it isn't
 // confused with Giving > Funds.
-export const accountingLeaves = (): NavLeaf[] => [
+export const accountingLeaves = (prepared?: number): NavLeaf[] => [
   { url: "/accounting", label: L("nav.acctOverview", "Overview") },
+  { url: "/accounting/prepared", label: L("nav.acctPrepared", "Prepared for you"), count: prepared || undefined },
   { url: "/accounting/deposit", label: L("nav.acctDeposits", "Deposits") },
   { url: "/accounting/pay", label: L("nav.acctPay", "Pay a bill") },
   { url: "/accounting/bank", label: L("nav.acctBank", "Bank") },
@@ -86,7 +89,7 @@ export const buildAreas = (f: NavFlags): NavArea[] => {
     const giving = SecondaryMenuHelper.getDonationsMenu("/donations", data).menuItems;
     areas.push({ key: "giving", label: L("nav.giving", "Giving"), url: givingUrl, icon: <FavoriteBorder />, group: "money", prefixes: ["/donations"], children: leaves(giving), count: f.failedGifts });
   }
-  if (canSeeAccounting()) areas.push({ key: "accounting", label: L("nav.accounting", "Accounting"), url: "/accounting", icon: <AccountBalanceOutlined />, group: "money", prefixes: ["/accounting"], children: accountingLeaves() });
+  if (canSeeAccounting()) areas.push({ key: "accounting", label: L("nav.accounting", "Accounting"), url: "/accounting", icon: <AccountBalanceOutlined />, group: "money", prefixes: ["/accounting"], children: accountingLeaves(f.prepared) });
 
   const canViewPlans = hasPlansEditAccess() || f.isMinistryMember;
   const serving = SecondaryMenuHelper.getServingMenu("/serving", data).menuItems;

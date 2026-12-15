@@ -16,6 +16,8 @@ import { BudgetPage } from "./BudgetPage";
 import { ReportsPage } from "./ReportsPage";
 import { ClosePage } from "./ClosePage";
 import { ImportBooksPage } from "./ImportBooksPage";
+import { PreparedPage } from "./smart/bookkeeper/PreparedPage";
+import { BoardDraftPage, MonthEndPage } from "./smart/bookkeeper/MonthPages";
 
 /** Flock & Fund's fund accounting, inside the staff app. Everything under /accounting. */
 export const AccountingApp: React.FC = () => {
@@ -37,6 +39,9 @@ export const AccountingApp: React.FC = () => {
     <div className="fhg">
       <Routes>
         <Route path="" element={<HomePage />} />
+        <Route path="prepared" element={<PreparedPage />} />
+        <Route path="prepared/month-end" element={<MonthEndPage />} />
+        <Route path="prepared/board-report" element={<BoardDraftPage />} />
         <Route path="deposit" element={<DepositPage />} />
         <Route path="pay" element={<MoneyOutPage />} />
         <Route path="bank" element={<BankPage />} />
