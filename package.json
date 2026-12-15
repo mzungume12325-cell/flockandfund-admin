@@ -38,6 +38,7 @@
     "react-router-dom": "^7.15.0",
     "react-select": "^5.8.1",
     "react-to-print": "^3.3.0",
+    "read-excel-file": "^9.3.20",
     "webfontloader": "^1.6.28"
   },
   "devDependencies": {
@@ -61,7 +62,8 @@
     "globals": "^17.6.0",
     "typescript": "^6.0.3",
     "typescript-eslint": "^8.59.2",
-    "vite": "^8.0.11"
+    "vite": "^8.0.11",
+    "write-excel-file": "^4.1.1"
   },
   "scripts": {
     "preinstall": "node -e \"if(!(process.env.npm_config_user_agent||'').startsWith('yarn')){console.error('\\n[B1Admin] This project uses Yarn (Berry). Run \\'yarn install\\' instead of npm/pnpm.\\n');process.exit(1)}\"",
