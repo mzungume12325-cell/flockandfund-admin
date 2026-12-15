@@ -34,121 +34,123 @@ interface ThemeShape {
 }
 
 export const themeShape: Record<ThemeId, ThemeShape> = {
-  soft: { radius: 6, avatar: "10px", tick: "0px", tickGap: "0px", panel: "10px", control: "6px", shadow: "rgba(16, 46, 89, 0.12)", dialog: "rgba(16, 46, 89, 0.2)" },
+  soft: { radius: 10, avatar: "999px", tick: "0px", tickGap: "0px", panel: "16px", control: "10px", shadow: "rgba(26, 25, 23, 0.12)", dialog: "rgba(26, 25, 23, 0.2)" },
   classic: { radius: 6, avatar: "999px", tick: "0px", tickGap: "0px", panel: "8px", control: "6px", shadow: "rgba(0, 0, 0, 0.14)", dialog: "rgba(0, 0, 0, 0.24)" },
-  custom: { radius: 6, avatar: "10px", tick: "0px", tickGap: "0px", panel: "10px", control: "6px", shadow: "rgba(16, 24, 40, 0.12)", dialog: "rgba(16, 24, 40, 0.2)" }
+  custom: { radius: 10, avatar: "999px", tick: "0px", tickGap: "0px", panel: "16px", control: "10px", shadow: "rgba(16, 24, 40, 0.12)", dialog: "rgba(16, 24, 40, 0.2)" }
 };
 
 export const b1Tokens = {
+  // Flock & Fund look (Figma "Staff app shell (redesign)" 115:2, theme mapping 127:1315): warm paper, navy, gold focus.
+  // Same values as the --fhg-… tokens in src/accounting/accounting.css.
   soft: {
     light: {
-      canvas: "#F3F7FC",
+      canvas: "#FBFAF8",
       surface: "#FFFFFF",
-      sidebar: "#EAF2FB",
-      header: "#102E59",
-      headerHover: "#204575",
+      sidebar: "#FFFFFF",
+      header: "#213C66",
+      headerHover: "#2B4C7E",
       onHeader: "#FFFFFF",
-      headerMuted: "#C9D8EC",
-      primary: "#1765C1",
-      primaryHover: "#12539F",
-      primaryPressed: "#104786",
+      headerMuted: "#C9D4E5",
+      primary: "#2B4C7E",
+      primaryHover: "#213C66",
+      primaryPressed: "#1A3052",
       onPrimary: "#FFFFFF",
-      selected: "#DCEBFC",
-      onSelected: "#114F9A",
-      hover: "#EDF4FD",
-      text: "#172B45",
-      muted: "#576B82",
-      border: "#DCE5EF",
-      controlBorder: "#788CA3",
-      focus: "#155EEF",
-      success: "#236A43",
-      successBg: "#E8F4EC",
-      warning: "#805000",
-      warningBg: "#FFF3D6",
-      danger: "#AC2834",
-      dangerBg: "#FDEDEF",
-      neutral: "#465A71",
-      neutralBg: "#EDF1F6",
+      selected: "#EEF2F8",
+      onSelected: "#2B4C7E",
+      hover: "#F6F4F0",
+      text: "#1A1917",
+      muted: "#6B675F",
+      border: "#DCD8CF",
+      controlBorder: "#A39E93",
+      focus: "#C8922A",
+      success: "#23633E",
+      successBg: "#ECF7F0",
+      warning: "#8C6417",
+      warningBg: "#FBF1DC",
+      danger: "#C0392B",
+      dangerBg: "#FDEEEE",
+      neutral: "#4A4741",
+      neutralBg: "#ECE9E3",
       violet: "#5B3FA6",
       violetBg: "#EFEAF9",
       teal: "#0E6B6B",
       tealBg: "#E3F3F3",
       slate: "#F3F4F6",
       slateBg: "#4B5563",
-      disabledBg: "#E7ECF2",
-      disabledText: "#66788D",
-      link: "#0E6FAE",
-      accent: "#D9A441",
+      disabledBg: "#ECE9E3",
+      disabledText: "#77736B",
+      link: "#2B4C7E",
+      accent: "#C8922A",
       onAccent: "#3E2C08",
-      accentBg: "#FFF3D6",
-      mark: "#7EB6F0",
-      markEmpty: "#E4EEF8",
-      wash: "#E7F1FB",
+      accentBg: "#FBF1DC",
+      mark: "#8AA3C7",
+      markEmpty: "#ECE9E3",
+      wash: "#EEF2F8",
       tick: "transparent",
-      avatar: "#1765C1",
+      avatar: "#2B4C7E",
       onAvatar: "#FFFFFF",
-      chip: "#D6E8FB",
-      onChip: "#0E4F96",
-      chipAlt: "#F8E7C0",
-      onChipAlt: "#7A5410",
-      eyebrow: "#1765C1",
-      pillBg: "#D6E8FB",
-      pillFg: "#0E4F96",
+      chip: "#EEF2F8",
+      onChip: "#2B4C7E",
+      chipAlt: "#FBF1DC",
+      onChipAlt: "#8C6417",
+      eyebrow: "#2B4C7E",
+      pillBg: "#EEF2F8",
+      pillFg: "#2B4C7E",
       pillBorder: "transparent"
     },
     dark: {
-      canvas: "#0F1722",
-      surface: "#172230",
-      sidebar: "#131D2A",
-      header: "#0B1F3D",
-      headerHover: "#1B3960",
+      canvas: "#1A1917",
+      surface: "#2A2926",
+      sidebar: "#22211E",
+      header: "#142540",
+      headerHover: "#213C66",
       onHeader: "#FFFFFF",
-      headerMuted: "#C9D8EC",
-      primary: "#6AA5F0",
-      primaryHover: "#8AB9F4",
-      primaryPressed: "#A6CAF7",
-      onPrimary: "#0B1F3D",
-      selected: "#1E3A5F",
-      onSelected: "#CFE2FB",
-      hover: "#1C2A3B",
-      text: "#E4EBF3",
-      muted: "#A3B4C7",
-      border: "#2A3748",
-      controlBorder: "#71849A",
-      focus: "#7AAEFF",
-      success: "#80D0A0",
-      successBg: "#16301F",
-      warning: "#F2C063",
-      warningBg: "#3A2C0E",
-      danger: "#F2939B",
-      dangerBg: "#3D1A1E",
-      neutral: "#B4C2D2",
-      neutralBg: "#243142",
+      headerMuted: "#C9D4E5",
+      primary: "#8AA3C7",
+      primaryHover: "#A5BAD6",
+      primaryPressed: "#BFCEE3",
+      onPrimary: "#142540",
+      selected: "#22314A",
+      onSelected: "#CFDCEE",
+      hover: "#33312D",
+      text: "#FBFAF8",
+      muted: "#B3AEA4",
+      border: "#4A4741",
+      controlBorder: "#7D786F",
+      focus: "#E0A93B",
+      success: "#7CC49A",
+      successBg: "#1C3327",
+      warning: "#E0A93B",
+      warningBg: "#3A2F16",
+      danger: "#E8958C",
+      dangerBg: "#3A1F1C",
+      neutral: "#CFCAC0",
+      neutralBg: "#3A3834",
       violet: "#C3B1F0",
       violetBg: "#2A2144",
       teal: "#7FD3D3",
       tealBg: "#0F3333",
       slate: "#111827",
       slateBg: "#CBD5E1",
-      disabledBg: "#232E3C",
-      disabledText: "#7F8FA2",
-      link: "#8EBEFA",
-      accent: "#E2C27A",
+      disabledBg: "#33312D",
+      disabledText: "#8F8A80",
+      link: "#8AA3C7",
+      accent: "#E0A93B",
       onAccent: "#2A220C",
-      accentBg: "#3A2C0E",
-      mark: "#3D7EBE",
-      markEmpty: "#243044",
-      wash: "#1A2C40",
+      accentBg: "#3A2F16",
+      mark: "#3A5F95",
+      markEmpty: "#33312D",
+      wash: "#22314A",
       tick: "transparent",
-      avatar: "#1765C1",
+      avatar: "#3A5F95",
       onAvatar: "#FFFFFF",
-      chip: "#1E3A5F",
-      onChip: "#CFE2FB",
-      chipAlt: "#3A2C0E",
-      onChipAlt: "#F2C063",
-      eyebrow: "#8EBEFA",
-      pillBg: "#1E3A5F",
-      pillFg: "#CFE2FB",
+      chip: "#22314A",
+      onChip: "#CFDCEE",
+      chipAlt: "#3A2F16",
+      onChipAlt: "#E0A93B",
+      eyebrow: "#8AA3C7",
+      pillBg: "#22314A",
+      pillFg: "#CFDCEE",
       pillBorder: "transparent"
     }
   },
@@ -392,11 +394,15 @@ export const b1Layout = {
 
 const kebab = (s: string) => s.replace(/[A-Z]/g, (c) => "-" + c.toLowerCase());
 
-const cssVars = (t: B1Tokens, shape: ThemeShape) => {
+export const FONT_SANS = "Inter, \"Segoe UI\", system-ui, sans-serif";
+export const FONT_SERIF = "\"Source Serif 4\", Georgia, serif";
+const FONT_ROBOTO = "\"Roboto\", \"Helvetica\", \"Arial\", sans-serif";
+
+const cssVars = (t: B1Tokens, shape: ThemeShape, font: string) => {
   const vars: Record<string, string> = {};
   Object.entries(t).forEach(([k, v]) => { vars["--b1-" + kebab(k)] = v; });
   Object.assign(vars, {
-    "--b1-font": "\"Roboto\", \"Helvetica\", \"Arial\", sans-serif",
+    "--b1-font": font,
     "--b1-radius-control": shape.control,
     "--b1-radius-panel": shape.panel,
     "--b1-radius-avatar": shape.avatar,
@@ -456,7 +462,7 @@ const getBaseThemeOptions = (mode: PaletteMode, themeId: ThemeId, brand: string)
   // Panels are bordered, not shadowed (Classic keeps the old soft card shadow); floating layers (menus, popovers, dialogs: elevation >= 8) cast a bigger one.
   const cardShadow = classic ? (mode === "light" ? "0 2px 8px rgba(0, 0, 0, 0.1)" : "0 2px 8px rgba(0, 0, 0, 0.4)") : "none";
   const shadows = Array.from({ length: 25 }, (_, i) => (i === 0 ? "none" : i < 8 ? cardShadow : i >= 16 ? dialogShadow : popoverShadow)) as Shadows;
-  const primaryLight = { soft: mode === "light" ? "#4A8BD6" : "#9CC4F6", classic: mode === "light" ? "#3578CC" : "#9CC4F6", custom: mix(t.primary, "#FFFFFF", 0.3) }[themeId];
+  const primaryLight = { soft: mode === "light" ? "#EEF2F8" : "#22314A", classic: mode === "light" ? "#3578CC" : "#9CC4F6", custom: mix(t.primary, "#FFFFFF", 0.3) }[themeId];
   return {
     palette: {
       mode,
@@ -475,7 +481,7 @@ const getBaseThemeOptions = (mode: PaletteMode, themeId: ThemeId, brand: string)
     shape: { borderRadius: shape.radius },
     shadows,
     typography: {
-      fontFamily: "\"Roboto\", \"Helvetica\", \"Arial\", sans-serif",
+      fontFamily: FONT_ROBOTO,
       h1: classic ? { fontSize: "1.5rem", lineHeight: "32px", fontWeight: 650 } : { fontSize: "1.875rem", lineHeight: "36px", fontWeight: 650, letterSpacing: "-0.02em" },
       h2: classic ? { fontSize: "1.25rem", lineHeight: "28px", fontWeight: 500 } : { fontSize: "1.375rem", lineHeight: "29px", fontWeight: 650 },
       h3: classic ? { fontSize: "1.25rem", lineHeight: "28px", fontWeight: 400 } : { fontSize: "1.125rem", lineHeight: "25px", fontWeight: 600 },
@@ -493,7 +499,7 @@ const getBaseThemeOptions = (mode: PaletteMode, themeId: ThemeId, brand: string)
     components: {
       MuiCssBaseline: {
         styleOverrides: {
-          ":root:root, body.dark-theme.dark-theme": cssVars(t, shape),
+          ":root:root, body.dark-theme.dark-theme": cssVars(t, shape, classic ? FONT_ROBOTO : FONT_SANS),
           body: { backgroundColor: t.canvas, color: t.text },
           ":root :is(a, button, [tabindex]):focus-visible": { outline: `3px solid ${t.focus}`, outlineOffset: 3 },
           "#site-header :focus-visible": { outlineColor: "#FFFFFF !important" },
@@ -609,7 +615,138 @@ const getBaseThemeOptions = (mode: PaletteMode, themeId: ThemeId, brand: string)
   };
 };
 
-export const createAppTheme = (mode: PaletteMode, themeId: ThemeId = "soft", brand: string = DEFAULT_BRAND) => createTheme(getBaseThemeOptions(mode, themeId, brand));
+// Flock & Fund's one look for every staff screen (Default and Custom; Classic keeps B1's old look). Built from the
+// Figma theme mapping note (file S23WgzTc4HP8IZ5PVdm2vx, node 127:1315): Inter everywhere, Source Serif 4 only for the
+// page title (h1), 40px buttons without capitals, labels above the input box, bordered cards without shadows.
+// Merged over the base options, so stock screens keep their fields and layout; only the look changes.
+// theme.spacing stays 8px: the mapping's 4px step would halve every gap on B1's own screens.
+const isPlain = (v: unknown): v is Record<string, unknown> => !!v && typeof v === "object" && !Array.isArray(v);
+const mergeOptions = (a: unknown, b: unknown): unknown => {
+  if (!isPlain(a) || !isPlain(b)) return b === undefined ? a : b;
+  const out: Record<string, unknown> = { ...a };
+  Object.entries(b).forEach(([k, v]) => { out[k] = mergeOptions(a[k], v); });
+  return out;
+};
+
+const flockOptions = (t: B1Tokens, popoverShadow: string): ThemeOptions => {
+  const label = { fontSize: "0.8125rem", lineHeight: "18px", fontWeight: 500, color: t.muted };
+  return {
+    typography: {
+      fontFamily: FONT_SANS,
+      h1: { fontFamily: FONT_SERIF, fontSize: "1.75rem", lineHeight: "36px", fontWeight: 600, letterSpacing: 0 },
+      h2: { fontSize: "1.25rem", lineHeight: "28px", fontWeight: 600, letterSpacing: 0 },
+      h3: { fontSize: "1.25rem", lineHeight: "28px", fontWeight: 600 },
+      h4: { fontSize: "1rem", lineHeight: "24px", fontWeight: 600 },
+      h5: { fontSize: "1rem", lineHeight: "24px", fontWeight: 600 },
+      h6: { fontSize: "1rem", lineHeight: "24px", fontWeight: 600 },
+      subtitle1: { fontSize: "1rem", lineHeight: "24px", fontWeight: 600 },
+      subtitle2: { fontSize: "0.875rem", lineHeight: "20px", fontWeight: 600 },
+      body1: { fontSize: "0.9375rem", lineHeight: "22px" },
+      body2: { fontSize: "0.8125rem", lineHeight: "18px", fontWeight: 500 },
+      caption: { fontSize: "0.8125rem", lineHeight: "18px", fontWeight: 500 },
+      overline: { fontSize: "0.75rem", lineHeight: "16px", fontWeight: 600, letterSpacing: "0.06em", textTransform: "uppercase" },
+      button: { fontSize: "0.9375rem", lineHeight: "22px", fontWeight: 600, textTransform: "none" }
+    },
+    components: {
+      MuiCssBaseline: {
+        styleOverrides: {
+          ":root :is(a, button, [tabindex]):focus-visible": { outline: `3px solid ${t.focus}`, outlineOffset: 2 },
+          body: { fontFamily: FONT_SANS }
+        }
+      },
+      MuiButton: {
+        styleOverrides: {
+          root: { borderRadius: 10, minHeight: 40, padding: "8px 16px", lineHeight: "22px" },
+          sizeSmall: { minHeight: 32, padding: "4px 12px", fontSize: "0.875rem", lineHeight: "20px" },
+          sizeLarge: { minHeight: 48, padding: "12px 22px" },
+          containedPrimary: { "&:hover": { backgroundColor: t.primaryHover } },
+          outlinedPrimary: { color: t.primary, borderColor: t.controlBorder, backgroundColor: t.surface, "&:hover": { backgroundColor: t.hover, borderColor: t.primary } },
+          textPrimary: { color: t.primary }
+        }
+      },
+      MuiInputLabel: {
+        defaultProps: { shrink: true },
+        styleOverrides: {
+          // The label sits above the box, not on its border.
+          root: { "&, &.MuiInputLabel-shrink, &.MuiInputLabel-sizeSmall, &.MuiInputLabel-outlined": { position: "relative", transform: "none", maxWidth: "100%", marginBottom: 6, whiteSpace: "normal", ...label }, "&.Mui-focused": { color: t.muted } }
+        }
+      },
+      MuiFormLabel: { styleOverrides: { root: { ...label, "&.Mui-focused": { color: t.muted } } } },
+      MuiOutlinedInput: {
+        defaultProps: { notched: false },
+        styleOverrides: {
+          root: {
+            borderRadius: 10,
+            backgroundColor: t.surface,
+            "& .MuiOutlinedInput-notchedOutline": { borderColor: t.border },
+            "& .MuiOutlinedInput-notchedOutline > legend": { maxWidth: "0.01px", padding: 0 },
+            "&:hover:not(.Mui-disabled):not(.Mui-focused):not(.Mui-error) .MuiOutlinedInput-notchedOutline": { borderColor: t.controlBorder },
+            "&.Mui-focused .MuiOutlinedInput-notchedOutline": { borderColor: t.focus, borderWidth: 2 }
+          },
+          input: { padding: "9px 12px", fontSize: "0.9375rem", lineHeight: "22px", height: "22px" },
+          inputSizeSmall: { padding: "9px 12px" },
+          multiline: { padding: "9px 12px" }
+        }
+      },
+      MuiPickersOutlinedInput: {
+        styleOverrides: {
+          root: { borderRadius: 10, backgroundColor: t.surface },
+          notchedOutline: { borderColor: t.border, "& > legend": { maxWidth: "0.01px", padding: 0 } }
+        }
+      },
+      MuiLink: { defaultProps: { underline: "hover" }, styleOverrides: { root: { color: t.link, fontWeight: 600 } } },
+      MuiCard: { styleOverrides: { root: { borderRadius: 16, border: `1px solid ${t.border}`, boxShadow: "none" } } },
+      MuiPaper: { styleOverrides: { elevation1: { border: `1px solid ${t.border}`, "&.MuiPaper-rounded": { borderRadius: 16 } } } },
+      MuiMenu: { styleOverrides: { paper: { borderRadius: 10, border: `1px solid ${t.border}`, boxShadow: popoverShadow } } },
+      MuiPopover: { styleOverrides: { paper: { borderRadius: 10 } } },
+      MuiDialog: { styleOverrides: { paper: { borderRadius: 16 } } },
+      MuiDialogTitle: { styleOverrides: { root: { fontSize: "1.25rem", lineHeight: "28px", fontWeight: 600 } } },
+      MuiChip: {
+        styleOverrides: {
+          root: { borderRadius: 999, fontWeight: 500 },
+          outlined: { "&.MuiChip-colorDefault": { backgroundColor: t.surface, borderColor: t.border, color: t.text } },
+          filledPrimary: { backgroundColor: t.selected, color: t.primary, boxShadow: `inset 0 0 0 1px ${t.primary}` },
+          outlinedPrimary: { backgroundColor: t.selected, color: t.primary, borderColor: t.primary }
+        }
+      },
+      MuiToggleButtonGroup: {
+        styleOverrides: {
+          root: { backgroundColor: t.hover, border: `1px solid ${t.border}`, borderRadius: 10, padding: 3, gap: 2 },
+          grouped: { border: 0, borderRadius: "8px !important", margin: 0 }
+        }
+      },
+      MuiToggleButton: {
+        styleOverrides: {
+          root: {
+            textTransform: "none",
+            fontWeight: 600,
+            color: t.muted,
+            border: 0,
+            padding: "6px 14px",
+            "&.Mui-selected, &.Mui-selected:hover": { backgroundColor: t.surface, color: t.text, boxShadow: "0 1px 2px rgba(26, 25, 23, 0.12)" }
+          }
+        }
+      },
+      MuiCheckbox: { styleOverrides: { root: { color: t.controlBorder, "&.Mui-checked, &.MuiCheckbox-indeterminate": { color: t.primary } } } },
+      MuiRadio: { styleOverrides: { root: { color: t.controlBorder, "&.Mui-checked": { color: t.primary } } } },
+      MuiAppBar: { defaultProps: { elevation: 0 }, styleOverrides: { root: { backgroundColor: t.surface, color: t.text, borderBottom: `1px solid ${t.border}` } } },
+      MuiTableCell: {
+        styleOverrides: {
+          head: { fontSize: "0.75rem", lineHeight: "16px", fontWeight: 600, letterSpacing: "0.06em", textTransform: "uppercase", color: t.muted },
+          body: { fontSize: "0.9375rem", lineHeight: "22px" }
+        }
+      }
+    }
+  };
+};
+
+export const createAppTheme = (mode: PaletteMode, themeId: ThemeId = "soft", brand: string = DEFAULT_BRAND) => {
+  const base = getBaseThemeOptions(mode, themeId, brand);
+  if (themeId === "classic") return createTheme(base);
+  const t: B1Tokens = themeId === "custom" ? customTokens(brand, mode) : b1Tokens.soft[mode];
+  // Merged as options (not as createTheme extra args) so the Inter font family reaches every typography variant.
+  return createTheme(mergeOptions(base, flockOptions(t, `0 8px 24px ${themeShape[themeId].shadow}`)) as ThemeOptions);
+};
 
 export class Themes {
   static BaseTheme = createAppTheme("light", "soft");

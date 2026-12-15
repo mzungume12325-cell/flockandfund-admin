@@ -59,6 +59,8 @@ export const Login: React.FC = () => {
     <div className="split-login-page" style={{ display: "flex", minHeight: "100vh" }}>
       {/* Flock & Fund: churches join through the pilot list for now, so the "Register" line under the form is hidden. */}
       <style>{"#login-links > div:last-child { display: none; }"}</style>
+      {/* Flock & Fund look: the sign-in form (apphelper) paints its button and links bright blue; use the theme navy and gold focus. */}
+      <style>{".split-login-page button[type=submit] { background: var(--b1-primary) !important; color: var(--b1-on-primary) !important; border-radius: 10px !important; } .split-login-page button[type=submit]:hover { background: var(--b1-primary-hover) !important; } .split-login-page #login-links button, .split-login-page #login-links a, .split-login-page #email-code-link { color: var(--b1-link) !important; font-weight: 600; } .split-login-page .Mui-focused .MuiOutlinedInput-notchedOutline { border-color: var(--b1-focus) !important; }"}</style>
       <LoginHeroPanel />
       <div style={{ flex: 1, display: "flex", flexDirection: "column", backgroundColor: "var(--b1-surface)" }}>
         {process.env.REACT_APP_STAGE === "demo" && (

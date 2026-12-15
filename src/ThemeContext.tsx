@@ -13,7 +13,8 @@ interface ThemeContextType {
 }
 
 const THEME_STORAGE_KEY = "b1admin-theme-mode";
-const THEME_ID_KEY = "b1admin-theme";
+// Flock & Fund (2026-12-14): a new key, so everyone starts on the one Flock & Fund look; Classic stays a choice in the user menu.
+const THEME_ID_KEY = "ff-theme";
 
 const ThemeContext = createContext<ThemeContextType | undefined>(undefined);
 
@@ -30,8 +31,6 @@ const getInitialTheme = (): ThemeId => {
   try {
     const stored = localStorage.getItem(THEME_ID_KEY) as ThemeId | null;
     if (stored && themeIds.includes(stored)) return stored;
-    // The light/dark key has been written on every load since Jan 2026, so its presence marks a returning user who stays on Classic.
-    if (localStorage.getItem(THEME_STORAGE_KEY)) return "classic";
   } catch { /* storage unavailable */ }
   return "soft";
 };
