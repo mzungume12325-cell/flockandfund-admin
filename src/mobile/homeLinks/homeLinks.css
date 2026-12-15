@@ -1,0 +1,58 @@
+/* Home links (staff). Figma: page "Home links (staff)" 134:2, editor 135:6, Add a link 135:622, row component 134:3. */
+.hl-list { list-style: none; margin: 0; padding: 0; }
+.hl-row { display: grid; grid-template-columns: 32px 40px minmax(0, 1fr) auto; gap: 12px; align-items: center; padding: 10px 0; border-bottom: 1px solid var(--fhg-border-default); }
+.hl-row:last-child { border-bottom: 0; }
+.hl-order { display: flex; flex-direction: column; }
+.hl-order button, .hl-icon-btn { display: inline-flex; align-items: center; justify-content: center; width: 32px; height: 22px; padding: 0; border: 0; border-radius: 6px; background: none; color: var(--fhg-text-secondary); cursor: pointer; }
+.hl-icon-btn { width: 40px; height: 40px; border-radius: 999px; }
+.hl-order button:hover:not(:disabled), .hl-icon-btn:hover { background: var(--fhg-bg-subtle); color: var(--fhg-text-primary); }
+.hl-order button:disabled { opacity: .35; cursor: default; }
+.hl-order button:focus-visible, .hl-icon-btn:focus-visible, .hl-switch:focus-visible { outline: 3px solid var(--fhg-border-focus); outline-offset: 1px; }
+.hl-chip { width: 40px; height: 40px; border-radius: 999px; background: var(--fhg-bg-brand-subtle); color: var(--fhg-text-brand); display: flex; align-items: center; justify-content: center; }
+.hl-chip .material-icons, .hl-chip .MuiIcon-root { font-size: 20px; }
+.hl-what { min-width: 0; display: grid; gap: 2px; }
+.hl-name { font: 600 15px/1.35 var(--fhg-sans); color: var(--fhg-text-primary); border: 1px solid transparent; border-radius: 8px; padding: 3px 6px; margin-left: -7px; background: transparent; width: 100%; max-width: 360px; }
+.hl-name:hover { border-color: var(--fhg-border-default); }
+.hl-name:focus { outline: 3px solid var(--fhg-border-focus); border-color: var(--fhg-border-brand); background: var(--fhg-bg-surface); }
+.hl-kind { font-size: 13px; color: var(--fhg-text-secondary); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.hl-end { display: flex; align-items: center; gap: 10px; }
+.hl-switch { position: relative; width: 44px; height: 26px; border-radius: 999px; border: 0; padding: 0; background: var(--fhg-bg-muted); cursor: pointer; flex: none; transition: background 140ms ease; }
+.hl-switch::after { content: ""; position: absolute; top: 3px; left: 3px; width: 20px; height: 20px; border-radius: 50%; background: #fff; box-shadow: 0 1px 2px rgba(0, 0, 0, .25); transition: transform 140ms ease; }
+.hl-switch[aria-checked="true"] { background: var(--fhg-bg-brand); }
+.hl-switch[aria-checked="true"]::after { transform: translateX(18px); }
+.hl-switch:disabled { opacity: .5; cursor: default; }
+.hl-savebar { position: sticky; bottom: 16px; z-index: 2; display: flex; align-items: center; gap: 12px; flex-wrap: wrap; }
+.hl-savebar > strong { flex: 1; }
+.hl-preview-wrap { position: sticky; top: 16px; display: grid; gap: 12px; }
+
+/* The phone: a small drawing of the member app's Home (B1App DashboardPage). */
+.hl-phone { width: 340px; max-width: 100%; margin: 0 auto; border: 1px solid var(--fhg-border-default); border-radius: 32px; overflow: hidden; background: #FAF8F5; color: #1A1917; box-shadow: 0 8px 28px rgba(26, 25, 23, .10); font-family: var(--fhg-sans); }
+.hl-phone-body { padding: 14px 14px 18px; display: grid; gap: 12px; min-height: 420px; align-content: start; }
+.hl-phone-head { display: flex; align-items: center; gap: 10px; }
+.hl-phone-logo { width: 36px; height: 36px; border-radius: 50%; background: #E8EDF5; color: #24406E; font: 700 13px/36px var(--fhg-sans); text-align: center; flex: none; }
+.hl-phone-head small { display: block; font-size: 11px; color: #5F5B53; }
+.hl-phone-head b { font: 600 18px/1.2 "Source Serif 4", Georgia, serif; }
+.hl-phone-shortcuts { display: grid; gap: 6px; }
+.hl-phone-shortcut { display: flex; flex-direction: column; align-items: center; gap: 4px; min-height: 70px; justify-content: center; background: #fff; border: 1px solid #E6E1D9; border-radius: 14px; font-size: 11.5px; font-weight: 500; padding: 6px 3px; min-width: 0; }
+.hl-phone-shortcut span:last-child { max-width: 100%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.hl-phone-dot { width: 32px; height: 32px; border-radius: 50%; background: #EEF1F6; color: #24406E; display: flex; align-items: center; justify-content: center; }
+.hl-phone-dot .material-icons, .hl-phone-dot .MuiIcon-root { font-size: 18px; }
+.hl-phone-give { display: flex; align-items: center; justify-content: space-between; gap: 8px; background: #FBF0DD; border-radius: 14px; padding: 10px 12px; font-size: 12.5px; font-weight: 600; }
+.hl-phone-give span:last-child { background: #24406E; color: #fff; border-radius: 999px; padding: 6px 12px; font-size: 12px; }
+.hl-phone-section { font-size: 13px; font-weight: 600; margin-top: 2px; }
+.hl-phone-list { background: #fff; border: 1px solid #E6E1D9; border-radius: 14px; overflow: hidden; }
+.hl-phone-row { display: flex; align-items: center; gap: 10px; padding: 9px 10px; border-bottom: 1px solid #EFEBE4; font-size: 13px; font-weight: 500; }
+.hl-phone-row:last-child { border-bottom: 0; }
+.hl-phone-row .hl-phone-dot { width: 26px; height: 26px; border-radius: 8px; }
+.hl-phone-row .hl-phone-dot .material-icons, .hl-phone-row .hl-phone-dot .MuiIcon-root { font-size: 16px; }
+.hl-phone-row > span:nth-child(2) { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.hl-phone-tiles { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; }
+.hl-phone-tile { height: 70px; border-radius: 10px; background: #24406E center / cover no-repeat; display: flex; align-items: flex-end; padding: 6px 8px; color: #fff; font-size: 12px; font-weight: 700; }
+.hl-phone-empty { font-size: 12.5px; color: #5F5B53; }
+.hl-phone-bar { display: grid; grid-template-columns: repeat(5, 1fr); border-top: 1px solid #E6E1D9; background: #fff; padding: 8px 4px 12px; }
+.hl-phone-tab { display: flex; flex-direction: column; align-items: center; gap: 2px; font-size: 9.5px; font-weight: 600; text-transform: uppercase; color: #5F5B53; min-width: 0; }
+.hl-phone-tab span:last-child { max-width: 100%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.hl-phone-tab.on { color: #24406E; }
+.hl-phone-tab .material-icons, .hl-phone-tab .MuiIcon-root { font-size: 20px; }
+.hl-dialog { display: grid; gap: 16px; }
+.hl-phone-folder { color: #5F5B53; font-size: 12px; }

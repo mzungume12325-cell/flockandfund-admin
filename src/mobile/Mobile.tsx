@@ -7,10 +7,12 @@ import { AppThemePage } from "./AppThemePage";
 import { B1MobilePage } from "./B1MobilePage";
 import { CheckInPage } from "./CheckInPage";
 import { PushNotificationsPage } from "./PushNotificationsPage";
+import { HomeLinksPage } from "./homeLinks/HomeLinksPage";
 
 export const Mobile: React.FC = () => (
   <Routes>
     <Route path="/navigation" element={<MobileAppSettingsPage />} />
+    <Route path="/home-links" element={<HomeLinksPage />} />
     <Route path="/theme" element={<AppThemePage />} />
     <Route path="/b1-mobile" element={<B1MobilePage />} />
     <Route path="/notifications" element={<PushNotificationsPage />} />

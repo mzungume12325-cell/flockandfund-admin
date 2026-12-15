@@ -79,6 +79,8 @@ export class SecondaryMenuHelper {
     const menuItems: MenuItem[] = [];
     let label: string = Locale.label("common.mobile");
     if (UserHelper.checkAccess(Permissions.contentApi.content.edit)) menuItems.push({ url: "/mobile/navigation", label: Locale.label("common.navigation"), icon: "menu" });
+    // Flock & Fund: the Home links editor needs the links (content) and the church setting that keeps the shortcuts.
+    if (UserHelper.checkAccess(Permissions.contentApi.content.edit) && UserHelper.checkAccess(Permissions.membershipApi.settings.edit)) menuItems.push({ url: "/mobile/home-links", label: Locale.label("mobile.homeLinks.title", "Home links"), icon: "home" });
     if (UserHelper.checkAccess(Permissions.membershipApi.settings.edit)) {
       menuItems.push({ url: "/mobile/theme", label: Locale.label("common.appTheme"), icon: "palette" });
       menuItems.push({ url: "/mobile/b1-mobile", label: Locale.label("common.b1Mobile"), icon: "phone_android" });
@@ -93,6 +95,7 @@ export class SecondaryMenuHelper {
     else if (path.startsWith("/mobile/b1-mobile")) label = Locale.label("common.b1Mobile");
     else if (path.startsWith("/mobile/checkin/labels")) label = Locale.label("common.labels");
     else if (path.startsWith("/mobile/checkin")) label = Locale.label("common.b1CheckIn");
+    else if (path.startsWith("/mobile/home-links")) label = Locale.label("mobile.homeLinks.title", "Home links");
     else if (path.startsWith("/mobile/notifications")) label = Locale.label("mobile.pushNotifications.title", "Push Notifications");
     else if (path.startsWith("/mobile")) label = Locale.label("common.navigation");
 
