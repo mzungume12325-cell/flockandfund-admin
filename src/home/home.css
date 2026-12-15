@@ -1,0 +1,86 @@
+/* Flock & Fund staff Home (Figma 125:801, 125:1074, 126:1233, 126:1105). Colours from the theme's --b1-… variables. */
+.ffh { max-width: 1480px; margin: 0 auto; padding: 32px; color: var(--b1-text); font-family: var(--b1-font); }
+.ffh-top { margin-bottom: 24px; }
+.ffh-sub { margin: 4px 0 0; color: var(--b1-muted); font-size: 15px; line-height: 22px; }
+.ffh-actions { display: flex; flex-wrap: wrap; gap: 12px; margin-bottom: 24px; }
+.ffh-cols { display: grid; grid-template-columns: minmax(0, 1fr) 340px; gap: 24px; align-items: start; }
+.ffh-stack { display: grid; grid-template-columns: minmax(0, 1fr); gap: 24px; min-width: 0; }
+@media (max-width: 1180px) { .ffh-cols { grid-template-columns: minmax(0, 1fr); } }
+
+.ffh-card { background: var(--b1-surface); border: 1px solid var(--b1-border); border-radius: 16px; padding: 24px; min-width: 0; }
+.ffh-h2 { font-size: 17px; line-height: 24px; font-weight: 600; margin: 0 0 12px; display: flex; align-items: center; gap: 10px; }
+.ffh-head { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; }
+.ffh-count { min-width: 24px; height: 24px; padding: 0 7px; border-radius: 999px; background: var(--b1-accent-bg); color: var(--b1-on-chip-alt); font-size: 13px; font-weight: 600; display: inline-flex; align-items: center; justify-content: center; }
+.ffh-muted { color: var(--b1-muted); }
+.ffh-small { font-size: 13px; line-height: 18px; }
+.ffh-strong { font-weight: 600; margin-bottom: 8px; }
+.ffh-label { font-size: 12px; line-height: 16px; font-weight: 600; letter-spacing: .06em; text-transform: uppercase; color: var(--b1-muted); margin: 16px 0 8px; }
+.ffh-sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
+.ffh-ok { display: flex; gap: 8px; align-items: center; padding: 14px 16px; border-radius: 10px; background: var(--b1-success-bg); color: var(--b1-success); font-weight: 600; }
+
+/* needs you */
+.ffh-needs { list-style: none; margin: 0; padding: 0; }
+.ffh-need { display: grid; grid-template-columns: 36px minmax(0, 1fr) auto; gap: 12px; align-items: center; padding: 14px 0; border-bottom: 1px solid var(--b1-border); }
+.ffh-need:last-child { border-bottom: 0; padding-bottom: 0; }
+.ffh-need-icon { width: 36px; height: 36px; border-radius: 50%; background: var(--b1-selected); color: var(--b1-on-selected); display: inline-flex; align-items: center; justify-content: center; }
+.ffh-need-icon.danger { background: var(--b1-danger-bg); color: var(--b1-danger); }
+.ffh-need-text { min-width: 0; display: flex; flex-direction: column; }
+.ffh-need-text strong { font-weight: 600; }
+.ffh-need-text span { color: var(--b1-muted); font-size: 13px; line-height: 18px; overflow-wrap: anywhere; }
+.ffh-arrow { display: inline-flex; align-items: center; gap: 2px; color: var(--b1-link); font-weight: 600; text-decoration: none; white-space: nowrap; }
+.ffh-arrow:hover { text-decoration: underline; }
+@media (max-width: 340px) { .ffh-need { grid-template-columns: 36px minmax(0, 1fr); } .ffh-need .ffh-arrow { grid-column: 2; } }
+.ffh-more { display: inline-flex; align-items: center; gap: 2px; margin-top: 12px; padding: 4px 0; border: 0; background: none; color: var(--b1-link); font: inherit; font-weight: 600; cursor: pointer; }
+.ffh-more:hover { text-decoration: underline; }
+
+/* the books */
+.ffh-kv { margin: 0 0 16px; }
+.ffh-kv > div { display: flex; justify-content: space-between; gap: 16px; padding: 8px 0; }
+.ffh-kv dt { color: var(--b1-muted); }
+.ffh-kv dd { margin: 0; font-weight: 600; font-variant-numeric: tabular-nums; text-align: right; }
+
+/* this Sunday */
+.ffh-order { list-style: none; margin: 0; padding: 0; }
+.ffh-order li { display: flex; gap: 16px; padding: 4px 0; }
+.ffh-order .t { min-width: 44px; white-space: nowrap; color: var(--b1-muted); font-variant-numeric: tabular-nums; }
+.ffh-progress.MuiLinearProgress-root { height: 6px; border-radius: 999px; background: var(--b1-neutral-bg); margin: 4px 0 8px; }
+.ffh-progress .MuiLinearProgress-bar { border-radius: 999px; background: var(--b1-primary); }
+.ffh-progress.ok .MuiLinearProgress-bar { background: var(--b1-success); }
+.ffh-links { display: flex; flex-wrap: wrap; gap: 8px 20px; margin-top: 16px; }
+.ffh-empty { display: flex; flex-direction: column; align-items: center; gap: 6px; padding: 20px; margin-bottom: 16px; border-radius: 10px; background: var(--b1-hover); color: var(--b1-muted); }
+
+/* set-up steps */
+.ffh-steps { list-style: none; margin: 8px 0 16px; padding: 0; display: grid; gap: 16px; }
+.ffh-step { display: grid; grid-template-columns: 32px minmax(0, 1fr) auto; gap: 16px; align-items: center; padding: 16px; border: 1px solid var(--b1-border); border-radius: 10px; }
+.ffh-step.done { background: var(--b1-hover); border-color: transparent; }
+.ffh-step-mark { width: 32px; height: 32px; border-radius: 50%; border: 1.5px solid var(--b1-control-border); display: inline-flex; align-items: center; justify-content: center; font-weight: 600; color: var(--b1-muted); }
+.ffh-step.done .ffh-step-mark { border: 0; background: var(--b1-success-bg); color: var(--b1-success); }
+.ffh-step-text { display: flex; flex-direction: column; min-width: 0; }
+.ffh-step-text strong { font-weight: 600; }
+.ffh-step.done .ffh-step-text strong { color: var(--b1-muted); }
+.ffh-step-text span { color: var(--b1-muted); font-size: 13px; line-height: 18px; }
+@media (max-width: 560px) { .ffh-step { grid-template-columns: 32px minmax(0, 1fr); } .ffh-step .MuiButton-root { grid-column: 2; justify-self: start; } }
+
+/* this week at a glance */
+.ffh-glance { margin-top: 32px; }
+.ffh-tiles { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 16px; }
+.ffh-tile { background: var(--b1-surface); border: 1px solid var(--b1-border); border-radius: 16px; padding: 20px; min-width: 0; }
+.ffh-tile .ffh-label { margin: 0 0 6px; letter-spacing: .03em; }
+.ffh-value { font-size: 22px; line-height: 30px; font-weight: 600; font-variant-numeric: tabular-nums; margin-bottom: 8px; }
+.ffh-pill { display: inline-flex; align-items: center; padding: 2px 10px 2px 6px; border-radius: 999px; background: var(--b1-neutral-bg); color: var(--b1-neutral); font-size: 13px; line-height: 20px; font-weight: 500; }
+.ffh-pill.up { background: var(--b1-success-bg); color: var(--b1-success); }
+.ffh-pill.down { background: var(--b1-danger-bg); color: var(--b1-danger); }
+
+/* phone (Figma 126:1105); last so it wins over the rules above */
+@media (max-width: 700px) {
+  .ffh { padding: 20px 16px; }
+  .ffh-top { margin-bottom: 16px; }
+  .ffh-actions { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-bottom: 16px; }
+  .ffh-actions .MuiButton-root { padding-left: 8px; padding-right: 8px; white-space: nowrap; }
+  .ffh-stack { gap: 16px; }
+  .ffh-card { padding: 16px; }
+  .ffh-glance { margin-top: 8px; }
+  .ffh-tiles { grid-template-columns: 1fr 1fr; gap: 12px; }
+  .ffh-tile { padding: 16px; }
+  .ffh-value { font-size: 20px; line-height: 28px; margin-bottom: 4px; }
+}

@@ -47,6 +47,8 @@ export interface SundayData {
   serving: ServingPerson[];
   guests: GuestChip[];
   rooms: RoomCount[];
+  /** Flock & Fund staff Home: how many places on the serving plan have said yes, and which still have to answer. */
+  staffing?: { confirmed: number; needed: number; open: number; waiting: string[] };
 }
 
 const startOfDay = (d: Date) => {
@@ -287,8 +289,18 @@ const loadSunday = async (): Promise<SundayData> => {
   const canOpenPlan = !!plan?.id && (hasPlansEditAccess() || servingOnPlan
     || (!!plan.ministryId && (await safeGet<GroupInterface[]>("/groups/my/ministry", "MembershipApi", [])).some((g) => g.id === plan.ministryId)));
 
+  const needed = (positions || []).reduce((sum, p) => sum + Math.max(1, Number(p.count) || 1), 0);
+  const stillOn = (assignments || []).filter((a) => a.status !== "Declined");
+  const positionName = (id?: string) => (ArrayHelper.getOne(positions || [], "id", id) as PositionInterface | null)?.name || "";
+  const staffing = {
+    confirmed: stillOn.filter((a) => a.status === "Accepted").length,
+    needed,
+    open: Math.max(0, needed - stillOn.length),
+    waiting: Array.from(new Set(stillOn.filter((a) => a.status !== "Accepted").map((a) => positionName(a.positionId)).filter(Boolean)))
+  };
+
   const focusDate = plan?.serviceDate ? startOfDay(DateHelper.toDate(plan.serviceDate)) : comingWorshipDay;
-  return { plan, canOpenPlan, planStart, focusDate, order, inRoom, live, recap, isSunday: isWorshipDay, split, serving, guests, rooms };
+  return { plan, canOpenPlan, planStart, focusDate, order, inRoom, live, recap, isSunday: isWorshipDay, split, serving, guests, rooms, staffing };
 };
 
 export const useSunday = () => {

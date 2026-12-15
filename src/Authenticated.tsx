@@ -44,6 +44,8 @@ const TaskPage = React.lazy(() => import("./serving/tasks/TaskPage").then((modul
 const WorkflowsPage = React.lazy(() => import("./serving/tasks/workflows/WorkflowsPage").then((module) => ({ default: module.WorkflowsPage })));
 const WorkflowBoardPage = React.lazy(() => import("./serving/tasks/workflows/WorkflowBoardPage").then((module) => ({ default: module.WorkflowBoardPage })));
 const WorkflowReportsPage = React.lazy(() => import("./serving/tasks/workflows/WorkflowReportsPage").then((module) => ({ default: module.WorkflowReportsPage })));
+// Flock & Fund staff Home (first screen); B1's Sunday dashboard stays at /dashboard as the "Sunday details".
+const StaffHomePage = React.lazy(() => import("./home/StaffHomePage"));
 const DashboardPage = React.lazy(() => import("./dashboard/DashboardPage").then((module) => ({ default: module.DashboardPage })));
 const AdminPage = React.lazy(() => import("./serverAdmin/AdminPage").then((module) => ({ default: module.AdminPage })));
 const ProfilePage = React.lazy(() => import("./profile/ProfilePage").then((module) => ({ default: module.ProfilePage })));
@@ -239,7 +241,7 @@ export const Authenticated: React.FC = () => {
           <Route path="/site/*" element={<Site />} />
           <Route path="/mobile/*" element={<Mobile />} />
           <Route path="/dashboard" element={<DashboardPage />} />
-          <Route path="/" element={<DashboardPage />} />
+          <Route path="/" element={<StaffHomePage />} />
           <Route path="*" element={<NotFound />} />
         </Route>
 
