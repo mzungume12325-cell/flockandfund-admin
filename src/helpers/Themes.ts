@@ -688,12 +688,15 @@ const flockOptions = (t: B1Tokens, popoverShadow: string): ThemeOptions => {
           multiline: { padding: "9px 12px" }
         }
       },
-      MuiPickersOutlinedInput: {
-        styleOverrides: {
-          root: { borderRadius: 10, backgroundColor: t.surface },
-          notchedOutline: { borderColor: t.border, "& > legend": { maxWidth: "0.01px", padding: 0 } }
+      // The date pickers draw their own outline; not in MUI's component list unless the pickers' theme types are loaded.
+      ...({
+        MuiPickersOutlinedInput: {
+          styleOverrides: {
+            root: { borderRadius: 10, backgroundColor: t.surface },
+            notchedOutline: { borderColor: t.border, "& > legend": { maxWidth: "0.01px", padding: 0 } }
+          }
         }
-      },
+      } as Record<string, unknown>),
       MuiLink: { defaultProps: { underline: "hover" }, styleOverrides: { root: { color: t.link, fontWeight: 600 } } },
       MuiCard: { styleOverrides: { root: { borderRadius: 16, border: `1px solid ${t.border}`, boxShadow: "none" } } },
       MuiPaper: { styleOverrides: { elevation1: { border: `1px solid ${t.border}`, "&.MuiPaper-rounded": { borderRadius: 16 } } } },
