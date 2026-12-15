@@ -30,6 +30,7 @@ const DonationsPage = React.lazy(() => import("./donations/DonationsPage").then(
 const DonationBatchPage = React.lazy(() => import("./donations/DonationBatchPage").then((module) => ({ default: module.DonationBatchPage })));
 const AccountingApp = React.lazy(() => import("./accounting/AccountingApp"));
 const TextingNumberPage = React.lazy(() => import("./texting/TextingNumberPage"));
+const ReportedMessagesPage = React.lazy(() => import("./moderation/ReportedMessagesPage"));
 const OnlineGivingPage = React.lazy(() => import("./onlineGiving/OnlineGivingPage"));
 const ChurchTracImportPage = React.lazy(() => import("./churchtracImport/ChurchTracImportPage"));
 const FundPage = React.lazy(() => import("./donations/FundPage").then((module) => ({ default: module.FundPage })));
@@ -190,6 +191,7 @@ export const Authenticated: React.FC = () => {
           <Route path="/attendance" element={<AttendancePage />} />
           <Route path="/accounting/*" element={<AccountingApp />} />
           <Route path="/texting-number" element={<TextingNumberPage />} />
+          <Route path="/reported-messages" element={<ReportedMessagesPage />} />
           <Route path="/online-giving" element={<OnlineGivingPage />} />
           <Route path="/churchtrac-import" element={<ChurchTracImportPage />} />
           <Route path="/donations/funds/:id" element={<FundPage />} />

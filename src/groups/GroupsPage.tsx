@@ -12,6 +12,7 @@ import { useConfirmDelete, useSortableData } from "../hooks";
 import { canSeeConfidentialGroups, getPublicGroupsUrl } from "../helpers";
 import { useCampuses } from "../hooks/useCampuses";
 import { ShareLinkDialog } from "../components/ShareLinkDialog";
+import { useOpenReportCount } from "../moderation/ReportedMessagesPage";
 import { CustomCell, ROW_ACTIONS_COLUMN, TableColumnsButton, toSortableColumns, useTableCustomization } from "../customizations";
 
 const EXPORT_LABEL_KEYS = [
@@ -123,6 +124,8 @@ const GroupsPage = () => {
     enabled: canApproveRequests
   });
   const pendingCount = pendingRequests?.length || 0;
+  // Flock & Fund: reported chat messages (App Review guideline 1.2); null for staff who can't review them.
+  const openReports = useOpenReportCount();
 
   const exportData = groups.map((g) => {
     const { labelArray, ...rest } = g;
@@ -309,6 +312,11 @@ const GroupsPage = () => {
             {pendingCount === 1
               ? Locale.label("groups.groupsPage.pendingRequestSingular").replace("{count}", pendingCount.toString())
               : Locale.label("groups.groupsPage.pendingRequests").replace("{count}", pendingCount.toString())}
+          </HeaderTextButton>
+        )}
+        {openReports !== null && (
+          <HeaderTextButton component={RouterLink} to="/reported-messages" data-testid="reported-messages-link">
+            {openReports > 0 ? `Reported messages (${openReports})` : "Reported messages"}
           </HeaderTextButton>
         )}
         <HeaderTextButton startIcon={<ShareIcon />} onClick={() => setSharing(true)} data-testid="share-groups-page-button">{Locale.label("groups.groupsPage.share")}</HeaderTextButton>
