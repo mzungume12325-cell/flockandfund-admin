@@ -2,8 +2,8 @@
 
 Our addition to B1Admin (the rest of this app is stock B1 Church, MIT). Everything lives in
 this folder and under the `/accounting` address; the only edits outside it are one route in
-`src/Authenticated.tsx`, one menu item in `src/components/Header.tsx` and two font links in
-`index.html`.
+`src/Authenticated.tsx`, the Accounting area of the side menu in `src/components/shell/navAreas.tsx`
+(its sub-items are the section menu: Overview, Deposits, … Budget) and two font links in `index.html`.
 
 | Screen | File | Figma (file S23WgzTc4HP8IZ5PVdm2vx, page Treasurer) |
 | --- | --- | --- |

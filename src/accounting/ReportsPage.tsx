@@ -65,7 +65,7 @@ export const ReportsPage: React.FC = () => {
 
   return (
     <>
-      <PageTop title="Reports" back={{ to: "/accounting", label: "Home" }} sub="What came in, what went out and what each fund holds. Pick a month or the year so far." />
+      <PageTop title="Reports" back={{ to: "/accounting", label: "Overview" }} sub="What came in, what went out and what each fund holds. Pick a month or the year so far." />
       <div className="fhg-body">
         <div className="fhg-actions" style={{ alignItems: "flex-end", marginBottom: 24 }}>
           <Field label="Period">

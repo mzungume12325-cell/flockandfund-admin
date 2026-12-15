@@ -75,7 +75,7 @@ export const ClosePage: React.FC = () => {
     <>
       <PageTop
         title={review ? `Close ${month}` : "Close the month"}
-        back={{ to: "/accounting", label: "Home" }}
+        back={{ to: "/accounting", label: "Overview" }}
         sub="Closing locks the month: nothing dated in it can be added or changed afterwards. Board reports for a closed month always show the same numbers."
       />
       <div className="fhg-body">

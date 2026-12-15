@@ -108,7 +108,7 @@ export const BankPage: React.FC = () => {
 
   return (
     <>
-      <PageTop title="Match bank lines" back={{ to: "/accounting", label: "Home" }} sub={bank ? `${bank.name}${bank.last4 ? ` ••${bank.last4}` : ""} · ${needs}` : "No bank account yet"}>
+      <PageTop title="Match bank lines" back={{ to: "/accounting", label: "Overview" }} sub={bank ? `${bank.name}${bank.last4 ? ` ••${bank.last4}` : ""} · ${needs}` : "No bank account yet"}>
         {chart.bankAccounts.length > 1 && (
           <select className="fhg-input" style={{ width: "auto" }} aria-label="Bank account" value={bankId} onChange={(e) => setBankId(e.target.value)}>
             {chart.bankAccounts.map((b) => <option key={b.id} value={b.id}>{b.name}</option>)}

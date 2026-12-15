@@ -1,7 +1,7 @@
 import React from "react";
 import { Box } from "@mui/material";
 import { useLocation } from "react-router-dom";
-import { Header } from "./Header";
+import { AppShell } from "./shell/AppShell";
 import { DocChatWidget } from "./docChat";
 import { BezChatWidget } from "./bezChat";
 import { SuperBeeChatWidget } from "./superBeeChat";
@@ -16,14 +16,11 @@ export const Wrapper: React.FC<Props> = (props) => {
 
   const showHeader = params.get("hideHeader") !== "true";
 
+  const page = <Box sx={{ width: "100%" }}>{props.children}</Box>;
   return (
     <>
-      {showHeader && <Header />}
-
-      <Box sx={{ width: "100%" }}>
-        {showHeader && <div id="appBarSpacer"></div>}
-        {props.children}
-      </Box>
+      {/* Flock & Fund: the side menu and top bar (shell/AppShell) replace B1's top-bar-only header. */}
+      {showHeader ? <AppShell>{page}</AppShell> : page}
       {showHeader && (
         process.env.REACT_APP_CHAT_MODE === "superbee" ? <SuperBeeChatWidget />
           : process.env.REACT_APP_CHAT_MODE === "bez" ? <BezChatWidget />

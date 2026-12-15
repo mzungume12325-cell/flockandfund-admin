@@ -68,7 +68,7 @@ export const FundsPage: React.FC = () => {
 
   return (
     <>
-      <PageTop title="Funds and accounts" back={{ to: "/accounting", label: "Home" }} sub="The funds the church keeps its money in, and the bank accounts that hold it." />
+      <PageTop title="Funds and accounts" back={{ to: "/accounting", label: "Overview" }} sub="The funds the church keeps its money in, and the bank accounts that hold it." />
       <div className="fhg-body">
         {saved && <div className="fhg-note ok" role="status" style={{ marginTop: 0 }}>✓  {saved}</div>}
         <ErrorNote error={error} />

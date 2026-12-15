@@ -1,6 +1,6 @@
 import React from "react";
 import { createPortal } from "react-dom";
-import { Link as RouterLink, useLocation, useNavigate } from "react-router-dom";
+import { useLocation, useNavigate } from "react-router-dom";
 import { useQuery } from "@tanstack/react-query";
 import { Icon } from "@mui/material";
 import { QuickSetupModal, type WizardType } from "../../dashboard/components/QuickSetupModal";
@@ -33,9 +33,11 @@ export const filterItems = (items: PaletteItem[], query: string) => {
 
 const isTypingTarget = (el: EventTarget | null) => el instanceof HTMLElement && (["INPUT", "TEXTAREA", "SELECT"].includes(el.tagName) || el.isContentEditable);
 
-const isMac = typeof navigator !== "undefined" && /Mac|iPhone|iPad/.test(navigator.platform);
+const OPEN_EVENT = "ff:open-command-palette";
+/** Opens the palette from anywhere (the search box in the staff app's top bar). */
+export const openCommandPalette = () => window.dispatchEvent(new Event(OPEN_EVENT));
 
-export const CommandPalette: React.FC<{ menu: PaletteMenuItem[]; label: string; page?: string }> = ({ menu, label, page }) => {
+export const CommandPalette: React.FC<{ menu: PaletteMenuItem[] }> = ({ menu }) => {
   const navigate = useNavigate();
   const location = useLocation();
   const [open, setOpen] = React.useState(false);
@@ -44,7 +46,6 @@ export const CommandPalette: React.FC<{ menu: PaletteMenuItem[]; label: string; 
   const [active, setActive] = React.useState(0);
   const [addPerson, setAddPerson] = React.useState(false);
   const [wizard, setWizard] = React.useState<WizardType | null>(null);
-  const [slot, setSlot] = React.useState<HTMLElement | null>(null);
   const inputRef = React.useRef<HTMLInputElement>(null);
   const resultsRef = React.useRef<HTMLDivElement>(null);
   // Mouse hover also moves `active`. Scrolling on that yanks the row out from under a click.
@@ -52,9 +53,6 @@ export const CommandPalette: React.FC<{ menu: PaletteMenuItem[]; label: string; 
 
   const catalog = useQuery<{ items: PaletteItem[] }>({ queryKey: ["/palette", "MembershipApi"], enabled: open, staleTime: 30_000 });
   const quickActions = useQuickActions(open);
-
-  // ponytail: SiteHeader (apphelper) has no slot yet, so portal into its toolbar (CSS order puts it first) and hide its primary dropdown in CSS. Replace with a prop once apphelper exposes one.
-  React.useEffect(() => { setSlot(document.getElementById("site-toolbar")); }, [location.pathname]);
 
   const items = React.useMemo(() => {
     const server = catalog.data?.items || [];
@@ -139,8 +137,10 @@ export const CommandPalette: React.FC<{ menu: PaletteMenuItem[]; label: string; 
         close();
       }
     };
+    const onOpen = () => { if (!open) openPalette(); };
     document.addEventListener("keydown", onKey);
-    return () => document.removeEventListener("keydown", onKey);
+    window.addEventListener(OPEN_EVENT, onOpen);
+    return () => { document.removeEventListener("keydown", onKey); window.removeEventListener(OPEN_EVENT, onOpen); };
   }, [open, close, openPalette]);
 
   const shown = React.useMemo(() => {
@@ -206,21 +206,6 @@ export const CommandPalette: React.FC<{ menu: PaletteMenuItem[]; label: string; 
     }
   };
 
-  const field = slot && createPortal(
-    <div className="om-nav">
-      <RouterLink to="/" className="om-logo" aria-label="Dashboard"><img src="/images/logo-icon.png" alt="" /></RouterLink>
-      <button type="button" className="om-search" onClick={openPalette} data-testid="command-palette-open" aria-label={"Search or jump, current section " + label} title={"Search or jump (" + (isMac ? "⌘" : "Ctrl") + " K)"}>
-        <Icon fontSize="small">search</Icon>
-        <span className="om-search-label">
-          <span data-testid="command-palette-section">{label}</span>
-          {page && page !== label && <><span className="om-search-sep">›</span><span className="om-search-page" data-testid="command-palette-page">{page}</span></>}
-        </span>
-        <kbd>{isMac ? "⌘" : "Ctrl"} K</kbd>
-      </button>
-    </div>,
-    slot
-  );
-
   const palette = open && createPortal(
     <div className="om-overlay" role="dialog" aria-modal="true" aria-label="Command palette" data-testid="command-palette" onMouseDown={(e) => { if (e.target === e.currentTarget) close(); }}>
       <div className="om-palette">
@@ -252,7 +237,6 @@ export const CommandPalette: React.FC<{ menu: PaletteMenuItem[]; label: string; 
 
   return (
     <>
-      {field}
       {palette}
       {addPerson && (
         <React.Suspense fallback={null}>

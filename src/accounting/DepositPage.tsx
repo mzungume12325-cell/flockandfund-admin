@@ -123,7 +123,7 @@ export const DepositPage: React.FC = () => {
 
   return (
     <>
-      <PageTop title="Record a deposit" back={{ to: "/accounting", label: "Home" }} sub="Cash and checks counted after the service. Each line goes to its fund, and the whole deposit shows up as one line at the bank." />
+      <PageTop title="Record a deposit" back={{ to: "/accounting", label: "Overview" }} sub="Cash and checks counted after the service. Each line goes to its fund, and the whole deposit shows up as one line at the bank." />
       <div className="fhg-body">
         {saved && <div className="fhg-note ok" role="status" style={{ marginTop: 0 }}>✓  {saved} <button className="fhg-link small" onClick={() => navigate("/accounting")}>Back to home</button></div>}
         <div className="fhg-cols">

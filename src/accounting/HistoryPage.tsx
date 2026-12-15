@@ -33,7 +33,7 @@ export const HistoryPage: React.FC = () => {
 
   return (
     <>
-      <PageTop title="History" back={{ to: "/accounting", label: "Home" }} sub="Everything that has gone into the books, newest first. Nothing here can be changed or deleted; a mistake is fixed by an entry that undoes it.">
+      <PageTop title="History" back={{ to: "/accounting", label: "Overview" }} sub="Everything that has gone into the books, newest first. Nothing here can be changed or deleted; a mistake is fixed by an entry that undoes it.">
         <Link className="fhg-btn small" to="/accounting/import-books">Bring in ChurchTrac books</Link>
       </PageTop>
       <div className="fhg-body">

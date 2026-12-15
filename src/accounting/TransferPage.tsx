@@ -81,7 +81,7 @@ export const TransferPage: React.FC = () => {
 
   return (
     <>
-      <PageTop title="Move money" back={{ to: "/accounting", label: "Home" }} sub="Move money from one fund to another, or from one bank account to another. Nothing is earned or spent; it only changes where the money sits." />
+      <PageTop title="Move money" back={{ to: "/accounting", label: "Overview" }} sub="Move money from one fund to another, or from one bank account to another. Nothing is earned or spent; it only changes where the money sits." />
       <div className="fhg-body">
         {saved && <div className="fhg-note ok" role="status" style={{ marginTop: 0 }}>✓  {saved}</div>}
         <div className="fhg-cols">

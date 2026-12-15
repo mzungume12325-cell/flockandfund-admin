@@ -93,6 +93,13 @@ async function seedGifts() {
   page.setDefaultTimeout(15000);
   const shot = (name) => page.screenshot({ path: path.join(SHOTS, `${name}.png`), fullPage: true });
   const fhg = page.locator(".fhg");
+  // The accounting pages are sub-items of Accounting in the staff app's side menu (a drawer behind the menu button on a phone).
+  const nav = async (name) => {
+    const menu = page.getByRole("navigation", { name: "Main menu" });
+    await page.getByTestId("command-palette-open").waitFor();
+    if (!(await menu.isVisible())) await page.getByTestId("nav-open").click();
+    await menu.getByRole("link", { name, exact: true }).click();
+  };
 
   try {
     await step("sign in and find Accounting in the menu", async () => {
@@ -102,7 +109,7 @@ async function seedGifts() {
       await page.getByRole("button", { name: "Sign In" }).click();
       await page.getByText(CHURCH, { exact: true }).first().click();
       await page.waitForURL((u) => !u.pathname.startsWith("/login"));
-      await page.goto(`${ADMIN}/accounting`);
+      await nav("Accounting");
       await fhg.getByRole("heading", { name: "Switch on accounting" }).waitFor();
     });
 
@@ -135,7 +142,7 @@ async function seedGifts() {
       await fhg.getByRole("row", { name: /Bank balance that day/ }).getByText("$10,500.00").waitFor();
       await shot("2-start-day");
       await fhg.getByRole("button", { name: /Start the books on November 1, 2026/ }).click();
-      await fhg.getByRole("navigation", { name: "Accounting" }).waitFor();
+      await fhg.locator(".fhg-stat").first().waitFor(); // the books are open: the overview shows the bank balances
     });
 
     await step("home shows the bank balance, the funds and what to do", async () => {
@@ -176,7 +183,7 @@ async function seedGifts() {
 
     const csv = (name, text) => ({ name, mimeType: "text/csv", buffer: Buffer.from(text) });
     await step("import the bank file: the deposit matches by itself", async () => {
-      await fhg.getByRole("link", { name: "Bank", exact: true }).click();
+      await nav("Bank");
       await fhg.getByRole("heading", { name: "Match bank lines" }).waitFor();
       await fhg.getByText("Midland checking ••6610").waitFor();
       const file = csv("november.csv", "Date,Description,Amount\n11/10/2026,DEPOSIT,1312.00\n11/15/2026,MONTHLY SERVICE FEE,-12.00\n11/20/2026,CITY POWER & LIGHT,-231.40\n");
@@ -250,7 +257,7 @@ async function seedGifts() {
     });
 
     await step("close November", async () => {
-      await fhg.getByRole("link", { name: "Close the month" }).click();
+      await nav("Close the month");
       await fhg.getByRole("heading", { name: "Close November 2026" }).waitFor();
       await fhg.getByRole("heading", { name: "Checks before closing" }).waitFor();
       await fhg.getByText("Every check passed.").waitFor();
@@ -268,7 +275,7 @@ async function seedGifts() {
     });
 
     await step("a closed month refuses a new deposit, in words a treasurer can read", async () => {
-      await fhg.getByRole("link", { name: "Deposits" }).click();
+      await nav("Deposits");
       await fhg.getByRole("heading", { name: "Record a deposit" }).waitFor();
       await fhg.getByLabel("Date").fill("2026-11-20");
       await fhg.getByRole("button", { name: "+ Add a line" }).click();
@@ -282,7 +289,7 @@ async function seedGifts() {
     });
 
     await step("pay a bill from two funds, then undo it", async () => {
-      await fhg.getByRole("link", { name: "Pay a bill" }).click();
+      await nav("Pay a bill");
       await fhg.getByRole("heading", { name: "Pay a bill" }).waitFor();
       await fhg.getByRole("button", { name: "Save payment" }).click();
       await fhg.getByRole("alert").filter({ hasText: "at least one line" }).waitFor();
@@ -313,7 +320,7 @@ async function seedGifts() {
     });
 
     await step("a deposit the bank statement already proved can't be undone, and says why", async () => {
-      await fhg.getByRole("link", { name: "Deposits" }).click();
+      await nav("Deposits");
       const row = fhg.locator(".fhg-card").filter({ has: page.getByRole("heading", { name: "Recent deposits" }) }).locator("tr").filter({ hasText: "$1,312.00" });
       await row.getByRole("button", { name: "Undo" }).click();
       await fhg.getByRole("button", { name: "Undo this deposit" }).click();
@@ -325,7 +332,7 @@ async function seedGifts() {
     });
 
     await step("next month's power bill is offered the same way as last time; take it back", async () => {
-      await fhg.getByRole("link", { name: "Bank", exact: true }).click();
+      await nav("Bank");
       await fhg.getByLabel("Bank file").setInputFiles(csv("dec.csv", "Date,Description,Amount\n12/03/2026,CITY POWER & LIGHT 1203,-10.00\n"));
       await fhg.getByRole("status").filter({ hasText: "dec.csv: 1 new line." }).waitFor();
       const line = fhg.locator(".fhg-line").filter({ hasText: "CITY POWER & LIGHT 1203" });
@@ -343,7 +350,7 @@ async function seedGifts() {
     });
 
     await step("move money between funds; restricted money is refused", async () => {
-      await fhg.getByRole("link", { name: "Move money" }).click();
+      await nav("Move money");
       await fhg.getByRole("heading", { name: "Move money" }).waitFor();
       await fhg.getByLabel("Amount").fill("50");
       await fhg.getByLabel("Why").fill("Seed money for camp");
@@ -359,13 +366,13 @@ async function seedGifts() {
     });
 
     await step("history lists every entry and opens one; reports add up for November", async () => {
-      await fhg.getByRole("link", { name: "History" }).click();
+      await nav("History");
       await fhg.getByRole("heading", { name: "History" }).waitFor();
       await fhg.getByRole("button", { name: "Seed money for camp" }).click();
       await fhg.getByText(/Entry no\. \d+ · entered/).waitFor();
       await fhg.locator("tr.group").getByText("Youth Ministry").first().waitFor();
       await shot("10f-history");
-      await fhg.getByRole("link", { name: "Reports" }).click();
+      await nav("Reports");
       await fhg.getByRole("heading", { name: "Reports" }).waitFor();
       await fhg.getByLabel("Period").selectOption({ label: "November 2026" });
       // November: 1,462 of gifts in (150 of it not yet deposited); 12 fee + 231.40 power out; 10,500 to start.
@@ -382,7 +389,7 @@ async function seedGifts() {
     });
 
     await step("add a fund and a bank account; a fund with money can't be switched off", async () => {
-      await fhg.getByRole("link", { name: "Funds", exact: true }).click();
+      await nav("Funds and accounts");
       await fhg.getByRole("heading", { name: "Funds and accounts" }).waitFor();
       await fhg.getByLabel("Fund name").fill("Summer camp");
       await fhg.getByLabel("What kind of money").selectOption("with_donor");
@@ -407,7 +414,7 @@ async function seedGifts() {
       await fhg.getByRole("status").filter({ hasText: "Savings added." }).waitFor();
       await fhg.getByText("Savings ••9020").waitFor();
       await shot("10h-funds");
-      await fhg.getByRole("link", { name: "Move money" }).click();
+      await nav("Move money");
       await fhg.getByLabel("To account").selectOption({ label: "Savings" });
       await fhg.getByLabel("Amount").fill("1000");
       await fhg.getByLabel("Why").fill("Start the reserve");
@@ -416,7 +423,7 @@ async function seedGifts() {
     });
 
     await step("set a budget for the year and see what is left", async () => {
-      await fhg.getByRole("link", { name: "Reports" }).click();
+      await nav("Reports");
       await fhg.getByRole("link", { name: "Budget" }).click();
       await fhg.getByRole("heading", { name: "Budget for 2026" }).waitFor();
       await fhg.getByLabel("Budget for Bank fees").fill("abc");
@@ -434,7 +441,7 @@ async function seedGifts() {
     });
 
     await step("home after the month: balances add up, nothing waiting; fits a phone", async () => {
-      await fhg.getByRole("link", { name: "Home", exact: true }).click();
+      await nav("Overview");
       // 10,500 opening + 1,312 deposit − 12 fee − 231.40 power − 1,000 moved to Savings = 10,568.60
       await fhg.locator(".fhg-stat").filter({ hasText: "Midland checking" }).getByText("$10,568.60").waitFor();
       await fhg.getByText("closed up to Nov 30").waitFor();

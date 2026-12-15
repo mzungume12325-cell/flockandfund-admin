@@ -1,5 +1,5 @@
 import React from "react";
-import { NavLink, Navigate, Route, Routes, useLocation } from "react-router-dom";
+import { Navigate, Route, Routes, useLocation } from "react-router-dom";
 import "./accounting.css";
 import { acctGet, type Status } from "./api";
 import { canSeeAccounting } from "./access";
@@ -32,20 +32,9 @@ export const AccountingApp: React.FC = () => {
   }
   if (!ready) return <div className="fhg"><SetupPage status={status.data} onDone={status.reload} /></div>;
 
-  const link = ({ isActive }: { isActive: boolean }) => (isActive ? "on" : "");
+  // The section menu (Overview, Deposits, … Budget) is in the staff app's side menu (components/shell/navAreas.tsx).
   return (
     <div className="fhg">
-      <nav className="fhg-nav" aria-label="Accounting">
-        <NavLink to="/accounting" end className={link}>Home</NavLink>
-        <NavLink to="/accounting/deposit" className={link}>Deposits</NavLink>
-        <NavLink to="/accounting/pay" className={link}>Pay a bill</NavLink>
-        <NavLink to="/accounting/bank" className={link}>Bank</NavLink>
-        <NavLink to="/accounting/move" className={link}>Move money</NavLink>
-        <NavLink to="/accounting/close" className={link}>Close the month</NavLink>
-        <NavLink to="/accounting/reports" className={link}>Reports</NavLink>
-        <NavLink to="/accounting/history" className={link}>History</NavLink>
-        <NavLink to="/accounting/funds" className={link}>Funds</NavLink>
-      </nav>
       <Routes>
         <Route path="" element={<HomePage />} />
         <Route path="deposit" element={<DepositPage />} />

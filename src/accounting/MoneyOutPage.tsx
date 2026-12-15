@@ -108,7 +108,7 @@ export const MoneyOutPage: React.FC = () => {
 
   return (
     <>
-      <PageTop title="Pay a bill" back={{ to: "/accounting", label: "Home" }} sub="Write down what was paid, from which account, and which fund it comes out of. When the bank shows it, it matches by itself." />
+      <PageTop title="Pay a bill" back={{ to: "/accounting", label: "Overview" }} sub="Write down what was paid, from which account, and which fund it comes out of. When the bank shows it, it matches by itself." />
       <div className="fhg-body">
         {saved && <div className="fhg-note ok" role="status" style={{ marginTop: 0 }}>✓  {saved}</div>}
         <div className="fhg-cols">
