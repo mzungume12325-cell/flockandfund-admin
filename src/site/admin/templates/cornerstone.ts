@@ -360,7 +360,7 @@ const give: CsPage = {
         [icon("church", "In person", "<p>Use the giving box during any Sunday service.</p>", "ffc-icon ffc-card")],
         [icon("mail", "By mail", "<p>Send a check to {address}.</p>", "ffc-icon ffc-card")],
         [icon("autorenew", "Regular giving", "<p>Set up a weekly or monthly gift online.</p>", "ffc-icon ffc-card")],
-        [icon("help", "Questions", "<p>Call {phone} and we'll gladly help.</p>", "ffc-icon ffc-card")]
+        [icon("help", "Questions", "<p>{phone}</p><p>Just ask: our church office will gladly help.</p>", "ffc-icon ffc-card")]
       ], [6, 6, 6, 6])
     ], "#f4f7f4"),
     verse("Each of you should give what you have decided in your heart to give.", "2 Corinthians 9:7", "#ffffff"),
