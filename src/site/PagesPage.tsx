@@ -32,6 +32,9 @@ export const PagesPage = () => {
   const [embedDomains, setEmbedDomains] = useState<GenericSettingInterface>();
   const [showGivingEmbed, setShowGivingEmbed] = useState(false);
   const [showSiteTemplates, setShowSiteTemplates] = useState(false);
+  // The website preview's "Use this template" links back here with ?template=cornerstone (B1App site-preview).
+  const templateFromLink = new URLSearchParams(location.search).get("template") === "cornerstone" ? "cornerstone" : undefined;
+  useEffect(() => { if (templateFromLink) setShowSiteTemplates(true); }, [templateFromLink]);
   const [showGenerateSite, setShowGenerateSite] = useState(false);
   const [showSites, setShowSites] = useState(false);
   const [settingsPage, setSettingsPage] = useState<PageInterface | null>(null);
@@ -227,6 +230,7 @@ export const PagesPage = () => {
       <SiteTemplatePicker
         open={showSiteTemplates}
         siteId={siteId}
+        initialTemplate={templateFromLink}
         onClose={() => setShowSiteTemplates(false)}
         updatedCallback={(firstCreatedPageId) => {
           setShowSiteTemplates(false);

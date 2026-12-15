@@ -6,12 +6,15 @@ import type { GlobalStyleInterface } from "../../../helpers";
 import { buildTemplateSection } from "./sectionTemplates";
 import { getSectionDefs, siteTemplates, type SiteTemplateDef, type SiteTemplatePageDef } from "./siteTemplates";
 import { SiteTemplatePreview } from "./SiteTemplatePreview";
+import { CornerstoneFeatured, CornerstoneSetup } from "./CornerstonePanel";
 
 interface Props {
   open: boolean;
   siteId?: string;
   onClose: () => void;
   updatedCallback: (firstCreatedPageId: string | null) => void;
+  /** Opens straight on a template, e.g. "cornerstone" when the live preview's "Use this template" leads back here. */
+  initialTemplate?: string;
 }
 
 interface PageSummary {
@@ -28,16 +31,18 @@ export const SiteTemplatePicker: React.FC<Props> = (props) => {
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [status, setStatus] = useState("");
   const [errors, setErrors] = useState<string[]>([]);
+  const [cornerstone, setCornerstone] = useState(false);
 
   useEffect(() => {
     if (props.open) {
       setSelected(null);
       setErrors([]);
+      setCornerstone(props.initialTemplate === "cornerstone");
       ApiHelper.get("/pages" + (siteId ? "?siteId=" + siteId : ""), "ContentApi").then((data: PageSummary[]) => setExistingPages(data || []));
       ApiHelper.get("/links?category=website" + (siteId ? "&siteId=" + siteId : ""), "ContentApi").then((data: LinkInterface[]) => setExistingLinks(data || []));
       ApiHelper.get("/globalStyles" + (siteId ? "?siteId=" + siteId : ""), "ContentApi").then((gs: GlobalStyleInterface) => setExistingStyle(gs || {}));
     }
-  }, [props.open, siteId]);
+  }, [props.open, siteId, props.initialTemplate]);
 
   const label = (key: string) => Locale.label("site.siteTemplates." + key);
   const pageTitle = (p: SiteTemplatePageDef) => label("pages." + p.titleKey);
@@ -110,6 +115,8 @@ export const SiteTemplatePicker: React.FC<Props> = (props) => {
   const getListView = () => (
     <>
       <Typography variant="body2" color="text.secondary" sx={{ marginBottom: 2 }}>{label("intro")}</Typography>
+      <CornerstoneFeatured onUse={() => setCornerstone(true)} />
+      <Typography sx={{ fontWeight: 600, marginBottom: 1.5 }}>{Locale.label("site.cornerstone.moreTemplates")}</Typography>
       <Grid container spacing={2}>
         {siteTemplates.map((template) => (
           <Grid size={{ xs: 12, sm: 6, md: 4 }} key={template.key}>
@@ -168,9 +175,13 @@ export const SiteTemplatePicker: React.FC<Props> = (props) => {
 
   return (
     <Dialog open={props.open} onClose={isSubmitting ? undefined : props.onClose} fullWidth maxWidth="lg">
-      <DialogTitle>{selected ? label("names." + selected.key) : label("title")}</DialogTitle>
-      <DialogContent dividers>{selected ? getDetailView() : getListView()}</DialogContent>
-      <DialogActions>
+      <DialogTitle>{cornerstone ? Locale.label("site.cornerstone.name") : selected ? label("names." + selected.key) : label("title")}</DialogTitle>
+      <DialogContent dividers>
+        {cornerstone
+          ? <CornerstoneSetup siteId={siteId} existing={{ pages: existingPages, links: existingLinks, style: existingStyle }} onBack={() => setCornerstone(false)} onBusy={setIsSubmitting} onFinished={(id) => props.updatedCallback(id)} />
+          : selected ? getDetailView() : getListView()}
+      </DialogContent>
+      {!cornerstone && <DialogActions>
         {selected && <Button onClick={() => setSelected(null)} disabled={isSubmitting} data-testid="site-template-back-button">{label("back")}</Button>}
         <Button onClick={props.onClose} disabled={isSubmitting}>{Locale.label("common.cancel")}</Button>
         {selected && (
@@ -178,7 +189,7 @@ export const SiteTemplatePicker: React.FC<Props> = (props) => {
             {label("create")}
           </Button>
         )}
-      </DialogActions>
+      </DialogActions>}
     </Dialog>
   );
 };
