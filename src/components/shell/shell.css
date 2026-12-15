@@ -21,14 +21,14 @@
 .ff-close.MuiIconButton-root { background: var(--b1-hover); border-radius: 10px; }
 
 /* church switcher */
-.ff-church { display: flex; align-items: center; gap: 12px; width: 100%; padding: 10px 12px; margin-bottom: 12px; border: 1px solid var(--b1-border); border-radius: 10px; background: var(--b1-surface); color: var(--b1-text); text-align: left; font: inherit; }
+.ff-church { display: flex; align-items: center; gap: 10px; width: 100%; padding: 10px 8px 10px 10px; margin-bottom: 12px; border: 1px solid var(--b1-border); border-radius: 10px; background: var(--b1-surface); color: var(--b1-text); text-align: left; font: inherit; }
 .ff-church-btn { cursor: pointer; }
 .ff-church-btn:hover { background: var(--b1-hover); }
 .ff-church-mark { flex-shrink: 0; width: 32px; height: 32px; border-radius: 8px; background: var(--b1-primary); color: var(--b1-on-primary); display: inline-flex; align-items: center; justify-content: center; font-weight: 600; font-size: 15px; }
 .ff-church-text { flex: 1; min-width: 0; display: flex; flex-direction: column; }
-.ff-church-name { font-weight: 600; font-size: 15px; line-height: 22px; overflow-wrap: anywhere; }
+.ff-church-name { font-weight: 600; font-size: 15px; line-height: 22px; overflow-wrap: break-word; }
 .ff-church-sub { font-size: 13px; line-height: 18px; color: var(--b1-muted); }
-.ff-church-chev { color: var(--b1-muted); }
+.ff-church-chev { color: var(--b1-muted); flex-shrink: 0; margin-left: -4px; }
 .ff-shell.collapsed .ff-church { justify-content: center; padding: 6px 0; border-color: transparent; }
 
 /* menu */
@@ -87,8 +87,10 @@
 }
 @media (max-width: 480px) {
   .ff-search { flex: 0 0 40px; width: 40px; padding: 0; justify-content: center; }
-  .ff-search-text { display: none; }
-  .ff-top-logo { margin-right: auto; }
+  .ff-search-text { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; } /* still its name for screen readers */
+  /* phone: the page name beside the logo (Figma 126:1105) */
+  .ff-crumbs { display: flex; color: var(--b1-text); font-size: 16px; font-weight: 600; }
+  .ff-crumbs span:not(.last), .ff-crumb-sep { display: none !important; }
 }
 
 @media (prefers-reduced-motion: reduce) { .ff-item, .ff-subitem { transition: none; } }

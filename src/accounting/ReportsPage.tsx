@@ -83,7 +83,7 @@ export const ReportsPage: React.FC = () => {
           <div className="fhg-stack">
             <section className="fhg-card">
               <h2 className="fhg-h2" style={{ marginBottom: 8 }}>What each fund holds</h2>
-              <div className="fhg-scroll">
+              <div className="fhg-scroll" tabIndex={0} role="region" aria-label="Report table">
                 <table className="fhg-table">
                   <thead><tr><th>Fund</th><th className="r">Start</th><th className="r">In</th><th className="r">Out</th><th className="r">Moved</th><th className="r">End</th></tr></thead>
                   <tbody>

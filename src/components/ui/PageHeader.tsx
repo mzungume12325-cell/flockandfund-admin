@@ -26,8 +26,9 @@ const PageHeaderContent: React.FC<PageHeaderProps & { banner: boolean }> = ({ ic
   <HeaderToneContext.Provider value={banner ? "dark" : "light"}>
     <Box id="page-header" component="header" sx={{ maxWidth: "var(--b1-content-max)", mx: "auto", px: { xs: 2, md: 3, lg: 4 }, pt: { xs: 2, md: 3, lg: 4 } }}>
       {breadcrumbs && <Box id="page-header-breadcrumbs" sx={{ mb: 2 }}>{breadcrumbs}</Box>}
-      <Stack direction={{ xs: "column", md: "row" }} spacing={{ xs: 2, md: 3 }} alignItems={{ xs: "flex-start", md: "flex-start" }} justifyContent="space-between">
-        <Stack direction="row" spacing={2} alignItems="center" sx={{ minWidth: 0 }}>
+      {/* Wraps by the space the page really has (the side menu takes 256px), not by the window width. */}
+      <Stack direction="row" useFlexGap flexWrap="wrap" sx={{ columnGap: 3, rowGap: 2 }} alignItems="flex-start" justifyContent="space-between">
+        <Stack direction="row" spacing={2} alignItems="center" sx={{ minWidth: 0, flex: "1 1 280px" }}>
           {avatar && <Box id="page-header-avatar" sx={{ flexShrink: 0, display: "flex" }}>{avatar}</Box>}
           {!avatar && banner && icon && <Box className="b1-banner-icon">{icon}</Box>}
           <Box id="page-header-text" sx={{ minWidth: 0 }}>
@@ -39,7 +40,7 @@ const PageHeaderContent: React.FC<PageHeaderProps & { banner: boolean }> = ({ ic
           </Box>
         </Stack>
         {children && (
-          <Stack id="page-header-actions" direction="row" spacing={1.5} useFlexGap flexWrap="wrap" alignItems="center" sx={{ flexShrink: 0 }}>
+          <Stack id="page-header-actions" direction="row" spacing={1.5} useFlexGap flexWrap="wrap" alignItems="center" sx={{ maxWidth: "100%", minWidth: 0 }}>
             {children}
           </Stack>
         )}

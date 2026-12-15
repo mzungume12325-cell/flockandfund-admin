@@ -55,7 +55,7 @@ export const BudgetPage: React.FC = () => {
   const section = (title: string, type: "income" | "expense") => (
     <section className="fhg-card">
       <h2 className="fhg-h2" style={{ marginBottom: 8 }}>{title}</h2>
-      <div className="fhg-scroll">
+      <div className="fhg-scroll" tabIndex={0} role="region" aria-label={title}>
         <table className="fhg-table">
           <thead><tr><th>Category</th><th className="r">For the year</th><th className="r">So far</th><th className="r">Left</th></tr></thead>
           <tbody>

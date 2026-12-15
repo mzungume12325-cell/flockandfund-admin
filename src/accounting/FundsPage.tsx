@@ -76,7 +76,7 @@ export const FundsPage: React.FC = () => {
           <div className="fhg-stack">
             <section className="fhg-card">
               <h2 className="fhg-h2" style={{ marginBottom: 8 }}>Funds</h2>
-              <div className="fhg-scroll">
+              <div className="fhg-scroll" tabIndex={0} role="region" aria-label="Funds table">
                 <table className="fhg-table">
                   <tbody>
                     {funds.map((f) => {

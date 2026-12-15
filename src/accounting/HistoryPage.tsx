@@ -40,7 +40,7 @@ export const HistoryPage: React.FC = () => {
         <section className="fhg-card">
           {entries.length === 0 && <p className="fhg-muted">Nothing in the books yet.</p>}
           {entries.length > 0 && (
-            <div className="fhg-scroll">
+            <div className="fhg-scroll" tabIndex={0} role="region" aria-label="History table">
               <table className="fhg-table">
                 <thead><tr><th>No.</th><th>Date</th><th>What</th><th>Funds</th><th className="r">Amount</th></tr></thead>
                 <tbody>

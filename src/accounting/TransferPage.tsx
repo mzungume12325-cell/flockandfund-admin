@@ -109,7 +109,7 @@ export const TransferPage: React.FC = () => {
               <h2 className="fhg-h2" style={{ marginBottom: 8 }}>Recent moves</h2>
               {moved.length === 0 && <p className="fhg-muted">Nothing moved yet.</p>}
               {moved.length > 0 && (
-                <div className="fhg-scroll">
+                <div className="fhg-scroll" tabIndex={0} role="region" aria-label="Recent moves">
                   <table className="fhg-table">
                     <thead><tr><th>Date</th><th>From and to</th><th>Why</th><th className="r">Amount</th></tr></thead>
                     <tbody>

@@ -213,10 +213,10 @@ const TopBar: React.FC<{ wide: boolean; crumbs: string[]; onMenu: () => void; me
       <div className="ff-crumbs" data-testid="breadcrumb">
         {crumbs.map((c, i) => <React.Fragment key={i}>{i > 0 && <ChevronRight className="ff-crumb-sep" fontSize="inherit" aria-hidden="true" />}<span className={i === crumbs.length - 1 ? "last" : ""}>{c}</span></React.Fragment>)}
       </div>
-      <button type="button" className="ff-search" onClick={() => openCommandPalette()} data-testid="command-palette-open" aria-label={L("nav.searchAria", "Search people, pages and actions")} title={L("nav.searchTitle", "Search or jump") + " (" + (isMac ? "⌘" : "Ctrl") + " K)"}>
+      <button type="button" className="ff-search" onClick={() => openCommandPalette()} data-testid="command-palette-open" aria-keyshortcuts={isMac ? "Meta+K" : "Control+K"} title={L("nav.searchTitle", "Search or jump") + " (" + (isMac ? "⌘" : "Ctrl") + " K)"}>
         <Search fontSize="small" aria-hidden="true" />
         <span className="ff-search-text">{L("nav.search", "Search people, pages and actions")}</span>
-        <kbd>{isMac ? "⌘" : "Ctrl"} K</kbd>
+        <kbd aria-hidden="true">{isMac ? "⌘" : "Ctrl"} K</kbd>
       </button>
       {context?.user?.id && stable && (
         <div className="ff-user">
