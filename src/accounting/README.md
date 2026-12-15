@@ -19,6 +19,7 @@ this folder and under the `/accounting` address; the only edits outside it are o
 | Match bank lines, statement check | `BankPage.tsx`, `ReconcileCard.tsx` | 10:62 |
 | Close the month | `ClosePage.tsx` | 14:83 |
 | Bring in ChurchTrac books (`/accounting/import-books`, also before the books start) | `ImportBooksPage.tsx` | 106:110 to 108:399 |
+| Smart plan: fill a deposit or a bill from a photo (inside Record a deposit and Pay a bill) | `smart/` | page 140:2 |
 
 - The screens talk to the Api's `/accounting` routes (`src/modules/accounting` in the Api fork)
   with the same login as giving. Who sees what: `access.ts` (Accounting / View, Edit, Close).
@@ -26,12 +27,20 @@ this folder and under the `/accounting` address; the only edits outside it are o
   scoped under `.fhg` so nothing leaks into B1's own screens. Light and dark.
 - `format.ts` holds the money, date and bank-column helpers. Money is whole cents everywhere.
 
+- `smart/` is the Smart plan's "A photo becomes an entry". The reader only fills the form; the treasurer
+  saves through the same routes as typing by hand. It shows only when the server's `GET /accounting/smart`
+  says `photoEntry: true` (Api needs `ANTHROPIC_API_KEY` and the church in `SMART_CHURCH_IDS`); otherwise the
+  button carries a lock and a short note. Entries filled from a photo say "Filled from a photo." in their
+  memo, which is how Recent deposits and Recent payments know to offer the kept photo.
+
 ## Checks
 
 ```sh
 node --test src/accounting/__tests__/format.test.mjs   # helpers
 node src/accounting/__tests__/e2e.cjs                   # the whole treasurer flow in Chrome
 node ../../scripts/check-churchtrac-books-import.cjs    # ChurchTrac books import in Chrome (no local data touched)
+node --test src/accounting/smart/smartForm.test.ts      # photo form rules (marks, totals, what Save needs)
+node ../../scripts/check-photo-entry.cjs [axe.min.js]  # photo to entry in Chrome (needs a second Api, see the script)
 npx tsc --noEmit -p tsconfig.app.json
 npx eslint src/accounting
 ```

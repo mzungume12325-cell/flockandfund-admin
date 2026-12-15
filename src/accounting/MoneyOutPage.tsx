@@ -3,6 +3,11 @@ import { acctGet, acctPost, type Chart, type Home, type Status } from "./api";
 import { longDate, money, newId, parseMoney, shortDate } from "./format";
 import { access } from "./access";
 import { ErrorNote, Field, FundBadge, Loading, Money, PageTop, useLoad } from "./ui";
+import { FillButton, SmartTip, usePhotoFill } from "./smart/SmartUI";
+import { BillFromPhoto } from "./smart/BillFromPhoto";
+import { KeptPhotoLink } from "./smart/KeptPhoto";
+import { fromPhoto, type Reading } from "./smart/smartForm";
+import type { ReadyPhoto } from "./smart/photo";
 
 // Figma: Treasurer / "Pay a bill — desktop (1280)" (67:107).
 
@@ -32,6 +37,9 @@ export const MoneyOutPage: React.FC = () => {
   const [busy, setBusy] = React.useState(false);
   const [undoing, setUndoing] = React.useState<{ id: string; reason: string } | null>(null);
   const may = access();
+  // Smart plan: a payment filled from a photo of the bill, shown in place of this form until saved or started over.
+  const [photoForm, setPhotoForm] = React.useState<{ reading: Reading; photo: ReadyPhoto } | null>(null);
+  const fill = usePhotoFill("bill", (reading, photo) => { setSaved(null); setPhotoForm({ reading, photo }); });
 
   React.useEffect(() => {
     if (!data.data) return;
@@ -44,6 +52,12 @@ export const MoneyOutPage: React.FC = () => {
   if (data.error) return <div className="fhg-body"><ErrorNote error={data.error} /></div>;
   if (!data.data) return <Loading />;
   const { chart, home, paid, status } = data.data;
+  if (photoForm) {
+    return (
+      <BillFromPhoto reading={photoForm.reading} photo={photoForm.photo} chart={chart} generalFundId={status.settings?.generalFundId ?? ""} today={status.today ?? ""} canEdit={may.edit}
+        onStartOver={() => setPhotoForm(null)} onSaved={(m) => { setPhotoForm(null); setSaved(m); setPayId(newId()); data.reload(); }} />
+    );
+  }
   const general = status.settings?.generalFundId ?? "";
   const fundOf = new Map(chart.funds.map((f) => [f.id, f]));
   const balanceOf = new Map(home.funds.funds.map((f) => [f.fundId, Number(f.closingCents)]));
@@ -108,7 +122,10 @@ export const MoneyOutPage: React.FC = () => {
 
   return (
     <>
-      <PageTop title="Pay a bill" back={{ to: "/accounting", label: "Overview" }} sub="Write down what was paid, from which account, and which fund it comes out of. When the bank shows it, it matches by itself." />
+      <PageTop title="Pay a bill" back={{ to: "/accounting", label: "Overview" }} sub="Write down what was paid, from which account, and which fund it comes out of. When the bank shows it, it matches by itself.">
+        <FillButton fill={fill} disabled={!may.edit} />
+      </PageTop>
+      {fill.ui}
       <div className="fhg-body">
         {saved && <div className="fhg-note ok" role="status" style={{ marginTop: 0 }}>✓  {saved}</div>}
         <div className="fhg-cols">
@@ -179,7 +196,7 @@ export const MoneyOutPage: React.FC = () => {
                       <React.Fragment key={p.id}>
                         <tr>
                           <td className="fhg-muted">{shortDate(String(p.paidOn).slice(0, 10))}</td>
-                          <td className="strong">{p.payeeName ?? p.memo ?? "No name"}</td>
+                          <td className="strong">{p.payeeName ?? p.memo ?? "No name"}{fromPhoto(p.memo) && <> <KeptPhotoLink source="payment" id={p.id} /></>}</td>
                           <td className="fhg-muted">{how(p)}</td>
                           <td className="r strong">{p.voidEntryId ? <s><Money cents={Number(p.totalCents)} /></s> : <Money cents={Number(p.totalCents)} />}</td>
                           <td className="r">
@@ -237,6 +254,7 @@ export const MoneyOutPage: React.FC = () => {
             <button className="fhg-btn primary wide" onClick={save} disabled={busy || !may.edit || !fromId}>{busy ? "Saving…" : "Save payment"}</button>
             {!may.edit && <p className="fhg-small fhg-muted">Your role can look at the books but can't record payments.</p>}
             <ErrorNote error={error} />
+            <SmartTip fill={fill}>Got the bill or a receipt? Take a photo and we fill in who was paid, the amount and the lines. You check it and save.</SmartTip>
             <p className="fhg-small fhg-muted">A payment is never edited. To fix one, undo it and enter it again; both stay in the history.</p>
           </aside>
         </div>

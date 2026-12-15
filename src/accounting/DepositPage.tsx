@@ -4,6 +4,12 @@ import { acctGet, acctPost, type Chart, type Status, type Waiting } from "./api"
 import { longDate, money, newId, parseMoney, shortDate } from "./format";
 import { access } from "./access";
 import { ErrorNote, Field, FundBadge, Loading, Money, PageTop, useLoad } from "./ui";
+import PhotoCameraOutlined from "@mui/icons-material/PhotoCameraOutlined";
+import { FillButton, SmartTip, usePhotoFill } from "./smart/SmartUI";
+import { DepositFromPhoto } from "./smart/DepositFromPhoto";
+import { KeptPhotoLink } from "./smart/KeptPhoto";
+import { fromPhoto, type Reading } from "./smart/smartForm";
+import type { ReadyPhoto } from "./smart/photo";
 
 // Figma: Treasurer / "Record a deposit — desktop" (9:56).
 
@@ -31,6 +37,9 @@ export const DepositPage: React.FC = () => {
   const [busy, setBusy] = React.useState(false);
   const [undoing, setUndoing] = React.useState<{ id: string; reason: string } | null>(null);
   const may = access();
+  // Smart plan: a form filled from a photo of the count sheet, shown in place of this one until saved or started over.
+  const [photoForm, setPhotoForm] = React.useState<{ reading: Reading; photo: ReadyPhoto } | null>(null);
+  const fill = usePhotoFill("deposit", (reading, photo) => { setSaved(null); setPhotoForm({ reading, photo }); });
 
   React.useEffect(() => {
     if (!data.data) return;
@@ -41,6 +50,12 @@ export const DepositPage: React.FC = () => {
   if (data.error) return <div className="fhg-body"><ErrorNote error={data.error} /></div>;
   if (!data.data) return <Loading />;
   const { chart, waiting, past } = data.data;
+  if (photoForm) {
+    return (
+      <DepositFromPhoto reading={photoForm.reading} photo={photoForm.photo} chart={chart} generalFundId={data.data.status.settings?.generalFundId ?? ""} today={data.data.status.today ?? ""} canEdit={may.edit}
+        onStartOver={() => setPhotoForm(null)} onSaved={(m) => { setPhotoForm(null); setSaved(m); setDepositId(newId()); data.reload(); }} />
+    );
+  }
   const fundOf = new Map(chart.funds.map((f) => [f.id, f]));
   const incomeAccounts = chart.accounts.filter((a) => a.type === "income" && a.active && !a.systemRole);
   const activeFunds = chart.funds.filter((f) => f.active);
@@ -123,7 +138,10 @@ export const DepositPage: React.FC = () => {
 
   return (
     <>
-      <PageTop title="Record a deposit" back={{ to: "/accounting", label: "Overview" }} sub="Cash and checks counted after the service. Each line goes to its fund, and the whole deposit shows up as one line at the bank." />
+      <PageTop title="Record a deposit" back={{ to: "/accounting", label: "Overview" }} sub="Cash and checks counted after the service. Each line goes to its fund, and the whole deposit shows up as one line at the bank.">
+        <FillButton fill={fill} disabled={!may.edit} />
+      </PageTop>
+      {fill.ui}
       <div className="fhg-body">
         {saved && <div className="fhg-note ok" role="status" style={{ marginTop: 0 }}>✓  {saved} <button className="fhg-link small" onClick={() => navigate("/accounting")}>Back to home</button></div>}
         <div className="fhg-cols">
@@ -146,8 +164,18 @@ export const DepositPage: React.FC = () => {
 
             <section className="fhg-card">
               <div className="fhg-head"><h2 className="fhg-h2">What came in</h2><span className="fhg-muted fhg-small">{lineCount} {lineCount === 1 ? "line" : "lines"} ticked</span></div>
-              {nothingWaiting && other.length === 0 && (
+              {nothingWaiting && other.length === 0 && !fill.on && (
                 <p className="fhg-muted">No cash or check gifts are waiting. Enter the offering under Donations first, then come back; or add a line below for other money (a refund, a hall rental).</p>
+              )}
+              {nothingWaiting && other.length === 0 && fill.on && (
+                <div className="sp-empty" data-testid="sp-empty">
+                  <strong>No gifts are waiting to go to the bank.</strong>
+                  <span className="fhg-small fhg-muted">Gifts recorded in Giving show up here. Or let the Smart plan read your count sheet and fill the lines in for you to check.</span>
+                  <div className="row">
+                    <button className="fhg-btn small" onClick={fill.start} disabled={!may.edit}><PhotoCameraOutlined fontSize="small" />Fill from a photo</button>
+                    <button className="fhg-link" onClick={addLine} disabled={!incomeAccounts.length || !may.edit}>+ Add a line by hand</button>
+                  </div>
+                </div>
               )}
               {!nothingWaiting && (
                 <table className="fhg-table">
@@ -233,7 +261,7 @@ export const DepositPage: React.FC = () => {
                         <tr>
                           <td className="fhg-muted">{shortDate(String(p.depositedOn).slice(0, 10))}</td>
                           <td className="strong">{p.accountName}</td>
-                          <td className="fhg-muted">{p.memo ?? ""}</td>
+                          <td className="fhg-muted">{p.memo ?? ""}{fromPhoto(p.memo) && <> <KeptPhotoLink source="deposit" id={p.id} /></>}</td>
                           <td className="r strong">{p.voidEntryId ? <s><Money cents={Number(p.totalCents)} /></s> : <Money cents={Number(p.totalCents)} />}</td>
                           <td className="r">
                             {p.voidEntryId
@@ -282,6 +310,7 @@ export const DepositPage: React.FC = () => {
             <button className="fhg-btn primary wide" onClick={save} disabled={busy || !may.edit || !lineCount || !bankId}>{busy ? "Saving…" : "Save deposit"}</button>
             {!may.edit && <p className="fhg-small fhg-muted">Your role can look at the books but can't record deposits.</p>}
             <ErrorNote error={error} />
+            <SmartTip fill={fill}>Counted on paper? Take a photo of the count sheet or the checks. We fill in the form; you check each line and save.</SmartTip>
             <p className="fhg-small fhg-muted">When the bank shows this deposit, it matches by itself. Receipts and giving statements stay with each gift under Donations.</p>
           </aside>
         </div>
