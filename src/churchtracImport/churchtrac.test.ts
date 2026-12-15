@@ -4,8 +4,8 @@ import { readFileSync } from "node:fs";
 import { describe, it } from "node:test";
 import {
   ASSUMED_GIFT_COLUMNS, ASSUMED_PEOPLE_COLUMNS, batchName, donationPayload, groupByMonth, groupGivers, guessColumns, guessFund, importedMonths,
-  looksLikeHeader, matchGiver, missingFields, normalizeRole, parseCents, parseCsv, parseDate, parseGiftType, personPayload, planPeople,
-  readGifts, readPeople, splitName, type ExistingPerson, type GiftField, type PeopleField
+  joinSplitGifts, looksLikeHeader, matchGiver, missingFields, normalizeRole, parseCents, parseCsv, parseDate, parseGiftType, personPayload, planPeople,
+  readGifts, readPeople, splitName, type ExistingPerson, type GiftField, type ImportGift, type PeopleField
 } from "./churchtrac.ts";
 
 const fixture = (name: string) => readFileSync(new URL(`../../../../scripts/fixtures/churchtrac/${name}`, import.meta.url), "utf8");
@@ -156,10 +156,11 @@ describe("people", () => {
 describe("gifts", () => {
   const rows = parseCsv(fixture("category-detail-by-date.csv"));
   const { gifts, problems } = readGifts(rows, ASSUMED_GIFT_COLUMNS as GiftField[]);
+  const donations = joinSplitGifts(gifts);
   const people: ExistingPerson[] = [...existing, { id: "W", first: "Marion", last: "Whitfield", donorNumber: "17" }, { id: "O", first: "Adaeze", last: "Okafor", donorNumber: "42" }, { id: "B", first: "Josiah", last: "Bell-Harper", donorNumber: "63", email: "josiah.bh@example.org" }];
   it("reads gifts and leaves out the refund", () => {
-    assert.equal(gifts.length, 11);
-    assert.deepEqual(problems, [{ row: 12, reason: "-$20.00 is a refund or zero, so it is left out" }]);
+    assert.equal(gifts.length, 12);
+    assert.deepEqual(problems, [{ row: 13, reason: "-$20.00 is a refund or zero, so it is left out" }]);
     assert.deepEqual({ ...gifts[7] }, { row: 8, date: "2026-11-23", giver: "Whitfield, Marion", envelope: "17", email: "", cents: 100000, feeCents: 0, category: "Building", method: "Check", methodDetails: "1219", memo: "roof fund" });
   });
   it("matches givers by envelope, then email, then name, and sends the rest to review", () => {
@@ -172,12 +173,13 @@ describe("gifts", () => {
     assert.deepEqual(matchGiver({ giver: "Nobody, Known", envelope: "99", email: "" }, people), { kind: "review", candidates: [] });
   });
   it("one line per giver with count and total", () => {
-    const g = groupGivers(gifts, people);
+    const g = groupGivers(donations, people);
     const jamie = g.find((x) => x.label === "Visitor, Jamie")!;
     assert.equal(jamie.count, 2);
     assert.equal(jamie.cents, 7500);
     assert.equal(g.filter((x) => x.match.kind === "review").length, 2);
-    assert.equal(g.find((x) => x.label.startsWith("Okafor"))!.count, 2);
+    assert.equal(g.find((x) => x.label.startsWith("Okafor"))!.count, 1, "the split gift counts once");
+    assert.equal(g.find((x) => x.label.startsWith("Okafor"))!.cents, 22500);
   });
   it("guesses funds from category names", () => {
     const funds = [{ id: "G", name: "General Fund" }, { id: "B", name: "Building Fund" }, { id: "M", name: "Missions Fund" }, { id: "Y", name: "Youth Ministry" }];
@@ -191,15 +193,47 @@ describe("gifts", () => {
     assert.equal(batchName("2026-11"), "From ChurchTrac, November 2026");
     const done = importedMonths([{ name: "From ChurchTrac, December 2026" }, { name: "Dec 6 Batch" }, { name: null }]);
     assert.deepEqual([...done], ["2026-12"]);
-    const months = groupByMonth(gifts, done);
+    const months = groupByMonth(donations, done);
     assert.deepEqual(months.map((m) => [m.month, m.gifts.length, m.cents, m.already, m.batchDate]), [
       ["2026-12", 3, 17000, true, "2026-12-06T12:00:00.000Z"],
-      ["2026-11", 8, 165700, false, "2026-11-23T12:00:00.000Z"]
+      ["2026-11", 7, 170700, false, "2026-11-23T12:00:00.000Z"]
     ]);
   });
+  const fundOf = (c: string) => ({ "Tithes & Offerings": "G", Missions: "M", Building: "B" } as Record<string, string>)[c] ?? "Y";
   it("builds the gift the server expects, fee and memo in the note", () => {
-    const body = donationPayload(gifts[2], "BAT1", "O", "M");
-    assert.deepEqual(body, { batchId: "BAT1", personId: "O", donationDate: "2026-11-02T12:00:00.000Z", amount: 25, method: "Card", methodDetails: "", notes: "From ChurchTrac · category Missions · fee $0.98 · Uganda team", fundDonations: [{ fundId: "M", amount: 25 }] });
-    assert.equal(donationPayload(gifts[3], "BAT1", null, "G").personId, null);
+    const body = donationPayload(donations[3], "BAT1", "B", fundOf);
+    assert.deepEqual(body, { batchId: "BAT1", personId: "B", donationDate: "2026-11-09T12:00:00.000Z", amount: 100, method: "ACH", methodDetails: "", notes: "From ChurchTrac · category Building · fee $0.80", fundDonations: [{ fundId: "B", amount: 100 }] });
+    assert.equal(donationPayload(donations[2], "BAT1", null, fundOf).personId, null);
+  });
+  it("split gifts: rows of one gift come back as one gift with a fund line per category", () => {
+    assert.deepEqual(donations.map((d) => d.rows), [
+      [1], [2, 3], [4], [5], [6], [7], [8, 9], [10], [11], [12]
+    ]);
+    const card = donationPayload(donations[1], "BAT1", "O", fundOf);
+    assert.deepEqual(card, { batchId: "BAT1", personId: "O", donationDate: "2026-11-02T12:00:00.000Z", amount: 225, method: "Card", methodDetails: "", notes: "From ChurchTrac · split: Tithes & Offerings $200.00, Missions $25.00 · fee $7.08 · Uganda team", fundDonations: [{ fundId: "G", amount: 200 }, { fundId: "M", amount: 25 }] });
+    const check = donationPayload(donations[6], "BAT1", "W", fundOf);
+    assert.equal(check.amount, 1050);
+    assert.equal(check.method, "Check");
+    assert.equal(check.methodDetails, "1219");
+    assert.deepEqual(check.fundDonations, [{ fundId: "B", amount: 1000 }, { fundId: "M", amount: 50 }]);
+    // Two categories that go to the same fund make one fund line.
+    assert.deepEqual(donationPayload(donations[1], "BAT1", "O", () => "G").fundDonations, [{ fundId: "G", amount: 225 }]);
+  });
+  it("split gifts: only rows next to each other, same day, giver, method and check number, and a new category, join", () => {
+    const base: ImportGift = { row: 1, date: "2026-11-02", giver: "Okafor, Adaeze", envelope: "42", email: "", cents: 1000, feeCents: 0, category: "Tithes", method: "Check", methodDetails: "500", memo: "" };
+    const two = (b: Partial<ImportGift>) => joinSplitGifts([base, { ...base, row: 2, category: "Missions", ...b }]).map((d) => d.rows);
+    assert.deepEqual(two({}), [[1, 2]]);
+    assert.deepEqual(two({ row: 3 }), [[1], [3]], "a row between them (even one left out) keeps them apart");
+    assert.deepEqual(two({ date: "2026-11-03" }), [[1], [2]]);
+    assert.deepEqual(two({ envelope: "43" }), [[1], [2]]);
+    assert.deepEqual(two({ methodDetails: "501" }), [[1], [2]], "another check is another gift");
+    assert.deepEqual(two({ method: "Cash", methodDetails: "" }), [[1], [2]]);
+    assert.deepEqual(two({ category: "Tithes" }), [[1], [2]], "the same category twice is two gifts");
+    assert.deepEqual(two({ category: "tithes" }), [[1], [2]]);
+    const plate = { ...base, giver: "Anonymous", envelope: "", method: "Cash" as const, methodDetails: "" };
+    assert.deepEqual(joinSplitGifts([plate, { ...plate, row: 2, category: "Missions" }]).map((d) => d.rows), [[1], [2]], "gifts without a giver never join");
+    const three = joinSplitGifts([base, { ...base, row: 2, category: "Missions", feeCents: 30 }, { ...base, row: 3, category: "Building", memo: "roof" }]);
+    assert.equal(three.length, 1);
+    assert.deepEqual([three[0].cents, three[0].feeCents, three[0].parts.map((p) => p.category)], [3000, 30, ["Tithes", "Missions", "Building"]]);
   });
 });

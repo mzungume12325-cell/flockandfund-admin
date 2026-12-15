@@ -3,12 +3,14 @@ import { acctGet, acctPost, type Account, type Chart, type Fund, type Status } f
 import { csvHeader, friendly, longDate, money, parseMoney, shortDate } from "./format";
 import { access } from "./access";
 import { Badge, ErrorNote, Field, Loading, Money, PageTop, useLoad } from "./ui";
+import { SPREADSHEET_ACCEPT, isExcelName, isOldExcelName, readExcel, toCsv } from "../churchtracImport/spreadsheet";
 
 // Figma: Treasurer / "Bring in ChurchTrac books" 1 to 5 (106:110, 107:156, 107:322, 108:225, 108:399).
 //
 // A church that kept its books in ChurchTrac brings them in here: the transaction list (saved from
-// ChurchTrac's accounting search as CSV), matched name by name to our accounts and funds, and
-// checked against ChurchTrac's own reports before anything is posted. The file is never stored;
+// ChurchTrac's accounting search as CSV or Excel), matched name by name to our accounts and funds, and
+// checked against ChurchTrac's own reports before anything is posted. An Excel file is read in the browser
+// and sent as the same CSV text (../churchtracImport/spreadsheet.ts). The file is never stored;
 // it travels with each request. Every entry says which import and which line it came from, so a
 // whole import can be undone.
 
@@ -27,7 +29,16 @@ interface Preview {
 interface ImportResult { importId: string | null; posted: number; alreadyImported: number; beforeStart: number; skipped: number; entryNumbers: { first: number; last: number } | null }
 interface PastImport { importId: string; entries: number; undone: number; firstDate: string; lastDate: string; importedAt: string; importedBy: string; moneyInCents: number; moneyOutCents: number }
 type ReportLine = { name: string; cents: number };
-interface Report { fileName: string; lines: ReportLine[] }
+/** An Excel report keeps its sheets (as CSV text), so another sheet can be chosen. */
+interface Report { fileName: string; lines: ReportLine[]; sheets?: { name: string; text: string }[]; sheet?: number }
+type FileSheets = { name: string; text: string }[];
+
+/** A chosen file as CSV text, one per sheet (a CSV file is one sheet). Throws a plain-language error. */
+async function fileSheets(f: File): Promise<FileSheets> {
+  if (isOldExcelName(f.name)) throw new Error("That's an older Excel file (.xls). Open it in Excel and save it as .xlsx or as CSV, then choose it here.");
+  if (isExcelName(f.name)) return (await readExcel(f)).map((s) => ({ name: s.name, text: toCsv(s.rows) }));
+  return [{ name: "", text: await f.text() }];
+}
 
 const ROLES: [Role, string][] = [
   ["date", "Date"],
@@ -79,7 +90,7 @@ export const ImportBooksPage: React.FC<{ status: Status; onOpened?: () => void }
   const started = startedBefore || !!openedHere;
 
   const [step, setStep] = React.useState(0);
-  const [file, setFile] = React.useState<{ name: string; text: string; firstRow: string[] } | null>(null);
+  const [file, setFile] = React.useState<{ name: string; text: string; firstRow: string[]; sheets: FileSheets; sheet: number } | null>(null);
   const [columns, setColumns] = React.useState<Columns>({ dateOrder: "MDY", signs: "signed" });
   const [read, setRead] = React.useState<ReadResult | null>(null);
   const [names, setNames] = React.useState<{ accounts: Record<string, string>; categories: Record<string, string>; funds: Record<string, string> }>({ accounts: {}, categories: {}, funds: {} });
@@ -120,11 +131,22 @@ export const ImportBooksPage: React.FC<{ status: Status; onOpened?: () => void }
     setError(null);
     setRead(null);
     if (f.size > 10_000_000) { setError("That file is over 10 MB. Save a shorter date range from ChurchTrac and try again."); return; }
-    const text = await f.text();
-    if (fileInput.current) fileInput.current.value = "";
+    let sheets: FileSheets;
+    try { sheets = await fileSheets(f); } catch (e) { setError((e as Error).message); return; } finally { if (fileInput.current) fileInput.current.value = ""; }
+    // An Excel file opens on its first sheet with something in it; another can be chosen below.
+    openSheet(f.name, sheets, Math.max(0, sheets.findIndex((s) => s.text.trim() !== "")));
+  };
+  const openSheet = (name: string, sheets: FileSheets, i: number) => {
+    setRead(null);
+    const text = sheets[i].text;
     const firstRow = csvHeader(text);
-    if (firstRow.length < 3) { setError("That doesn't look like ChurchTrac's transaction list. In ChurchTrac, open the accounting search, choose all accounts and dates, and save the results as CSV."); return; }
-    setFile({ name: f.name, text, firstRow });
+    if (firstRow.length < 3) {
+      setFile(sheets.length > 1 ? { name, text, firstRow: [], sheets, sheet: i } : null);
+      setError("That doesn't look like ChurchTrac's transaction list" + (sheets.length > 1 ? " (pick another sheet)" : "") + ". In ChurchTrac, open the accounting search, choose all accounts and dates, and save the results as CSV or Excel.");
+      return;
+    }
+    setError(null);
+    setFile({ name, text, firstRow, sheets, sheet: i });
     const kept = saved();
     setColumns(kept.columns && kept.count === firstRow.length ? kept.columns : guessColumns(firstRow.length));
   };
@@ -173,11 +195,21 @@ export const ImportBooksPage: React.FC<{ status: Status; onOpened?: () => void }
   const readReport = async (f: File | undefined, put: (r: Report) => void) => {
     if (!f) return;
     await run(async () => {
-      const r = await acctPost<{ lines: ReportLine[] }>("/import/books/report", { text: await f.text() });
-      if (!r.lines.length) throw new Error(`No names with amounts were found in ${f.name}. Save the report from ChurchTrac as CSV and choose it again.`);
-      put({ fileName: f.name, lines: r.lines });
+      const sheets = await fileSheets(f);
+      // The first sheet with names and amounts (an Excel report may start with a cover sheet).
+      for (let i = 0; i < sheets.length; i++) {
+        if (!sheets[i].text.trim()) continue;
+        const r = await acctPost<{ lines: ReportLine[] }>("/import/books/report", { text: sheets[i].text });
+        if (r.lines.length) { put({ fileName: f.name, lines: r.lines, ...(sheets.length > 1 ? { sheets, sheet: i } : {}) }); return; }
+      }
+      throw new Error(`No names with amounts were found in ${f.name}. Save the report from ChurchTrac as CSV or Excel and choose it again.`);
     });
   };
+  const reportSheet = (value: Report, i: number, put: (r: Report) => void) => run(async () => {
+    const r = await acctPost<{ lines: ReportLine[] }>("/import/books/report", { text: value.sheets![i].text });
+    if (!r.lines.length) throw new Error(`No names with amounts were found on ${value.sheets![i].name || "that sheet"}. Pick another sheet.`);
+    put({ ...value, lines: r.lines, sheet: i });
+  });
   const typed = (text: string, put: (r: Report) => void) => run(async () => {
     const r = await acctPost<{ lines: ReportLine[] }>("/import/books/report", { text });
     put({ fileName: "typed in", lines: r.lines });
@@ -285,10 +317,19 @@ export const ImportBooksPage: React.FC<{ status: Status; onOpened?: () => void }
     <div className="fhg-field">
       <span>{title}</span>
       {value
-        ? <span className="fhg-kv" style={{ padding: 0 }}><span>{value.fileName} · {value.lines.length} {value.lines.length === 1 ? "line" : "lines"}</span><button className="fhg-link small" onClick={() => put(null)}>Remove</button></span>
+        ? (
+          <span style={{ display: "grid", gap: 6 }}>
+            <span className="fhg-kv" style={{ padding: 0 }}><span>{value.fileName}{value.sheets ? `, ${value.sheets[value.sheet ?? 0].name}` : ""} · {value.lines.length} {value.lines.length === 1 ? "line" : "lines"}</span><button className="fhg-link small" onClick={() => put(null)}>Remove</button></span>
+            {value.sheets && (
+              <select className="fhg-input tight" aria-label={`Sheet for ${title}`} value={value.sheet ?? 0} onChange={(e) => reportSheet(value, Number(e.target.value), put)}>
+                {value.sheets.map((s, i) => <option key={i} value={i}>{s.name || `Sheet ${i + 1}`}</option>)}
+              </select>
+            )}
+          </span>
+        )
         : (
           <span style={{ display: "grid", gap: 6 }}>
-            <input type="file" accept=".csv,text/csv" aria-label={title} onChange={(e) => readReport(e.target.files?.[0], put)} />
+            <input type="file" accept={SPREADSHEET_ACCEPT} aria-label={title} onChange={(e) => readReport(e.target.files?.[0], put)} />
             <TypeIn onDone={(text) => typed(text, put)} />
           </span>
         )}
@@ -360,11 +401,19 @@ export const ImportBooksPage: React.FC<{ status: Status; onOpened?: () => void }
             <div className="fhg-stack">
               <section className="fhg-card">
                 <h2 className="fhg-h2" style={{ marginBottom: 8 }}>ChurchTrac's transaction list</h2>
-                <p className="fhg-muted" style={{ marginBottom: 12 }}>In ChurchTrac, open the accounting search, choose all accounts and all dates, and save the results as CSV. Bring in the same file again later and only the new lines come in.</p>
-                <input ref={fileInput} type="file" accept=".csv,text/csv" aria-label="ChurchTrac transaction list" onChange={(e) => onFile(e.target.files?.[0])} />
-                {file && <p className="fhg-small" style={{ marginTop: 8 }}><b>{file.name}</b> · {file.firstRow.length} columns</p>}
+                <p className="fhg-muted" style={{ marginBottom: 12 }}>In ChurchTrac, open the accounting search, choose all accounts and all dates, and save the results as CSV or Excel. Bring in the same file again later and only the new lines come in.</p>
+                <input ref={fileInput} type="file" accept={SPREADSHEET_ACCEPT} aria-label="ChurchTrac transaction list" onChange={(e) => onFile(e.target.files?.[0])} />
+                {file && <p className="fhg-small" style={{ marginTop: 8 }}><b>{file.name}</b>{file.firstRow.length > 0 && ` · ${file.firstRow.length} columns`}</p>}
+                {file && file.sheets.length > 1 && (
+                  <label className="fhg-small" style={{ display: "flex", gap: 10, alignItems: "center", flexWrap: "wrap", marginTop: 8 }}>
+                    <span>This file has {file.sheets.length} sheets. Read</span>
+                    <select className="fhg-input tight" style={{ width: 220 }} aria-label="Sheet to read" value={file.sheet} onChange={(e) => openSheet(file.name, file.sheets, Number(e.target.value))}>
+                      {file.sheets.map((s, i) => <option key={i} value={i}>{s.name || `Sheet ${i + 1}`}</option>)}
+                    </select>
+                  </label>
+                )}
               </section>
-              {file && (
+              {file && file.firstRow.length > 0 && (
                 <section className="fhg-card">
                   <h2 className="fhg-h2" style={{ marginBottom: 8 }}>Which column is which</h2>
                   <p className="fhg-muted" style={{ marginBottom: 12 }}>ChurchTrac's file has no headings, so tell us once what each column holds. We remember it for next time.</p>
@@ -416,7 +465,7 @@ export const ImportBooksPage: React.FC<{ status: Status; onOpened?: () => void }
                 </section>
               )}
               {!read
-                ? <button className="fhg-btn primary wide" disabled={!file || !columnsReady || busy} onClick={readFile}>{busy ? "Reading…" : columnsReady || !file ? "Read the file" : "Choose the date, account and total columns"}</button>
+                ? <button className="fhg-btn primary wide" disabled={!file || !file.firstRow.length || !columnsReady || busy} onClick={readFile}>{busy ? "Reading…" : columnsReady || !file ? "Read the file" : "Choose the date, account and total columns"}</button>
                 : <button className="fhg-btn primary wide" disabled={busy} onClick={() => setStep(1)}>Next: match the names</button>}
               {read && <button className="fhg-link small" onClick={() => setRead(null)}>Change the columns</button>}
               <ErrorNote error={error} />
@@ -557,7 +606,7 @@ export const ImportBooksPage: React.FC<{ status: Status; onOpened?: () => void }
                 )}
                 <section className="fhg-card">
                   <h2 className="fhg-h2" style={{ marginBottom: 8 }}>Check against ChurchTrac's reports</h2>
-                  <p className="fhg-muted" style={{ marginBottom: 12 }}>Add ChurchTrac's Income Statement, Balance Sheet and Fund Sheet for the same dates, saved as CSV or typed in. Every line should match to the cent before you bring the books in.</p>
+                  <p className="fhg-muted" style={{ marginBottom: 12 }}>Add ChurchTrac's Income Statement, Balance Sheet and Fund Sheet for the same dates, saved as CSV or Excel, or typed in. Every line should match to the cent before you bring the books in.</p>
                   <div className="fhg-fields">
                     {reportSlot("Income Statement", totals.income, (r) => setTotals((t) => ({ ...t, income: r })))}
                     <Field label="From"><input type="date" value={totals.from} onChange={(e) => setTotals((t) => ({ ...t, from: e.target.value }))} /></Field>

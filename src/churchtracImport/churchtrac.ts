@@ -197,6 +197,8 @@ const isGiftType = (v: string) => /^(cash|card|ach|check|credit card|debit card|
 type Check<F> = Partial<Record<F & string, (v: string) => boolean>>;
 const PEOPLE_CHECKS: Check<PeopleField> = { email: isEmail, homePhone: isPhone, mobilePhone: isPhone, workPhone: isPhone, zip: isZip, state: isState, birthDate: (v) => parseDate(v) !== null, familyRole: isRole, gender: isGender };
 const GIFT_CHECKS: Check<GiftField> = { date: (v) => parseDate(v) !== null, amount: isMoney, fee: isMoney, email: isEmail, type: isGiftType };
+// Checking our assumed order, any amount will do: Excel keeps $150.00 as the number 150, so there is no $ or point to see.
+const ASSUMED_CHECKS: Check<GiftField> = { ...GIFT_CHECKS, amount: (v) => parseCents(v) !== null, fee: (v) => parseCents(v) !== null };
 
 const HEADER_WORDS: Record<ImportKind, [RegExp, string][]> = {
   people: [
@@ -266,13 +268,14 @@ export function guessColumns<F extends string>(rows: string[][], kind: ImportKin
   const data = rows;
   const assumed = (kind === "people" ? ASSUMED_PEOPLE_COLUMNS : ASSUMED_GIFT_COLUMNS) as string[];
   const checks = (kind === "people" ? PEOPLE_CHECKS : GIFT_CHECKS) as Record<string, (v: string) => boolean>;
+  const assumedChecks = (kind === "people" ? PEOPLE_CHECKS : ASSUMED_CHECKS) as Record<string, (v: string) => boolean>;
   const out: string[] = [];
   const used = new Set<string>();
   for (let i = 0; i < n; i++) {
     const values = sample(data, i);
     let pick = "skip";
     const a = n === assumed.length ? assumed[i] : null;
-    if (a && (!checks[a] || values.length === 0 || fits(values, checks[a]))) pick = a;
+    if (a && (!assumedChecks[a] || values.length === 0 || fits(values, assumedChecks[a]))) pick = a;
     else {
       const order = kind === "people" ? [
         "email", "birthDate", "zip", "state", "familyRole", "gender", "mobilePhone", "homePhone"
@@ -478,10 +481,58 @@ export function readGifts(rows: string[][], mapping: GiftField[], firstRow = 1):
   return { gifts, problems };
 }
 
+// ---------- split gifts ----------
+
+/** One ChurchTrac category's share of a gift. */
+export interface GiftPart { row: number; category: string; cents: number; feeCents: number; memo: string }
+
+/** One gift as it is saved: a single donation, with one part per ChurchTrac category it was split across. */
+export interface ImportDonation {
+  row: number; rows: number[]; date: string; giver: string; envelope: string; email: string;
+  cents: number; feeCents: number; method: Method; methodDetails: string; parts: GiftPart[];
+}
+
+const hasGiver = (g: Pick<ImportGift, "giver" | "envelope" | "email">) => !!(g.envelope || g.email || (g.giver && !NO_NAME.test(g.giver.trim())));
+
+/**
+ * ChurchTrac lists a gift split across categories (say $200 tithe and $25 missions on one check) as one row per
+ * category. Those rows come back together as ONE gift with a part per category, by this rule:
+ * rows next to each other in the file (no row between them, not even one left out) with the same date, the same
+ * giver (name, envelope and email), the same method and the same check or reference number are one gift, as long
+ * as each row has a category the gift doesn't have yet.
+ * ASSUMPTION, to check against a real export: ChurchTrac prints a split gift's rows together, one per category,
+ * and two separate gifts from one giver on one day differ in check number or method or sit apart in the file.
+ * A repeated category starts a new gift, so two identical gifts stay two. Rows without a giver (loose plate
+ * cash, "Anonymous") are never joined: nothing says they were one gift.
+ */
+export function joinSplitGifts(gifts: ImportGift[]): ImportDonation[] {
+  const out: ImportDonation[] = [];
+  let cur: ImportDonation | null = null;
+  for (const g of gifts) {
+    const part: GiftPart = { row: g.row, category: g.category, cents: g.cents, feeCents: g.feeCents, memo: g.memo };
+    const last = cur ? cur.rows[cur.rows.length - 1] : -1;
+    if (cur && g.row === last + 1 && hasGiver(g) && g.date === cur.date && giverKey(g) === giverKey(cur)
+      && g.method === cur.method && lc(g.methodDetails) === lc(cur.methodDetails) && !cur.parts.some((p) => lc(p.category) === lc(g.category))) {
+      cur.rows.push(g.row);
+      cur.parts.push(part);
+      cur.cents += g.cents;
+      cur.feeCents += g.feeCents;
+      continue;
+    }
+    cur = { row: g.row, rows: [g.row], date: g.date, giver: g.giver, envelope: g.envelope, email: g.email, cents: g.cents, feeCents: g.feeCents, method: g.method, methodDetails: g.methodDetails, parts: [part] };
+    if (!hasGiver(g)) { out.push(cur); cur = null; continue; }
+    out.push(cur);
+  }
+  return out;
+}
+
 export type GiverMatch =
   | { kind: "person"; personId: string; how: "envelope" | "email" | "name" }
   | { kind: "anonymous" }
   | { kind: "review"; candidates: string[] };
+
+/** Giver names that mean nobody in particular. */
+const NO_NAME = /^(anon|anonymous|cash|loose|plate|unknown)\b/i;
 
 const normEnvelope = (s: string | undefined) => (s || "").trim().replace(/^#/, "").replace(/^0+(?=\d)/, "");
 
@@ -491,7 +542,7 @@ export function matchGiver(g: Pick<ImportGift, "giver" | "envelope" | "email">, 
   if (env) { const hit = people.filter((p) => normEnvelope(p.donorNumber) === env); if (hit.length === 1) return { kind: "person", personId: hit[0].id, how: "envelope" }; }
   if (g.email) { const hit = people.filter((p) => lc(p.email) === lc(g.email)); if (hit.length === 1) return { kind: "person", personId: hit[0].id, how: "email" }; }
   const giver = (g.giver || "").trim();
-  if (!giver || /^(anon|anonymous|cash|loose|plate|unknown)\b/i.test(giver)) return env ? { kind: "review", candidates: [] } : { kind: "anonymous" };
+  if (!giver || NO_NAME.test(giver)) return env ? { kind: "review", candidates: [] } : { kind: "anonymous" };
   const { first, last } = splitName(giver);
   const sameLast = people.filter((p) => lc(p.last) === lc(last));
   const exact = sameLast.filter((p) => lc(p.first) === lc(first) || (p.nick && lc(p.nick) === lc(first)));
@@ -505,7 +556,7 @@ export const giverKey = (g: Pick<ImportGift, "giver" | "envelope" | "email">) =>
 export interface GiverGroup { key: string; label: string; envelope: string; count: number; cents: number; match: GiverMatch }
 
 /** One line per distinct giver, with how (or whether) they matched. */
-export function groupGivers(gifts: ImportGift[], people: ExistingPerson[]): GiverGroup[] {
+export function groupGivers(gifts: Pick<ImportGift, "giver" | "envelope" | "email" | "cents">[], people: ExistingPerson[]): GiverGroup[] {
   const map = new Map<string, GiverGroup>();
   for (const g of gifts) {
     const key = giverKey(g);
@@ -547,10 +598,10 @@ export function importedMonths(batches: { name?: string | null }[]): Set<string>
   return out;
 }
 
-export interface MonthPlan { month: string; name: string; gifts: ImportGift[]; cents: number; batchDate: string; already: boolean }
+export interface MonthPlan { month: string; name: string; gifts: ImportDonation[]; cents: number; batchDate: string; already: boolean }
 
-export function groupByMonth(gifts: ImportGift[], already: Set<string>): MonthPlan[] {
-  const map = new Map<string, ImportGift[]>();
+export function groupByMonth(gifts: ImportDonation[], already: Set<string>): MonthPlan[] {
+  const map = new Map<string, ImportDonation[]>();
   for (const g of gifts) { const m = g.date.slice(0, 7); map.set(m, [...(map.get(m) || []), g]); }
   return [...map.entries()].sort(([a], [b]) => b.localeCompare(a)).map(([month, list]) => ({
     month,
@@ -562,19 +613,28 @@ export function groupByMonth(gifts: ImportGift[], already: Set<string>): MonthPl
   }));
 }
 
-/** The body for POST /giving/donations. personId null = anonymous. */
-export function donationPayload(g: ImportGift, batchId: string, personId: string | null, fundId: string) {
-  const amount = g.cents / 100;
-  const notes = ["From ChurchTrac", g.category !== "(no category)" ? `category ${g.category}` : "", g.feeCents ? `fee ${money(g.feeCents)}` : "", g.memo].filter(Boolean).join(" · ");
+/**
+ * The body for POST /giving/donations: one donation, one fund line per fund (parts whose categories go to the
+ * same fund are added together). personId null = anonymous. `fundFor` gives the fund chosen for a category.
+ */
+export function donationPayload(g: ImportDonation, batchId: string, personId: string | null, fundFor: (category: string) => string) {
+  const byFund = new Map<string, number>();
+  for (const p of g.parts) { const f = fundFor(p.category); byFund.set(f, (byFund.get(f) ?? 0) + p.cents); }
+  const named = g.parts.filter((p) => p.category !== "(no category)");
+  const categories = g.parts.length > 1
+    ? `split: ${g.parts.map((p) => `${p.category} ${money(p.cents)}`).join(", ")}`
+    : named.length ? `category ${named[0].category}` : "";
+  const memos = [...new Set(g.parts.map((p) => p.memo).filter(Boolean))].join("; ");
+  const notes = ["From ChurchTrac", categories, g.feeCents ? `fee ${money(g.feeCents)}` : "", memos].filter(Boolean).join(" · ");
   return {
     batchId,
     personId,
     donationDate: g.date + "T12:00:00.000Z",
-    amount,
+    amount: g.cents / 100,
     method: g.method === "Other" ? (g.methodDetails || "Other") : g.method,
     methodDetails: g.method === "Other" ? "" : g.methodDetails,
     notes,
-    fundDonations: [{ fundId, amount }]
+    fundDonations: [...byFund].map(([fundId, cents]) => ({ fundId, amount: cents / 100 }))
   };
 }
 

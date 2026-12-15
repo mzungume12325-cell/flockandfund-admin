@@ -6,9 +6,10 @@ import { Badge, ErrorNote, PageTop } from "../accounting/ui";
 import { acctGet, type Status } from "../accounting/api";
 import {
   BATCH_PREFIX, GIFT_FIELDS, PEOPLE_FIELDS, chunk, columnCount, donationPayload, groupByMonth, groupGivers, giverKey, guessColumns, guessFund, importedMonths,
-  looksLikeHeader, missingFields, money, parseCsv, personPayload, planPeople, readGifts, readPeople,
+  joinSplitGifts, looksLikeHeader, missingFields, money, parseCsv, personPayload, planPeople, readGifts, readPeople,
   type ExistingPerson, type Fund, type GiftField, type GiverGroup, type ImportKind, type PeopleField
 } from "./churchtrac";
+import { SPREADSHEET_ACCEPT, readSpreadsheet, type Sheet } from "./spreadsheet";
 
 // Flock & Fund: "Bring in from ChurchTrac". Staff upload ChurchTrac's CSV exports (everyone, and gifts by date),
 // say which column is which (the files have no column names), check what will come in, and save it through the
@@ -22,8 +23,8 @@ interface Loaded { people: (ExistingPerson & { display: string })[]; funds: Fund
 interface Result { kind: ImportKind; text: string; partial?: boolean }
 
 const KIND_TEXT: Record<ImportKind, { title: string; how: string; button: string; tip: string }> = {
-  people: { title: "People and families", how: "In ChurchTrac, run the report that lists everyone and save it as a CSV file.", button: "Choose the people file", tip: "People already in your list are left as they are." },
-  gifts: { title: "Past gifts", how: "Run the giving report that lists each gift by date, and save it as a CSV file.", button: "Choose the gifts file", tip: "Bring people in first, so each gift finds its giver." }
+  people: { title: "People and families", how: "In ChurchTrac, run the report that lists everyone and save it as a CSV or Excel file.", button: "Choose the people file", tip: "People already in your list are left as they are." },
+  gifts: { title: "Past gifts", how: "Run the giving report that lists each gift by date, and save it as a CSV or Excel file.", button: "Choose the gifts file", tip: "Bring people in first, so each gift finds its giver." }
 };
 const HOW: Record<string, string> = { envelope: "by envelope number", email: "by email", name: "by name" };
 
@@ -63,6 +64,8 @@ export const ChurchTracImportPage: React.FC = () => {
   const [kind, setKind] = React.useState<ImportKind>("people");
   const [fileName, setFileName] = React.useState("");
   const [rows, setRows] = React.useState<string[][]>([]);
+  const [sheets, setSheets] = React.useState<Sheet[]>([]);
+  const [sheet, setSheet] = React.useState(0);
   const [hasHeader, setHasHeader] = React.useState(false);
   const [mapping, setMapping] = React.useState<string[]>([]);
   const [loaded, setLoaded] = React.useState<Loaded | null>(null);
@@ -79,18 +82,26 @@ export const ChurchTracImportPage: React.FC = () => {
   const firstRow = hasHeader ? 2 : 1;
 
   const pick = (k: ImportKind) => { setKind(k); setError(null); fileInput.current?.click(); };
+  const takeRows = (parsed: string[][]) => {
+    const header = looksLikeHeader(parsed[0], kind);
+    setRows(parsed); setHasHeader(header);
+    setMapping(guessColumns(parsed, kind, header));
+  };
   const onFile = async (e: React.ChangeEvent<HTMLInputElement>) => {
     const file = e.target.files?.[0];
     e.target.value = "";
     if (!file) return;
-    if (!/\.(csv|txt)$/i.test(file.name)) { setError("Please choose a CSV file. In Excel, use File, Save As, and pick CSV, then choose that file here."); return; }
-    const parsed = parseCsv(await file.text());
-    if (!parsed.length) { setError("That file is empty."); return; }
-    const header = looksLikeHeader(parsed[0], kind);
-    setFileName(file.name); setRows(parsed); setHasHeader(header);
-    setMapping(guessColumns(parsed, kind, header));
+    let read: Sheet[];
+    setBusy("Reading");
+    try { read = await readSpreadsheet(file, parseCsv); } catch (err) { setError((err as Error).message); return; } finally { setBusy(null); }
+    // An Excel file opens on its first sheet; when that one is empty, on the first sheet with rows.
+    const first = read.findIndex((s) => s.rows.length > 0);
+    if (first < 0) { setError("That file is empty."); return; }
+    setFileName(file.name); setSheets(read); setSheet(first);
+    takeRows(read[first].rows);
     setError(null); setStep("columns");
   };
+  const pickSheet = (i: number) => { setSheet(i); if (sheets[i].rows.length) takeRows(sheets[i].rows); else { setRows([]); setMapping([]); } };
   const toggleHeader = (on: boolean) => { setHasHeader(on); setMapping(guessColumns(rows, kind, on)); };
 
   const toCheck = async () => {
@@ -99,9 +110,9 @@ export const ChurchTracImportPage: React.FC = () => {
       const l = await loadEverything();
       setLoaded(l);
       if (kind === "gifts") {
-        const { gifts } = readGifts(data, mapping as GiftField[], firstRow);
+        const gifts = joinSplitGifts(readGifts(data, mapping as GiftField[], firstRow).gifts);
         const f: Record<string, string> = {};
-        for (const c of new Set(gifts.map((g) => g.category))) f[c] = fundFor[c] ?? guessFund(c, l.funds);
+        for (const c of new Set(gifts.flatMap((g) => g.parts.map((p) => p.category)))) f[c] = fundFor[c] ?? guessFund(c, l.funds);
         setFundFor(f);
         const g: Record<string, string> = {};
         for (const grp of groupGivers(gifts, l.people)) g[grp.key] = giverFor[grp.key] ?? (grp.match.kind === "person" ? grp.match.personId : grp.match.kind === "anonymous" ? "anonymous" : "");
@@ -111,14 +122,14 @@ export const ChurchTracImportPage: React.FC = () => {
     } catch (e) { setError((e as Error).message || "Couldn't load your church's people and funds. Try again."); } finally { setBusy(null); }
   };
 
-  const startOver = () => { setStep("start"); setRows([]); setFileName(""); setResult(null); setError(null); };
+  const startOver = () => { setStep("start"); setRows([]); setSheets([]); setSheet(0); setFileName(""); setResult(null); setError(null); };
   // "Start again" links to this same address: a new visit starts over.
   const location = useLocation();
   React.useEffect(() => { startOver(); }, [location.key]);
 
   // ---------- screens ----------
 
-  const hidden = <input ref={fileInput} type="file" accept=".csv,text/csv" style={{ display: "none" }} onChange={onFile} data-testid="ct-file" />;
+  const hidden = <input ref={fileInput} type="file" accept={SPREADSHEET_ACCEPT} style={{ display: "none" }} onChange={onFile} data-testid="ct-file" />;
 
   if (step === "start" || step === "done") {
     return (
@@ -185,6 +196,15 @@ export const ChurchTracImportPage: React.FC = () => {
           <div className="fhg-cols">
             <section className="fhg-card" style={{ display: "grid", gap: 12 }}>
               <div style={{ display: "flex", gap: 8, alignItems: "center", flexWrap: "wrap" }}><strong data-testid="ct-file-name">{fileName}</strong><Badge>{plural(data.length, "row")}</Badge></div>
+              {sheets.length > 1 && (
+                <label style={{ display: "flex", gap: 10, alignItems: "center", flexWrap: "wrap" }}>
+                  <span>This file has {sheets.length} sheets. Bring in from</span>
+                  <select className="fhg-input tight" style={{ width: 220 }} value={sheet} onChange={(e) => pickSheet(Number(e.target.value))} data-testid="ct-sheet">
+                    {sheets.map((s, i) => <option key={i} value={i}>{s.name || `Sheet ${i + 1}`}{s.rows.length ? "" : " (empty)"}</option>)}
+                  </select>
+                </label>
+              )}
+              {rows.length === 0 && <div className="fhg-note warn" style={{ marginTop: 0 }}>This sheet is empty. Pick another one.</div>}
               <label style={{ display: "flex", gap: 10, alignItems: "center", cursor: "pointer" }}>
                 <input type="checkbox" className="fhg-check" checked={hasHeader} onChange={(e) => toggleHeader(e.target.checked)} data-testid="ct-header" />
                 <span>The first row holds column names, not a {kind === "people" ? "person" : "gift"}</span>
@@ -296,17 +316,21 @@ export const ChurchTracImportPage: React.FC = () => {
   }
 
   // gifts
-  const { gifts, problems } = readGifts(data, mapping as GiftField[], firstRow);
+  const { gifts: giftRows, problems } = readGifts(data, mapping as GiftField[], firstRow);
+  // A gift split across categories is several rows in ChurchTrac and one gift here (joinSplitGifts says how).
+  const gifts = joinSplitGifts(giftRows);
+  const splitCount = gifts.filter((g) => g.parts.length > 1).length;
   const givers = groupGivers(gifts, loaded.people);
   const months = groupByMonth(gifts, importedMonths(loaded.batches));
   const fresh = months.filter((m) => !m.already);
   const freshGifts = fresh.flatMap((m) => m.gifts);
   const freshCents = freshGifts.reduce((a, g) => a + g.cents, 0);
-  const categories = [...new Set(gifts.map((g) => g.category))];
+  const parts = gifts.flatMap((g) => g.parts);
+  const categories = [...new Set(parts.map((p) => p.category))];
   const toCheckList = givers.filter((g) => g.match.kind === "review");
   const matched = givers.filter((g) => g.match.kind !== "review");
   const undecided = toCheckList.filter((g) => !giverFor[g.key]).length;
-  const unmapped = categories.filter((c) => freshGifts.some((g) => g.category === c) && !fundFor[c]).length;
+  const unmapped = categories.filter((c) => freshGifts.some((g) => g.parts.some((p) => p.category === c)) && !fundFor[c]).length;
   const dates = gifts.map((g) => g.date).sort();
   const shortDay = (iso: string) => new Date(iso + "T12:00:00").toLocaleDateString("en-US", { month: "short", day: "numeric", year: "numeric" });
   const inBooks = loaded.booksFrom ? freshGifts.filter((g) => g.date > loaded.booksFrom!) : [];
@@ -336,7 +360,7 @@ export const ChurchTracImportPage: React.FC = () => {
       for (const m of todo) {
         const [batch] = await ApiHelper.post("/donationbatches", [{ name: m.name, batchDate: m.batchDate }], "GivingApi") as { id: string }[];
         made++;
-        const bodies = m.gifts.map((g) => { const who = giverFor[giverKey(g)]; return donationPayload(g, batch.id, who && who !== "anonymous" ? who : null, fundFor[g.category]); });
+        const bodies = m.gifts.map((g) => { const who = giverFor[giverKey(g)]; return donationPayload(g, batch.id, who && who !== "anonymous" ? who : null, (c) => fundFor[c]); });
         for (const part of chunk(bodies, 50)) {
           await ApiHelper.post("/donations", part, "GivingApi");
           saved += part.length;
@@ -371,8 +395,9 @@ export const ChurchTracImportPage: React.FC = () => {
             <section className="fhg-card" data-testid="ct-categories">
               <h2 className="fhg-h2">Where each category goes</h2>
               <p className="fhg-muted" style={{ marginBottom: 4 }}>Each ChurchTrac category becomes gifts to one of your funds.</p>
+              {splitCount > 0 && <p className="fhg-small fhg-muted" style={{ marginBottom: 4 }} data-testid="ct-splits">{plural(splitCount, "gift")} {splitCount === 1 ? "was" : "were"} split across categories in ChurchTrac. Each comes in as one gift, with its amount shared between the funds you choose.</p>}
               {categories.map((c) => {
-                const list = gifts.filter((g) => g.category === c);
+                const list = parts.filter((p) => p.category === c);
                 return (
                   <Line key={c} title={c} detail={`${plural(list.length, "gift")} · ${money(list.reduce((a, g) => a + g.cents, 0))}`}>
                     <select className="fhg-input tight" style={{ width: 220 }} aria-label={`Fund for ${c}`} value={fundFor[c] || ""} onChange={(e) => setFundFor((m) => ({ ...m, [c]: e.target.value }))} data-testid="ct-fund-pick">
