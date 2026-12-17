@@ -1,5 +1,5 @@
 import { useEffect, useState } from "react";
-import { Link, useNavigate, useParams } from "react-router-dom";
+import { Link, useNavigate, useParams, useSearchParams } from "react-router-dom";
 import { Typography, Box, Stack, Button } from "@mui/material";
 import { ApiHelper, UserHelper, Loading, Locale, Permissions } from "@churchapps/apphelper";
 import { type CuratedCalendarInterface, type GroupInterface, type CuratedEventInterface } from "@churchapps/helpers";
@@ -41,6 +41,15 @@ export const CalendarPage = () => {
   const { confirm, ConfirmDialogElement } = useConfirmDelete();
   const denied = useRequirePermission(Permissions.contentApi.content.edit);
   const pendingApprovals = usePendingApprovalsCount();
+  // ?new=1 (Home > Create an event) opens the new-event form straight away; the address is then cleaned up.
+  const [searchParams, setSearchParams] = useSearchParams();
+  useEffect(() => {
+    if (searchParams.get("new") !== "1") return;
+    setShowNewEvent(true);
+    const next = new URLSearchParams(searchParams);
+    next.delete("new");
+    setSearchParams(next, { replace: true });
+  }, [searchParams, setSearchParams]);
 
   const curatedCalendarId = params.id;
 

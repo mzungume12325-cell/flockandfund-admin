@@ -435,6 +435,7 @@
       "end": "Ende",
       "eventTitle": "Titel",
       "group": "Gruppe",
+      "groupNeeded": "Wählen Sie eine Gruppe, um die Veranstaltung zu speichern.",
       "location": "Ort",
       "locationHint": "Optional. Wo die Veranstaltung stattfindet, wenn sie nicht in einem gebuchten Raum ist, z. B. Stadtpark, Pavillon 3.",
       "monthly": "Monatlich",

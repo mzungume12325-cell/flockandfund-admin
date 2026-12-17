@@ -16,4 +16,6 @@ export const clickableRowSx: SxProps<Theme> = {
 export const numericCellSx: SxProps<Theme> = { textAlign: "right", fontVariantNumeric: "tabular-nums", whiteSpace: "nowrap" };
 
 // Wrap a Table so narrow screens scroll the table, not the page. Add role="region", aria-label and tabIndex={0} on the wrapper.
-export const tableScrollSx: SxProps<Theme> = { overflowX: "auto", width: "100%" };
+// Flock & Fund: it is also a size container ("ff-table"), so shell.css can tighten the cells when the table sits in a
+// narrow column beside the side menu instead of pushing its last column (Edit, Receipt...) out of view.
+export const tableScrollSx: SxProps<Theme> = { overflowX: "auto", width: "100%", containerType: "inline-size", containerName: "ff-table" };

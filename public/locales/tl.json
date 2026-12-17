@@ -435,6 +435,7 @@
       "end": "Katapusan",
       "eventTitle": "Pamagat",
       "group": "Grupo",
+      "groupNeeded": "Pumili ng grupo para ma-save ang event na ito.",
       "location": "Lokasyon",
       "locationHint": "Opsyonal. Kung saan gaganapin ang kaganapan kapag wala ito sa naka-book na silid, hal. City Park, shelter 3.",
       "monthly": "Buwanang",

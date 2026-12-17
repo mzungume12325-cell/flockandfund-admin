@@ -74,21 +74,10 @@ button:focus-visible,
   font-size: 1.05rem !important;
 }
 
-/* Table row actions: revealed on row hover/focus, always visible on touch (design standards §6) */
+/* Table row actions (Approve, Edit, Receipt...): always shown. Flock & Fund: B1 hid them until the row was
+   hovered, so staff took them for missing or cut off; they stay on one line so the column never squeezes them. */
 .rowActions {
-  opacity: 0;
-  transition: opacity 0.15s;
-}
-
-tr:hover .rowActions,
-.rowActions:focus-within {
-  opacity: 1;
-}
-
-@media (hover: none) {
-  .rowActions {
-    opacity: 1;
-  }
+  white-space: nowrap;
 }
 
 img {

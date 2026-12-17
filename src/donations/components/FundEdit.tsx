@@ -3,6 +3,7 @@ import { useForm, Controller, useWatch } from "react-hook-form";
 import { Checkbox, FormControlLabel, Grid, TextField, Typography } from "@mui/material";
 import { ApiHelper, ErrorMessages, Locale } from "@churchapps/apphelper";
 import { type FundInterface } from "@churchapps/helpers";
+import { useQueryClient } from "@tanstack/react-query";
 import { FormCard } from "../../components/ui";
 import { useErrorSummary, useConfirmDelete } from "../../hooks";
 import { CustomSlot, useEditScreenFields, useFormCustomization, type ResolvedFieldOverride, useCustomValuesSaver } from "../../customizations";
@@ -35,6 +36,7 @@ export const FundEdit: React.FC<Props> = (props) => {
   const e = formState.errors;
   const summaryErrors = useErrorSummary(formState.errors, ["fundName", "description"]);
   const { confirm, ConfirmDialogElement } = useConfirmDelete();
+  const queryClient = useQueryClient();
   const [customErrors, setCustomErrors] = React.useState<string[]>([]);
   const fundId = props.fund?.id || null;
   const extra = useEditScreenFields({ screenId: "fund.edit", entityId: fundId, record: props.fund });
@@ -67,7 +69,10 @@ export const FundEdit: React.FC<Props> = (props) => {
 
   const handleDelete = async () => {
     if (await confirm(Locale.label("donations.fundEdit.confirmMsg"))) {
-      ApiHelper.delete("/funds/" + props.fund.id, "GivingApi").then(() => props.updatedFunction());
+      await ApiHelper.delete("/funds/" + props.fund.id, "GivingApi");
+      // Take it out of every fund list sharing this cache straight away; the list page then refetches.
+      queryClient.setQueryData<FundInterface[]>(["/funds", "GivingApi"], (old) => old?.filter((f) => f.id !== props.fund.id));
+      props.updatedFunction();
     }
   };
 
@@ -77,10 +82,10 @@ export const FundEdit: React.FC<Props> = (props) => {
       <FormCard
         id="fundsBox"
         icon="volunteer_activism"
-        title={Locale.label("common.edit")}
+        title={fundId ? Locale.label("common.edit") : Locale.label("donations.fundsPage.addFund")}
         onCancel={props.updatedFunction}
         onSave={handleSubmit(onValid)}
-        onDelete={props.fund?.id === "" ? undefined : handleDelete}
+        onDelete={fundId ? handleDelete : undefined}
         help="docs/b1-admin/donations/">
         <ErrorMessages errors={customErrors.length ? [...summaryErrors, ...customErrors] : summaryErrors} />
         {!nameO.hidden && <TextField fullWidth label={nameO.label ?? Locale.label("common.name")} placeholder={nameO.placeholder ?? Locale.label("placeholders.fund.name")} data-testid="fund-name-input" aria-label={Locale.label("donations.fundEdit.ariaFundName")} error={!!e.fundName} helperText={e.fundName?.message ?? nameO.helperText} inputProps={nameO.readOnly ? { readOnly: true } : undefined} {...register("fundName", requiredRule(nameO, true, Locale.label("donations.fundEdit.errBlank")))} />}

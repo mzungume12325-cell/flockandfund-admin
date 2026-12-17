@@ -1,5 +1,6 @@
 import React from "react";
 import { Link } from "react-router-dom";
+import { ApiHelper, UserHelper } from "@churchapps/apphelper";
 import { acctGet, acctPost, type Chart, type GivingFund, type Status } from "./api";
 import { firstOfMonth, longDate, money, parseMoney } from "./format";
 import { access } from "./access";
@@ -12,15 +13,31 @@ const MONTHS = [
   "January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"
 ];
 
-function timeZones(): string[] {
+function timeZones(chosen?: string): string[] {
   const mine = Intl.DateTimeFormat().resolvedOptions().timeZone;
   let all: string[] = [];
   try { all = (Intl as unknown as { supportedValuesOf(k: string): string[] }).supportedValuesOf("timeZone"); } catch { /* older browser */ }
   return [
     ...new Set([
-      mine, "America/New_York", "America/Chicago", "America/Denver", "America/Phoenix", "America/Los_Angeles", "America/Anchorage", "Pacific/Honolulu", ...all
+      // The chosen zone is always listed, so a stored value outside the browser's list (such as "UTC") still shows.
+      ...(chosen ? [chosen] : []), mine, "America/New_York", "America/Chicago", "America/Denver", "America/Phoenix", "America/Los_Angeles", "America/Anchorage", "Pacific/Honolulu", ...all
     ])
   ];
+}
+
+const realZone = (z: unknown): string | null => {
+  if (typeof z !== "string" || !z) return null;
+  try { new Intl.DateTimeFormat("en-US", { timeZone: z }); return z; } catch { return null; }
+};
+
+/** The church's own time zone, else its first campus's that has one; null when neither is set. */
+async function churchTimeZone(): Promise<string | null> {
+  const churchId = UserHelper.currentUserChurch?.church?.id;
+  const church = churchId ? await ApiHelper.get("/churches/" + churchId, "MembershipApi").catch(() => null) as { timeZone?: string } | null : null;
+  const own = realZone(church?.timeZone);
+  if (own) return own;
+  const campuses = await ApiHelper.get("/campuses", "MembershipApi").catch(() => []) as { timezone?: string }[];
+  return (Array.isArray(campuses) ? campuses : []).map((c) => realZone(c.timezone)).find(Boolean) ?? null;
 }
 
 export const SetupPage: React.FC<{ status: Status; onDone: () => void }> = ({ status, onDone }) => {
@@ -32,6 +49,14 @@ export const SetupPage: React.FC<{ status: Status; onDone: () => void }> = ({ st
 const SwitchOnStep: React.FC<{ onDone: () => void; resume?: Status["settings"] }> = ({ onDone, resume }) => {
   const funds = useLoad(() => acctGet<GivingFund[]>("/setup/giving-funds"));
   const [timeZone, setTimeZone] = React.useState(() => resume?.timeZone ?? Intl.DateTimeFormat().resolvedOptions().timeZone);
+  // Start from the church's or campus's time zone rather than this computer's (which may be set to UTC); a choice made meanwhile wins.
+  const zonePicked = React.useRef(false);
+  React.useEffect(() => {
+    if (resume) return;
+    let live = true;
+    churchTimeZone().then((z) => { if (live && z && !zonePicked.current) setTimeZone(z); });
+    return () => { live = false; };
+  }, [resume]);
   const [month, setMonth] = React.useState(resume?.fiscalYearStartMonth ?? 1);
   const [bankName, setBankName] = React.useState("");
   const [last4, setLast4] = React.useState("");
@@ -83,7 +108,7 @@ const SwitchOnStep: React.FC<{ onDone: () => void; resume?: Status["settings"] }
             <section className="fhg-card">
               <div className="fhg-fields">
                 <Field label="Time zone">
-                  <select disabled={!!resume} value={timeZone} onChange={(e) => setTimeZone(e.target.value)}>{timeZones().map((z) => <option key={z} value={z}>{z.replace(/_/g, " ")}</option>)}</select>
+                  <select disabled={!!resume} value={timeZone} onChange={(e) => { zonePicked.current = true; setTimeZone(e.target.value); }}>{timeZones(timeZone).map((z) => <option key={z} value={z}>{z.replace(/_/g, " ")}</option>)}</select>
                 </Field>
                 <Field label="Budget year starts in">
                   <select disabled={!!resume} value={month} onChange={(e) => setMonth(Number(e.target.value))}>{MONTHS.map((m, i) => <option key={m} value={i + 1}>{m}</option>)}</select>

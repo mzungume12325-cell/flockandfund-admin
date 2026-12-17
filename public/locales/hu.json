@@ -435,6 +435,7 @@
       "end": "Vége",
       "eventTitle": "Cím",
       "group": "Csoport",
+      "groupNeeded": "Az esemény mentéséhez válasszon csoportot.",
       "location": "Helyszín",
       "locationHint": "Nem kötelező. Az esemény helyszíne, ha nem lefoglalt teremben van, pl. Városliget, 3-as pavilon.",
       "monthly": "Havonta",

@@ -8,6 +8,17 @@
 .ff-shell.wide .ff-main { margin-left: 256px; }
 .ff-shell.collapsed .ff-main { margin-left: 72px; }
 .ff-content { flex: 1; min-width: 0; }
+/* Many B1 tables carry a fixed min-width of 650px. Beside the side menu a table in a two-column page is narrower
+   than that, so its last column (Edit, Receipt, Approve...) was pushed out of view. With the menu showing, tables
+   shrink to their content instead and still scroll sideways when they truly can't fit. */
+.ff-shell:not(.narrow) .ff-content .MuiTable-root { min-width: 0 !important; }
+/* A table in a column narrower than 680px (tableScrollSx makes its wrapper the "ff-table" container) gets
+   tighter cells, so a six- or seven-column list still shows its actions at 1280px. */
+@container ff-table (max-width: 680px) {
+  .MuiTableCell-root:not(.MuiTableCell-paddingCheckbox) { padding-left: 8px; padding-right: 8px; }
+  .MuiTableCell-root:first-of-type:not(.MuiTableCell-paddingCheckbox) { padding-left: 16px; }
+  .MuiTableCell-root:last-of-type { padding-right: 16px; }
+}
 
 .ff-side-inner { height: 100%; display: flex; flex-direction: column; padding: 16px 12px 12px; overflow-y: auto; overflow-x: hidden; font-family: var(--b1-font); }
 .ff-drawer { width: 320px; max-width: 88vw; background: var(--b1-surface) !important; }

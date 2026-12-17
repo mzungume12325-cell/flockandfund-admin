@@ -435,6 +435,7 @@
       "end": "Slutt",
       "eventTitle": "Tittel",
       "group": "Gruppe",
+      "groupNeeded": "Velg en gruppe for å lagre arrangementet.",
       "location": "Sted",
       "locationHint": "Valgfritt. Hvor arrangementet holdes når det ikke er i et booket rom, f.eks. Byparken, gapahuk 3.",
       "monthly": "Månedlig",

@@ -435,6 +435,7 @@
       "end": "종료",
       "eventTitle": "제목",
       "group": "그룹",
+      "groupNeeded": "이 일정을 저장하려면 그룹을 선택하세요.",
       "location": "장소",
       "locationHint": "선택 사항. 예약된 방이 아닌 곳에서 이벤트가 열리는 장소입니다(예: 시립 공원 3번 쉼터).",
       "monthly": "매월",

@@ -435,6 +435,7 @@
       "end": "Término",
       "eventTitle": "Título",
       "group": "Grupo",
+      "groupNeeded": "Escolha um grupo para salvar este evento.",
       "location": "Local",
       "locationHint": "Opcional. Onde o evento acontece quando não é em uma sala reservada, por exemplo, Parque Municipal, quiosque 3.",
       "monthly": "Mensal",

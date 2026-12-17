@@ -73,12 +73,14 @@ export const Donations: React.FC<Props> = ({ currency = "usd", ...props }) => {
   const hasEditPermission = React.useMemo(() => UserHelper.checkAccess(Permissions.givingApi.donations.edit), []);
   const canEdit = props.canEdit ?? hasEditPermission;
 
+  // Flock & Fund: one "Memo / Notes" column (the memo the giver sees on statements, the staff note under it in grey)
+  // instead of two half-empty ones, and a Fund column so a batch can be checked against the funds at a glance.
   const nativeLabels: Record<string, string> = {
     method: Locale.label("donations.donations.method"),
     donor: Locale.label("common.name"),
     date: Locale.label("donations.donations.date"),
-    memo: Locale.label("donations.donations.memo"),
-    notes: Locale.label("donations.donations.notes"),
+    fund: Locale.label("donations.donationEdit.fund"),
+    memo: Locale.label("donations.donations.memo") + " / " + Locale.label("donations.donations.notes"),
     amount: Locale.label("donations.donations.amt"),
     edit: ""
   };
@@ -88,8 +90,8 @@ export const Donations: React.FC<Props> = ({ currency = "usd", ...props }) => {
       { id: "method", label: nativeLabels.method },
       { id: "donor", label: nativeLabels.donor },
       { id: "date", label: nativeLabels.date },
+      { id: "fund", label: nativeLabels.fund },
       { id: "memo", label: nativeLabels.memo },
-      { id: "notes", label: nativeLabels.notes },
       { id: "amount", label: nativeLabels.amount },
       { id: "edit", label: "" }
     ],
@@ -153,6 +155,19 @@ export const Donations: React.FC<Props> = ({ currency = "usd", ...props }) => {
     [donations, currency, rates]
   );
 
+  // Fund names per gift; a gift split across funds lists each fund once, in the order it was keyed.
+  const fundNamesByDonation = React.useMemo(() => {
+    const byId = new Map<string, string[]>();
+    fundDonations.forEach((fd) => {
+      if (!fd.donationId) return;
+      const name = ArrayHelper.getOne(funds, "id", fd.fundId)?.name || "";
+      const list = byId.get(fd.donationId) || [];
+      if (name && !list.includes(name)) list.push(name);
+      byId.set(fd.donationId, list);
+    });
+    return byId;
+  }, [fundDonations, funds]);
+
   const getTableHeader = React.useCallback(() => {
     if (props.funds.length === 0 || !donations || donations.length === 0) {
       return null;
@@ -181,8 +196,8 @@ export const Donations: React.FC<Props> = ({ currency = "usd", ...props }) => {
           <TableCell>{Locale.label("donations.donations.method")}</TableCell>
           <TableCell>{Locale.label("common.name")}</TableCell>
           <TableCell>{Locale.label("donations.donations.date")}</TableCell>
-          <TableCell>{Locale.label("donations.donations.memo")}</TableCell>
-          <TableCell>{Locale.label("donations.donations.notes")}</TableCell>
+          <TableCell>{nativeLabels.fund}</TableCell>
+          <TableCell>{nativeLabels.memo}</TableCell>
           <TableCell align="right" sx={numericCellSx}>{Locale.label("donations.donations.amt")}</TableCell>
           <TableCell align="right" />
         </TableRow>
@@ -229,18 +244,25 @@ export const Donations: React.FC<Props> = ({ currency = "usd", ...props }) => {
             {d.entryTime && <Typography variant="caption" color="text.secondary" sx={{ display: "block" }} data-testid="donation-entered-at">{Locale.label("donations.donations.enteredAt").replace("{time}", DateHelper.prettyDateTime(new Date(d.entryTime)))}</Typography>}
           </TableCell>
         ),
-        memo: (
-          <TableCell key="memo">
-            <Typography variant="body2" sx={{ maxWidth: 240, whiteSpace: "pre-wrap", overflowWrap: "anywhere" }} data-testid="donation-memo">
-              {d.memo || ""}
+        fund: (
+          <TableCell key="fund">
+            <Typography variant="body2" sx={{ maxWidth: 200, minWidth: 96, overflowWrap: "break-word" }} data-testid="donation-fund">
+              {(fundNamesByDonation.get(d.id || "") || []).join(", ")}
             </Typography>
           </TableCell>
         ),
-        notes: (
-          <TableCell key="notes">
-            <Typography variant="body2" sx={{ maxWidth: 360, whiteSpace: "pre-wrap", overflowWrap: "anywhere", color: "text.secondary" }}>
-              {d.notes || ""}
-            </Typography>
+        memo: (
+          <TableCell key="memo">
+            {d.memo && (
+              <Typography variant="body2" sx={{ maxWidth: 280, whiteSpace: "pre-wrap", minWidth: 96, overflowWrap: "break-word" }} data-testid="donation-memo">
+                {d.memo}
+              </Typography>
+            )}
+            {d.notes && (
+              <Typography variant="caption" color="text.secondary" sx={{ display: "block", maxWidth: 280, whiteSpace: "pre-wrap", minWidth: 96, overflowWrap: "break-word" }} data-testid="donation-notes">
+                {d.notes}
+              </Typography>
+            )}
           </TableCell>
         ),
         amount: (
@@ -293,6 +315,8 @@ export const Donations: React.FC<Props> = ({ currency = "usd", ...props }) => {
             {Locale.label("donations.donations.total")}
           </Typography>
         </TableCell>
+        {/* donor, date, fund and memo: the total sits under Amount (it used to land one column early) */}
+        <TableCell></TableCell>
         <TableCell></TableCell>
         <TableCell></TableCell>
         <TableCell></TableCell>
@@ -305,7 +329,7 @@ export const Donations: React.FC<Props> = ({ currency = "usd", ...props }) => {
 
     return rows;
   }, [
-    donations, props.funds.length, canEdit, editFunction, navigate, donationsTotal, isConverted, currency, tc
+    donations, props.funds.length, canEdit, editFunction, navigate, donationsTotal, isConverted, currency, tc, fundNamesByDonation
   ]);
 
   const getPrintContent = React.useCallback(() => {

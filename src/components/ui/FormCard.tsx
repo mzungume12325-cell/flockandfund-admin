@@ -1,6 +1,6 @@
 import React, { type ReactNode } from "react";
 import { Card, Box, Stack, Typography, Button, Icon } from "@mui/material";
-import { HelpIcon, Locale } from "@churchapps/apphelper";
+import { Locale } from "@churchapps/apphelper";
 import { LoadingButton } from "./LoadingButton";
 
 interface FormCardProps {
@@ -8,6 +8,7 @@ interface FormCardProps {
   title: string;
   /** Material icon name ("volunteer_activism") or an icon element. */
   icon?: ReactNode;
+  /** Kept so callers compile; no help button is shown, because B1's help articles live on ChurchApps' site. */
   help?: string;
   children: ReactNode;
   onSave?: () => void;
@@ -35,7 +36,6 @@ export const FormCard: React.FC<FormCardProps> = (props) => {
   return (
     <Card id={props.id} data-testid={props["data-testid"]} elevation={props.elevation} sx={{ mb: props.elevation === 0 ? 0 : 3, position: "relative" }}>
 
-      {props.help && <HelpIcon article={props.help} />}
       <Box className="om-head" sx={{ px: { xs: 2, md: 3 }, pt: { xs: 2, md: 3 }, pb: 2 }}>
         <Stack direction="row" justifyContent="space-between" alignItems="center" spacing={2}>
           <Stack direction="row" spacing={1} alignItems="center" sx={{ minWidth: 0 }}>

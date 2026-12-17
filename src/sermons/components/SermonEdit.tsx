@@ -17,6 +17,8 @@ import { useConfirmDelete } from "../../hooks";
 import { AppDatePicker } from "../../components";
 import { CustomFileUpload } from "../../site/components/CustomFileUpload";
 import { getYouTubeKey } from "../helpers/youTubeKey";
+import { NO_THUMBNAIL, sermonThumbnailSrc } from "../helpers/thumbnailSrc";
+import { EnvironmentHelper } from "../../helpers/EnvironmentHelper";
 
 const AUDIO_ACCEPT = "audio/mpeg,audio/mp4,audio/x-m4a,.mp3,.m4a";
 
@@ -159,6 +161,8 @@ export const SermonEdit: React.FC<Props> = (props) => {
   };
 
   const watchedVideoType = watch("videoType");
+  const siteUrl = EnvironmentHelper.B1Url.replace("{subdomain}", UserHelper.currentUserChurch?.church?.subDomain || "");
+  const thumbnailSrc = sermonThumbnailSrc(thumbnail, siteUrl);
 
   // Flock & Fund: a pasted YouTube link fills in the rest by itself (Figma 87:26); the last id looked up is kept so
   // typing elsewhere does not look it up again.
@@ -225,7 +229,7 @@ export const SermonEdit: React.FC<Props> = (props) => {
 
   switch (watchedVideoType) {
     case "youtube_channel":
-      keyLabel = <>{Locale.label("sermons.sermonEdit.youtubeChannelId")} <span className="description" style={{ float: "right", marginTop: 3, paddingLeft: 5 }}><a target="blank" rel="noreferrer noopener" href="https://support.churchapps.org/docs/b1-admin/sermons/live-streaming">{Locale.label("sermons.sermonEdit.getYourChannelId")}</a></span></>;
+      keyLabel = <>{Locale.label("sermons.sermonEdit.youtubeChannelId")} <span className="description" style={{ float: "right", marginTop: 3, paddingLeft: 5 }}><a target="blank" rel="noreferrer noopener" href="https://support.google.com/youtube/answer/3250431">{Locale.label("sermons.sermonEdit.getYourChannelId")}</a></span></>;
       keyPlaceholder = Locale.label("sermons.sermonEdit.youtubeChannelIdHelpPlaceholder");
       break;
     case "youtube":
@@ -249,7 +253,7 @@ export const SermonEdit: React.FC<Props> = (props) => {
     return (
       <>
         {ConfirmDialogElement}
-        {showImageEditor && <ImageEditor aspectRatio={16 / 9} outputWidth={640} outputHeight={360} photoUrl={thumbnail || ""} onCancel={() => setShowImageEditor(false)} onUpdate={handlePhotoUpdated} />}
+        {showImageEditor && <ImageEditor aspectRatio={16 / 9} outputWidth={640} outputHeight={360} photoUrl={thumbnailSrc} onCancel={() => setShowImageEditor(false)} onUpdate={handlePhotoUpdated} />}
         <FormCard icon="calendar_month" title={(props.currentSermon?.permanentUrl) ? Locale.label("sermons.sermonEdit.editPermanentLiveUrl") : Locale.label("sermons.sermonEdit.editSermon")} onSave={handleSubmit(onValid)} onCancel={handleCancel} onDelete={checkDelete()} help="docs/b1-admin/sermons/" data-testid="sermon-edit-box">
           <ErrorMessages errors={errors} data-testid="sermon-errors" />
           <>
@@ -307,7 +311,8 @@ export const SermonEdit: React.FC<Props> = (props) => {
             <Grid container spacing={3}>
               <Grid size={{ xs: 12, sm: 3 }}>
                 <a href="about:blank" onClick={(e) => { e.preventDefault(); setShowImageEditor(true); }} data-testid="edit-thumbnail-link" aria-label={Locale.label("sermons.sermonEdit.editThumbnailAria")}>
-                  <img src={thumbnail || "/images/no-image.png"} className="img-fluid" style={{ marginTop: 20 }} alt={Locale.label("sermons.sermonEdit.thumbnailAlt")} data-testid="sermon-thumbnail"></img>
+                  {/* A missing or unloadable picture shows the placeholder instead of a broken image. */}
+                  <img key={thumbnailSrc} src={thumbnailSrc || NO_THUMBNAIL} onError={(e) => { if (!e.currentTarget.src.endsWith(NO_THUMBNAIL)) e.currentTarget.src = NO_THUMBNAIL; }} className="img-fluid" style={{ marginTop: 20 }} alt={Locale.label("sermons.sermonEdit.thumbnailAlt")} data-testid="sermon-thumbnail"></img>
                 </a>
               </Grid>
               <Grid size={{ xs: 12, sm: 9 }}>

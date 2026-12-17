@@ -435,6 +435,7 @@
       "end": "Fine",
       "eventTitle": "Titolo",
       "group": "Gruppo",
+      "groupNeeded": "Scegli un gruppo per salvare questo evento.",
       "location": "Luogo",
       "locationHint": "Facoltativo. Dove si svolge l'evento quando non è in una sala prenotata, ad es. Parco cittadino, area coperta 3.",
       "monthly": "Mensile",

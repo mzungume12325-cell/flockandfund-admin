@@ -435,6 +435,7 @@
       "end": "结束",
       "eventTitle": "标题",
       "group": "团体",
+      "groupNeeded": "请选择一个团体以保存此活动。",
       "location": "地点",
       "locationHint": "可选。活动不在已预订房间举行时的地点，例如：城市公园 3 号凉亭。",
       "monthly": "每月",

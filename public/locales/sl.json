@@ -435,6 +435,7 @@
       "end": "Konec",
       "eventTitle": "Naslov",
       "group": "Skupina",
+      "groupNeeded": "Za shranjevanje dogodka izberite skupino.",
       "location": "Lokacija",
       "locationHint": "Neobvezno. Kje poteka dogodek, če ni v rezerviranem prostoru, npr. Mestni park, nadstrešek 3.",
       "monthly": "Mesečno",

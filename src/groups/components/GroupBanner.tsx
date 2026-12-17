@@ -119,7 +119,8 @@ export const GroupBanner = memo((props: Props) => {
 
   if (!group) return null;
 
-  const labels = (group.labelArray || []).filter((label) => label && typeof label === "string" && label.trim() !== "");
+  // A label that only repeats the category ("Children" and "children") is shown once, with the category.
+  const labels = (group.labelArray || []).filter((label) => label && typeof label === "string" && label.trim() !== "" && (isTeam || label.trim().toLowerCase() !== (group.categoryName || "").trim().toLowerCase()));
   const serviceTimes = groupServiceTimes.filter((gst) => gst.serviceTime);
   const facts = [isTeam ? Locale.label("groups.groupBanner.team") : group.categoryName].filter(Boolean).join(" · ");
   const about = isStandard && group.about ? group.about.replace(/[#*_`]/g, "") : "";

@@ -435,6 +435,7 @@
       "end": "Selesai",
       "eventTitle": "Judul",
       "group": "Grup",
+      "groupNeeded": "Pilih grup untuk menyimpan acara ini.",
       "location": "Lokasi",
       "locationHint": "Opsional. Tempat acara berlangsung jika tidak di ruangan yang dipesan, mis. Taman Kota, pendopo 3.",
       "monthly": "Bulanan",

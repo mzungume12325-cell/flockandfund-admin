@@ -1,4 +1,4 @@
-import { Alert, FormControl, Grid, InputLabel, MenuItem, Select, TextField, Box } from "@mui/material";
+import { Alert, FormControl, Grid, InputLabel, MenuItem, Select, Skeleton, TextField, Box } from "@mui/material";
 import React, { memo, useCallback, useMemo } from "react";
 import { Controller, useForm, useWatch } from "react-hook-form";
 import { useNavigate } from "react-router-dom";
@@ -181,7 +181,7 @@ export const DonationEdit = memo((props: Props) => {
       setFundDonations([fd]);
     } else {
       ApiHelper.get("/donations/" + props.donationId, "GivingApi").then(async (data: EditableDonation) => {
-        if (!UniqueIdHelper.isMissing(data.personId)) data.person = await ApiHelper.get("/people/" + data.personId!.toString(), "MembershipApi");
+        if (!UniqueIdHelper.isMissing(data.personId)) data.person = await ApiHelper.get("/people/" + data.personId!.toString(), "MembershipApi").catch((): undefined => undefined);
         if (data.donationDate) data.donationDate = DateHelper.formatHtml5Date(data.donationDate);
         setDonation(data);
         reset({ date: (data.donationDate as string) || "", method: data.method || "Check", methodDetails: data.methodDetails || "", memo: data.memo || "", notes: data.notes || "" });
@@ -235,7 +235,11 @@ export const DonationEdit = memo((props: Props) => {
   const handlePersonSelect = useCallback((ev: React.MouseEvent) => { ev.preventDefault(); setShowSelectPerson(true); }, []);
   const handleAnonymousSelect = useCallback((ev: React.MouseEvent) => { ev.preventDefault(); handlePersonAdd(null); }, [handlePersonAdd]);
 
+  // An existing gift is still loading until its own record is here: show that, not "Anonymous".
+  const loadingGift = !UniqueIdHelper.isMissing(props.donationId) && donation.id !== props.donationId;
+
   const personSection = useMemo(() => {
+    if (loadingGift) return <Skeleton variant="text" width={160} role="status" aria-label={Locale.label("common.loading")} data-testid="donation-person-loading" />;
     if (showSelectPerson) {
       return (
         <>
@@ -255,7 +259,7 @@ export const DonationEdit = memo((props: Props) => {
         </button>
       </div>
     );
-  }, [showSelectPerson, donation.person, handlePersonAdd, handlePersonSelect, handleAnonymousSelect]);
+  }, [loadingGift, showSelectPerson, donation.person, handlePersonAdd, handlePersonSelect, handleAnonymousSelect]);
 
   React.useEffect(loadData, [loadData]);
 

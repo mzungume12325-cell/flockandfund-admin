@@ -95,7 +95,8 @@ export const ChurchInfoSection: React.FC<Props> = ({ church, onSaved }) => {
           <Grid size={{ xs: 12, md: 6 }}>
             <TextField fullWidth select label={Locale.label("settings.churchSettingsEdit.timeZone")} id="churchTimeZone" value={watch("timeZone") || ""} {...register("timeZone")}>
               <MenuItem value="">{Locale.label("settings.campusEdit.noTimezone")}</MenuItem>
-              {TIMEZONES.map((tz) => <MenuItem key={tz} value={tz}>{tz}</MenuItem>)}
+              {/* A saved zone the browser doesn't list (such as "UTC") is still offered, so the field never looks empty. */}
+              {(church?.timeZone && !TIMEZONES.includes(church.timeZone) ? [church.timeZone, ...TIMEZONES] : TIMEZONES).map((tz) => <MenuItem key={tz} value={tz}>{tz}</MenuItem>)}
             </TextField>
           </Grid>
         </Grid>

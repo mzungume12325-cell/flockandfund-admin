@@ -435,6 +435,7 @@
       "end": "Sfârșit",
       "eventTitle": "Titlu",
       "group": "Grup",
+      "groupNeeded": "Alegeți un grup pentru a salva acest eveniment.",
       "location": "Locul",
       "locationHint": "Opțional. Unde are loc evenimentul când nu este într-o sală rezervată, de ex. Parcul Central, foișorul 3.",
       "monthly": "Lunar",

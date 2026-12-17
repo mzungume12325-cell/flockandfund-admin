@@ -21,3 +21,12 @@ require("./connect-giving-form.cjs");
 
 // Flock & Fund: apphelper's website pieces must keep our own server addresses.
 require("./own-servers-apphelper.cjs");
+
+// Flock & Fund: a failed sign-in shows its message above the form, not only as a short toast.
+require("./login-error-apphelper.cjs");
+
+// Flock & Fund: apphelper buttons get real labels, and its help buttons (ChurchApps articles) are hidden.
+require("./apphelper-buttons.cjs");
+
+// Flock & Fund: avatar initials come from the first and last name, not a display name starting with "Mr." or "Mrs.".
+require("./avatar-initials-apphelper.cjs");

@@ -435,6 +435,7 @@
       "end": "Fin",
       "eventTitle": "Título",
       "group": "Grupo",
+      "groupNeeded": "Elige un grupo para guardar este evento.",
       "location": "Ubicación",
       "locationHint": "Opcional. Dónde se realiza el evento cuando no es en una sala reservada, p. ej., Parque Central, pabellón 3.",
       "monthly": "Mensual",

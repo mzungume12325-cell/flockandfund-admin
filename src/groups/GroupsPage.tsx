@@ -162,7 +162,8 @@ const GroupsPage = () => {
 
     return sortedGroups.map((g) => {
       const memberCount = g.memberCount === 1 ? Locale.label("groups.groupsPage.pers") : (g.memberCount || 0).toString() + Locale.label("groups.groupsPage.spPpl");
-      const labels = (g.labelArray || []).filter((l) => l && l.trim());
+      // A label that only repeats the category ("Children" and "children") is shown once.
+      const labels = (g.labelArray || []).filter((l) => l && l.trim() && l.trim().toLowerCase() !== (g.categoryName || "").trim().toLowerCase());
       const subLine = [g.categoryName, ...labels].filter(Boolean).join(" · ");
       const builtInCell = (id: string) => {
         switch (id) {

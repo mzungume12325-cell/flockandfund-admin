@@ -435,6 +435,7 @@
       "end": "End",
       "eventTitle": "Title",
       "group": "Group",
+      "groupNeeded": "Pick a group to save this event.",
       "location": "Location",
       "locationHint": "Optional. Where the event happens when it is not in a booked room, e.g. City Park, shelter 3.",
       "monthly": "Monthly",

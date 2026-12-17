@@ -112,7 +112,8 @@ export function CreatePerson({ onCreate = () => {}, showInModal = false, showHou
     setIsSubmitting(true);
     ApiHelper.post("/households", [household], "MembershipApi").then((data: HouseholdInterface[]) => {
       household.id = data[0].id;
-      const newPerson: PersonInterface = extra.applyNative({ ...person, householdId: household.id, name: { ...person.name, display: [person.name.first, person.name.last].join(" ") } });
+      // New people start as Visitor, the status the server gives people who sign up themselves; staff change it later.
+      const newPerson: PersonInterface = extra.applyNative({ membershipStatus: "Visitor", ...person, householdId: household.id, name: { ...person.name, display: [person.name.first, person.name.last].join(" ") } });
       ApiHelper.post("/people", [newPerson], "MembershipApi")
         .then(async (data: PersonInterface[]) => {
           newPerson.id = data[0].id;

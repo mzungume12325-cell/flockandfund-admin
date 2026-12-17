@@ -435,6 +435,7 @@
       "end": "Koniec",
       "eventTitle": "Tytuł",
       "group": "Grupa",
+      "groupNeeded": "Wybierz grupę, aby zapisać to wydarzenie.",
       "location": "Miejsce",
       "locationHint": "Opcjonalne. Miejsce wydarzenia, jeśli nie odbywa się w zarezerwowanej sali, np. Park Miejski, wiata 3.",
       "monthly": "Miesięcznie",

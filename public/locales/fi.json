@@ -435,6 +435,7 @@
       "end": "Loppu",
       "eventTitle": "Otsikko",
       "group": "Ryhmä",
+      "groupNeeded": "Valitse ryhmä, jotta voit tallentaa tapahtuman.",
       "location": "Paikka",
       "locationHint": "Valinnainen. Tapahtumapaikka, kun se ei ole varatussa tilassa, esim. Keskuspuisto, katos 3.",
       "monthly": "Kuukausittain",

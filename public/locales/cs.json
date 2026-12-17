@@ -435,6 +435,7 @@
       "end": "Konec",
       "eventTitle": "Název",
       "group": "Skupina",
+      "groupNeeded": "Pro uložení události vyberte skupinu.",
       "location": "Místo",
       "locationHint": "Nepovinné. Kde se událost koná, pokud není v rezervované místnosti, např. Městský park, altán 3.",
       "monthly": "Měsíčně",

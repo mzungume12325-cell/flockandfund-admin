@@ -435,6 +435,7 @@
       "end": "Pabaiga",
       "eventTitle": "Pavadinimas",
       "group": "Grupė",
+      "groupNeeded": "Pasirinkite grupę, kad išsaugotumėte šį renginį.",
       "location": "Vieta",
       "locationHint": "Neprivaloma. Kur vyksta renginys, jei jis vyksta ne rezervuotame kambaryje, pvz., Miesto parkas, 3 pavėsinė.",
       "monthly": "Kas mėnesį",

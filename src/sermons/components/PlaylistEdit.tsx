@@ -23,6 +23,8 @@ import { useForm, Controller } from "react-hook-form";
 import { FormCard } from "../../components/ui";
 import { useConfirmDelete } from "../../hooks";
 import { AppDatePicker } from "../../components";
+import { NO_THUMBNAIL, sermonThumbnailSrc } from "../helpers/thumbnailSrc";
+import { EnvironmentHelper } from "../../helpers/EnvironmentHelper";
 
 interface Props {
   currentPlaylist: PlaylistInterface,
@@ -164,7 +166,9 @@ export const PlaylistEdit: React.FC<Props> = (props) => {
                   }}
                 >
                   <img
-                    src={thumbnailDisplay || "/images/no-image.png"}
+                    key={thumbnailDisplay || ""}
+                    src={sermonThumbnailSrc(thumbnailDisplay, EnvironmentHelper.B1Url.replace("{subdomain}", UserHelper.currentUserChurch?.church?.subDomain || "")) || NO_THUMBNAIL}
+                    onError={(e) => { if (!e.currentTarget.src.endsWith(NO_THUMBNAIL)) e.currentTarget.src = NO_THUMBNAIL; }}
                     alt={Locale.label("sermons.playlists.playlistEdit.thumbnailAlt")}
                     style={{
                       maxWidth: "100%",

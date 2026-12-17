@@ -1,12 +1,12 @@
 import React, { type ReactNode } from "react";
 import { Box, Card, Icon, Stack, Typography } from "@mui/material";
-import { HelpIcon } from "@churchapps/apphelper";
 
 interface Props {
   headerText: string;
   /** Material icon name or an icon element. */
   headerIcon?: ReactNode;
   editContent?: ReactNode;
+  /** Kept so callers compile; no help button is shown (B1's help articles live on ChurchApps' site). */
   help?: string;
   id?: string;
   footerContent?: ReactNode;
@@ -16,11 +16,10 @@ interface Props {
   flat?: boolean;
 }
 
-export const SettingsPanel: React.FC<Props> = ({ headerText, headerIcon, editContent, help, id, footerContent, children, flat, ...rest }) => {
+export const SettingsPanel: React.FC<Props> = ({ headerText, headerIcon, editContent, id, footerContent, children, flat, ...rest }) => {
   const icon = typeof headerIcon === "string" ? <Icon>{headerIcon}</Icon> : headerIcon;
   return (
     <Box component={flat ? "section" : Card} id={id} data-testid={rest["data-testid"]} sx={flat ? { position: "relative", "& + &": { mt: 4 } } : { mb: 3, p: { xs: 2, md: 3 }, position: "relative" }}>
-      {help && <HelpIcon article={help} />}
       {(headerText || editContent) && <Stack direction="row" justifyContent="space-between" alignItems="center" spacing={2} sx={{ mb: 2 }}>
         <Stack direction="row" spacing={1} alignItems="center" sx={{ minWidth: 0 }}>
           {icon && <Box aria-hidden sx={{ display: "flex", color: "text.secondary", "& .MuiSvgIcon-root, & .material-icons": { fontSize: 20 } }}>{icon}</Box>}

@@ -435,6 +435,7 @@
       "end": "Bitiş",
       "eventTitle": "Başlık",
       "group": "Grup",
+      "groupNeeded": "Bu etkinliği kaydetmek için bir grup seçin.",
       "location": "Konum",
       "locationHint": "İsteğe bağlı. Etkinlik rezerve edilmiş bir odada değilse nerede yapılacağı, ör. Şehir Parkı, 3 numaralı çardak.",
       "monthly": "Aylık",

@@ -435,6 +435,7 @@
       "end": "Fin",
       "eventTitle": "Titre",
       "group": "Groupe",
+      "groupNeeded": "Choisissez un groupe pour enregistrer cet événement.",
       "location": "Lieu",
       "locationHint": "Facultatif. Lieu de l'événement lorsqu'il n'a pas lieu dans une salle réservée, par ex. Parc municipal, abri 3.",
       "monthly": "Mensuel",

@@ -6,7 +6,7 @@ import { useNavigate, useParams } from "react-router-dom";
 import { useQuery } from "@tanstack/react-query";
 import { Alert, Box, Grid, Stack } from "@mui/material";
 import { Add as AddIcon, EditOutlined as EditIcon, LockOutlined as LockIcon, LockOpenOutlined as LockOpenIcon, UploadFile as UploadIcon } from "@mui/icons-material";
-import { PageHeader, PageContainer, Breadcrumbs, type BreadcrumbItem, Surface, HeaderPrimaryButton, HeaderTextButton, StatusChip } from "../components/ui";
+import { PageHeader, PageContainer, BackVerb, Surface, HeaderPrimaryButton, HeaderTextButton, StatusChip } from "../components/ui";
 import { PermissionDenied } from "../components/PermissionDenied";
 import { type BatchWithStatus, canChangeBatch, canEditDonations, canOpenBatch, canSeeBatches, canViewDonations, enterDonationsPermission, isBatchClosed } from "./batchAccess";
 import { CustomSlot, type SlotContext } from "../customizations";
@@ -116,18 +116,13 @@ export const DonationBatchPage = () => {
     (entry?.querySelector("input") as HTMLElement | null)?.focus();
   };
 
-  const breadcrumbItems: BreadcrumbItem[] = [
-    { label: Locale.label("components.wrapper.don"), path: "/donations" },
-    { label: Locale.label("donations.donationBatchesPage.batches"), path: "/donations/batches" },
-    { label: batch.data?.name || Locale.label("donations.donationBatchPage.title") }
-  ];
-
   return (
     <>
       <PageHeader
         title={batch.data?.name || Locale.label("donations.donationBatchPage.title")}
         subtitle={lede}
-        breadcrumbs={<Breadcrumbs items={breadcrumbItems} showHome={true} />}
+        // The top bar already reads Giving > Batches; a second full trail only repeated it, so just a way back.
+        breadcrumbs={<BackVerb name={Locale.label("donations.donationBatchesPage.batches")} onClick={() => navigate("/donations/batches")} data-testid="batch-back" />}
         chips={batch.data && (
           <Box component="span" data-testid="batch-status">
             <StatusChip variant="header" status={closed ? Locale.label("donations.donationBatchPage.closed", "Closed") : Locale.label("donations.donationBatchPage.open", "Open")} />

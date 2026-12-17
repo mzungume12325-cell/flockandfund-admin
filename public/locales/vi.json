@@ -435,6 +435,7 @@
       "end": "Kết thúc",
       "eventTitle": "Tiêu đề",
       "group": "Nhóm",
+      "groupNeeded": "Chọn một nhóm để lưu sự kiện này.",
       "location": "Địa điểm",
       "locationHint": "Không bắt buộc. Nơi sự kiện diễn ra khi không ở phòng đã đặt, ví dụ: Công viên thành phố, nhà mái che số 3.",
       "monthly": "Hàng tháng",

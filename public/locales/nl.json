@@ -435,6 +435,7 @@
       "end": "Einde",
       "eventTitle": "Titel",
       "group": "Groep",
+      "groupNeeded": "Kies een groep om dit evenement op te slaan.",
       "location": "Locatie",
       "locationHint": "Optioneel. Waar het evenement plaatsvindt als het niet in een gereserveerde ruimte is, bijv. Stadspark, overkapping 3.",
       "monthly": "Maandelijks",

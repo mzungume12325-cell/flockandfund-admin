@@ -31,7 +31,9 @@ export const useHousehold = (person: PersonInterface | null) => {
   }, [household?.id]);
 
   React.useEffect(loadHousehold, [loadHousehold]);
-  React.useEffect(loadMembers, [loadMembers, person?.photoUpdated]);
+  // Reload the members whenever the person is reloaded (after an edit, a new photo...), so the household list
+  // beside the header shows the new name too, not only the header.
+  React.useEffect(loadMembers, [loadMembers, person]);
 
   const reload = React.useCallback(() => {
     loadHousehold();

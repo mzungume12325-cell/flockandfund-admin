@@ -6,7 +6,7 @@ import { PersonAdd } from "../../components";
 import { AppIconButton } from "../../components/ui/AppIconButton";
 import { CardWithHeader, tableScrollSx } from "../../components/ui";
 import { type PersonInterface, type MemberPermissionInterface } from "@churchapps/helpers";
-import { HelpIcon, ApiHelper, PersonHelper, Locale } from "@churchapps/apphelper";
+import { ApiHelper, PersonHelper, Locale } from "@churchapps/apphelper";
 import { useConfirmDelete } from "../../hooks";
 
 interface Props {
@@ -166,7 +166,6 @@ export const FormMembers: React.FC<Props> = memo((props) => {
       {ConfirmDialogElement}
       <Grid size={{ xs: 12, md: 8 }}>
         <Box sx={{ position: "relative" }}>
-          <HelpIcon article="docs/b1-admin/forms/" />
           <CardWithHeader title={Locale.label("forms.formMembers.formMem")}>
             {getTable()}
           </CardWithHeader>

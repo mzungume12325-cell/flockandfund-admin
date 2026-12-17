@@ -2,7 +2,7 @@ import { useState, useEffect, useCallback } from "react";
 import { ApiHelper, UserHelper, Loading, Locale, DateHelper } from "@churchapps/apphelper";
 import { Permissions, type CuratedCalendarInterface, type IApiPermission, type PersonInterface } from "@churchapps/helpers";
 import { Link, useSearchParams } from "react-router-dom";
-import { useQuery } from "@tanstack/react-query";
+import { useQuery, useQueryClient } from "@tanstack/react-query";
 import { Box, Button, Checkbox, Dialog, DialogActions, DialogContent, DialogTitle, FormControlLabel, FormHelperText, MenuItem, Snackbar, Stack, Table, TableBody, TableCell, TableHead, TableRow, TextField, Tooltip, Typography } from "@mui/material";
 import { PermissionDenied } from "../components";
 import { AppIconButton, CountChip, PillTabs, StatusBadge, Surface, TextAction, VerbRow, tableScrollSx } from "../components/ui";
@@ -38,6 +38,7 @@ export const ApprovalsPage = () => {
   const [rejecting, setRejecting] = useState<{ kind: "event" | "booking"; id: string } | null>(null);
   const [rejectReason, setRejectReason] = useState("");
   const { confirm, ConfirmDialogElement } = useConfirmDelete();
+  const queryClient = useQueryClient();
 
   const canEditContent = UserHelper.checkAccess(Permissions.contentApi.content.edit);
   const canResolve = canEditContent || UserHelper.checkAccess(calendarsAdmin);
@@ -58,8 +59,11 @@ export const ApprovalsPage = () => {
       setBookings(rows);
       setEvents(eventRows);
       setLoading(false);
+      // The side menu, Home and Calendars count waiting requests from their own cached lists: refresh them too.
+      queryClient.invalidateQueries({ queryKey: ["/eventBookings/pending"] });
+      queryClient.invalidateQueries({ queryKey: ["/events/pending"] });
     }).catch(() => setLoading(false));
-  }, [canResolve, showHistory]);
+  }, [canResolve, showHistory, queryClient]);
 
   useEffect(() => {
     loadData();

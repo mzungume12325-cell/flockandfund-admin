@@ -5,7 +5,7 @@ import {
   ArrowDropDown, ArrowDropUp, AssignmentOutlined, CalendarTodayOutlined, Check, ChevronRight, CreditCardOff, DownloadOutlined,
   EventAvailableOutlined, FavoriteBorder, FlagOutlined, LockOutlined, MailOutline, PersonAddAlt, ReceiptLongOutlined
 } from "@mui/icons-material";
-import { DateHelper, Permissions, UserHelper } from "@churchapps/apphelper";
+import { ApiHelper, DateHelper, Permissions, UserHelper } from "@churchapps/apphelper";
 import { access } from "../accounting/access";
 import { money, monthName, shortDate } from "../accounting/format";
 import { usePendingApprovalsCount, usePendingJoinRequestsCount } from "../hooks";
@@ -91,6 +91,14 @@ export const StaffHomePage: React.FC = () => {
   const sunday = useSunday();
   const steps = useSetupSteps(acct.allowed ? acct.ready : null);
 
+  // "Create an event" opens the new-event form on the church's first calendar; with no calendar yet it goes to the
+  // Calendars page, where the first one is made.
+  const createEvent = async () => {
+    const calendars: { id?: string }[] = await ApiHelper.get("/curatedCalendars", "ContentApi").catch(() => []);
+    const first = (calendars || []).find((c) => c.id);
+    navigate(first ? "/calendars/" + first.id + "?new=1" : "/calendars");
+  };
+
   // ---- quick actions: at most four, the first one filled ----
   const actions: { key: string; label: string; icon: React.ReactNode; onClick: () => void }[] = [];
   if (acct.ready && may.edit) {
@@ -99,7 +107,7 @@ export const StaffHomePage: React.FC = () => {
   }
   if (can(Permissions.membershipApi.people.edit)) actions.push({ key: "person", label: L("home.addPerson", "Add a person"), icon: <PersonAddAlt />, onClick: () => setAddPerson(true) });
   if (can(Permissions.membershipApi.groupMembers.edit)) actions.push({ key: "email", label: L("home.sendEmail", "Send an email"), icon: <MailOutline />, onClick: () => setEmail(true) });
-  if (can(Permissions.contentApi.content.edit)) actions.push({ key: "event", label: L("home.createEvent", "Create an event"), icon: <CalendarTodayOutlined />, onClick: () => navigate("/calendars") });
+  if (can(Permissions.contentApi.content.edit)) actions.push({ key: "event", label: L("home.createEvent", "Create an event"), icon: <CalendarTodayOutlined />, onClick: () => { createEvent(); } });
 
   // ---- needs you: only what the app can really count ----
   const needs: NeedRow[] = [];

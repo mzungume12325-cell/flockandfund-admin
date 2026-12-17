@@ -274,7 +274,8 @@ export const AppShell: React.FC<{ children: React.ReactNode }> = ({ children }) 
     return !c;
   });
 
-  const crumbs = current.area ? [current.area.label, ...(current.leaf && current.area.children.length > 1 ? [current.leaf.label] : [])] : [];
+  // A sub-page named like its area (Settings > Settings) shows the name once.
+  const crumbs = current.area ? [current.area.label, ...(current.leaf && current.area.children.length > 1 && current.leaf.label !== current.area.label ? [current.leaf.label] : [])] : [];
   // The Ctrl K menu lists every area with its sub-pages, the same set the side menu shows.
   const paletteMenu = React.useMemo(() => areas.map((a) => ({ url: a.url, label: a.label, icon: GLYPHS[a.key], children: a.children.map((c) => ({ ...c })) })), [areas]);
 

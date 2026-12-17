@@ -425,21 +425,22 @@ export function EventModal(props: Props) {
       {ConfirmDialogElement}
       {recurrenceModalType && <EditRecurringModal action={recurrenceModalType} onDone={recurrenceModalType === "delete" ? handleRecurringDelete : handleRecurringSave} />}
       {showGallery && <GalleryModal aspectRatio={16 / 9} onSelect={(url) => { setPhotoUrl(url); setShowGallery(false); }} onCancel={() => setShowGallery(false)} />}
-      <Dialog open={true} onClose={() => props.onDone(false)} fullWidth scroll="body">
+      {/* Escape (often meant for an open picker) and a click beside the form would close it and lose what was typed: only Cancel closes it. */}
+      <Dialog open={true} onClose={(_e, reason) => { if (reason !== "backdropClick") props.onDone(false); }} disableEscapeKeyDown fullWidth scroll="body">
         <DialogTitle>{props.eventId ? Locale.label("calendars.calendarEvent.editEvent") : Locale.label("calendars.newEvent.title")}</DialogTitle>
         <DialogContent>
           {loading ? <Loading /> : <Stack spacing={2} sx={{ mt: 1 }}>
-            <TextField fullWidth select label={Locale.label("calendars.newEvent.group")} value={groupId} onChange={(e) => setGroupId(e.target.value)} SelectProps={{ displayEmpty: true }} InputLabelProps={{ shrink: true }} data-testid="new-event-group-select">
+            <TextField fullWidth select required={!props.eventId} label={Locale.label("calendars.newEvent.group")} value={groupId} onChange={(e) => setGroupId(e.target.value)} SelectProps={{ displayEmpty: true }} InputLabelProps={{ shrink: true }} helperText={!props.eventId && !groupId ? Locale.label("calendars.newEvent.groupNeeded") : undefined} data-testid="new-event-group-select">
               <MenuItem value="">{Locale.label("calendars.newEvent.noGroup")}</MenuItem>
               {groups.map((g) => <MenuItem key={g.id} value={g.id}>{g.name}</MenuItem>)}
             </TextField>
             {templates.length > 0 && (
-              <TextField fullWidth select label={Locale.label("calendars.newEvent.template")} value={templateId} onChange={(e) => applyTemplate(e.target.value)} data-testid="new-event-template-select">
+              <TextField fullWidth select label={Locale.label("calendars.newEvent.template")} value={templateId} onChange={(e) => applyTemplate(e.target.value)} SelectProps={{ displayEmpty: true }} InputLabelProps={{ shrink: true }} data-testid="new-event-template-select">
                 <MenuItem value="">{Locale.label("calendars.newEvent.noTemplate")}</MenuItem>
                 {templates.map((t) => <MenuItem key={t.id} value={t.id}>{t.name}</MenuItem>)}
               </TextField>
             )}
-            <TextField fullWidth label={Locale.label("calendars.newEvent.eventTitle")} value={title} onChange={(e) => setTitle(e.target.value)} data-testid="new-event-title-input" />
+            <TextField fullWidth required label={Locale.label("calendars.newEvent.eventTitle")} value={title} onChange={(e) => setTitle(e.target.value)} data-testid="new-event-title-input" />
             <Stack direction={{ xs: "column", sm: "row" }} spacing={2} alignItems={{ xs: "stretch", sm: "center" }}>
               <Box
                 onClick={() => setShowGallery(true)}
@@ -468,8 +469,8 @@ export function EventModal(props: Props) {
             <TextField fullWidth label={Locale.label("calendars.newEvent.description")} value={description} onChange={(e) => setDescription(e.target.value)} multiline rows={3} helperText={Locale.label("calendars.newEvent.descriptionHint")} data-testid="new-event-description-input" />
             <TextField fullWidth label={Locale.label("calendars.newEvent.location")} value={location} onChange={(e) => setLocation(e.target.value)} helperText={Locale.label("calendars.newEvent.locationHint")} inputProps={{ maxLength: 255 }} data-testid="new-event-location-input" />
             <Stack direction="row" spacing={2}>
-              <TextField fullWidth type={allDay ? "date" : "datetime-local"} label={Locale.label("calendars.newEvent.start")} value={allDay ? start.slice(0, 10) : start} onChange={(e) => handleStartChange(e.target.value)} InputLabelProps={{ shrink: true }} data-testid="new-event-start-input" />
-              <TextField fullWidth type={allDay ? "date" : "datetime-local"} label={Locale.label("calendars.newEvent.end")} value={allDay ? end.slice(0, 10) : end} onChange={(e) => setEnd(allDay && e.target.value ? dayEnd(e.target.value) : e.target.value)} InputLabelProps={{ shrink: true }} data-testid="new-event-end-input" />
+              <TextField fullWidth required type={allDay ? "date" : "datetime-local"} label={Locale.label("calendars.newEvent.start")} value={allDay ? start.slice(0, 10) : start} onChange={(e) => handleStartChange(e.target.value)} InputLabelProps={{ shrink: true }} data-testid="new-event-start-input" />
+              <TextField fullWidth required type={allDay ? "date" : "datetime-local"} label={Locale.label("calendars.newEvent.end")} value={allDay ? end.slice(0, 10) : end} onChange={(e) => setEnd(allDay && e.target.value ? dayEnd(e.target.value) : e.target.value)} InputLabelProps={{ shrink: true }} data-testid="new-event-end-input" />
             </Stack>
             <FormControlLabel
               control={<Switch checked={allDay} onChange={(e) => toggleAllDay(e.target.checked)} data-testid="new-event-all-day-toggle" />}

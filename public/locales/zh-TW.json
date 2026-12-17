@@ -435,6 +435,7 @@
       "end": "結束",
       "eventTitle": "標題",
       "group": "團體",
+      "groupNeeded": "請選擇一個團體以儲存此活動。",
       "location": "地點",
       "locationHint": "選填。活動不在已預約場地舉行時的地點，例如：市立公園 3 號涼亭。",
       "monthly": "每月",
