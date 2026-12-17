@@ -14,6 +14,7 @@ import { useSunday } from "../dashboard/useSunday";
 import { L } from "../components/shell/navAreas";
 import { useAccounting, useAttendanceWeeks, useFailedGifts, useGivingWeeks, useMyTasks, useNewPeople, useOpenBatch, useReportedCount, useSetupSteps } from "./useHomeData";
 import { SendEmailChooser } from "./SendEmailChooser";
+import { clockIn, useChurchTimeZone } from "../helpers/churchTimeZone";
 import "./home.css";
 
 // Flock & Fund staff Home (Figma 115:2: treasurer 125:801, pastor without money 125:1074, new church 126:1233, phone 126:1105;
@@ -28,9 +29,9 @@ const whole = (amount: number, currency = "USD") => {
   try { return new Intl.NumberFormat(undefined, { style: "currency", currency, maximumFractionDigits: 0 }).format(amount); } catch { return "$" + Math.round(amount).toLocaleString(); }
 };
 const dayName = (d: Date, short = false) => d.toLocaleDateString(DateHelper.locale, short ? { weekday: "short", month: "short", day: "numeric" } : { weekday: "long", month: "long", day: "numeric" });
-const clock = (start: Date | null | undefined, plusSeconds = 0) => {
+const clock = (start: Date | null | undefined, plusSeconds = 0, timeZone?: string) => {
   if (!start || Number.isNaN(start.getTime())) return "";
-  return new Date(start.getTime() + plusSeconds * 1000).toLocaleTimeString(DateHelper.locale, { hour: "numeric", minute: "2-digit" });
+  return clockIn(new Date(start.getTime() + plusSeconds * 1000), DateHelper.locale, timeZone);
 };
 const greeting = () => {
   const h = new Date().getHours();
@@ -144,6 +145,7 @@ export const StaffHomePage: React.FC = () => {
 
   // ---- this Sunday ----
   const sd = sunday.data;
+  const tz = useChurchTimeZone();
   const sundayLoading = sunday.isPending || sunday.isPlaceholderData;
   const showSunday = canPlans || !!sd?.plan;
   const planUrl = sd?.plan?.id ? "/serving/plans/" + sd.plan.id : "/serving/plans";
@@ -229,7 +231,7 @@ export const StaffHomePage: React.FC = () => {
   );
 
   const sundayCard = showSunday && (
-    <Card testId="home-sunday" labelledBy="ffh-sunday" title={<div><h2 className="ffh-h2" id="ffh-sunday">{!sundayDate || sundayDate.getDay() === 0 ? L("home.thisSunday", "This Sunday") : L("home.nextService", "Next service")}</h2>{sundayDate && <div className="ffh-muted ffh-small">{[dayName(sundayDate), clock(sd?.planStart)].filter(Boolean).join(" · ")}</div>}</div>}>
+    <Card testId="home-sunday" labelledBy="ffh-sunday" title={<div><h2 className="ffh-h2" id="ffh-sunday">{!sundayDate || sundayDate.getDay() === 0 ? L("home.thisSunday", "This Sunday") : L("home.nextService", "Next service")}</h2>{sundayDate && <div className="ffh-muted ffh-small">{[dayName(sundayDate), clock(sd?.planStart, 0, tz)].filter(Boolean).join(" · ")}</div>}</div>}>
       {sundayLoading && <p className="ffh-muted" role="status">{L("home.loading", "Loading…")}</p>}
       {!sundayLoading && !sd?.plan && (
         <>
@@ -243,7 +245,7 @@ export const StaffHomePage: React.FC = () => {
             <>
               <div className="ffh-label">{L("home.orderOfService", "Order of service")}</div>
               <ul className="ffh-order">
-                {order.slice(0, 4).map((o, i) => <li key={i}><span className="t">{clock(sd.planStart, o.startSeconds).replace(/\s?[AP]\.?M\.?$/i, "")}</span><span>{o.label}</span></li>)}
+                {order.slice(0, 4).map((o, i) => <li key={i}><span className="t">{clock(sd.planStart, o.startSeconds, tz).replace(/\s?[AP]\.?M\.?$/i, "")}</span><span>{o.label}</span></li>)}
               </ul>
               {order.length > 4 && <div className="ffh-muted ffh-small">{L("home.andMore", "and {n} more").replace("{n}", String(order.length - 4))}</div>}
             </>

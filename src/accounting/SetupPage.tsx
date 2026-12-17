@@ -4,6 +4,7 @@ import { ApiHelper, UserHelper } from "@churchapps/apphelper";
 import { acctGet, acctPost, type Chart, type GivingFund, type Status } from "./api";
 import { firstOfMonth, longDate, money, parseMoney } from "./format";
 import { access } from "./access";
+import { churchTimeZone } from "../helpers/churchTimeZone";
 import { Badge, ErrorNote, Field, Loading, PageTop, useLoad } from "./ui";
 
 // Figma: Treasurer / "Switch on accounting — desktop" (42:100).
@@ -23,21 +24,6 @@ function timeZones(chosen?: string): string[] {
       ...(chosen ? [chosen] : []), mine, "America/New_York", "America/Chicago", "America/Denver", "America/Phoenix", "America/Los_Angeles", "America/Anchorage", "Pacific/Honolulu", ...all
     ])
   ];
-}
-
-const realZone = (z: unknown): string | null => {
-  if (typeof z !== "string" || !z) return null;
-  try { new Intl.DateTimeFormat("en-US", { timeZone: z }); return z; } catch { return null; }
-};
-
-/** The church's own time zone, else its first campus's that has one; null when neither is set. */
-async function churchTimeZone(): Promise<string | null> {
-  const churchId = UserHelper.currentUserChurch?.church?.id;
-  const church = churchId ? await ApiHelper.get("/churches/" + churchId, "MembershipApi").catch(() => null) as { timeZone?: string } | null : null;
-  const own = realZone(church?.timeZone);
-  if (own) return own;
-  const campuses = await ApiHelper.get("/campuses", "MembershipApi").catch(() => []) as { timezone?: string }[];
-  return (Array.isArray(campuses) ? campuses : []).map((c) => realZone(c.timezone)).find(Boolean) ?? null;
 }
 
 export const SetupPage: React.FC<{ status: Status; onDone: () => void }> = ({ status, onDone }) => {

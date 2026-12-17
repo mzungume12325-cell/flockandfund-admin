@@ -4,27 +4,29 @@ import { Locale, DateHelper, Permissions, UserHelper } from "@churchapps/apphelp
 import { useSunday } from "../useSunday";
 import { hasPlansEditAccess } from "../../helpers";
 import { WorshipDayHelper } from "../../helpers/WorshipDayHelper";
+import { clockIn, useChurchTimeZone } from "../../helpers/churchTimeZone";
 import "../sunday.css";
 
-const clock = (start: Date | null | undefined, extraSeconds: number) => {
+const clock = (start: Date | null | undefined, extraSeconds: number, timeZone?: string) => {
   if (!start || Number.isNaN(start.getTime())) return "";
   const d = new Date(start);
   d.setSeconds(d.getSeconds() + extraSeconds);
-  return d.toLocaleTimeString(DateHelper.locale, { hour: "numeric", minute: "2-digit" });
+  return clockIn(d, DateHelper.locale, timeZone);
 };
 
-const prettyWhen = (date?: Date | string | null, start?: Date | null) => {
+const prettyWhen = (date?: Date | string | null, start?: Date | null, timeZone?: string) => {
   const d = date ? new Date(date) : new Date();
   if (Number.isNaN(d.getTime())) return "";
   const weekday = d.toLocaleDateString(DateHelper.locale, { weekday: "long" });
   const rest = d.toLocaleDateString(DateHelper.locale, { month: "long", day: "numeric" });
-  const time = start && !Number.isNaN(start.getTime()) ? clock(start, 0) : "";
+  const time = start && !Number.isNaN(start.getTime()) ? clock(start, 0, timeZone) : "";
   return [weekday, rest, time].filter(Boolean).join(" · ");
 };
 
 /** `label`: the church's name for this card (dashboard customization), shown ahead of the service date. */
 export const SundayService: React.FC<{ label?: string }> = ({ label }) => {
   const sunday = useSunday();
+  const tz = useChurchTimeZone();
   const data = sunday.data;
   // Placeholder data stands in while the first load runs; don't read it as "nothing planned".
   const loading = sunday.isPending || sunday.isPlaceholderData;
@@ -50,7 +52,7 @@ export const SundayService: React.FC<{ label?: string }> = ({ label }) => {
   return (
     <div className={"om-sunday" + (hasLive ? " has-live" : "")} data-testid="sunday-home">
       <section className="om-bulletin">
-        <p className="om-eyebrow" data-testid="sunday-eyebrow">{[label, prettyWhen(data?.focusDate, data?.planStart) || (label ? "" : Locale.label("components.wrapper.dash", "Sunday"))].filter(Boolean).join(" · ")}</p>
+        <p className="om-eyebrow" data-testid="sunday-eyebrow">{[label, prettyWhen(data?.focusDate, data?.planStart, tz) || (label ? "" : Locale.label("components.wrapper.dash", "Sunday"))].filter(Boolean).join(" · ")}</p>
         <h1 className="om-sermon">
           {plan?.id && data?.canOpenPlan
             ? <Link to={"/serving/plans/" + plan.id}>{title}</Link>
@@ -66,7 +68,7 @@ export const SundayService: React.FC<{ label?: string }> = ({ label }) => {
               <ol className="om-order">
                 {data.order.map((item, i) => (
                   <li key={i} className={item.now ? "now" : undefined}>
-                    <span className="om-mm">{clock(data.planStart, item.startSeconds) || "—"}</span>
+                    <span className="om-mm">{clock(data.planStart, item.startSeconds, tz) || "—"}</span>
                     <span className="om-what">{item.label}</span>
                   </li>
                 ))}
