@@ -193,6 +193,7 @@ export const Authenticated: React.FC = () => {
           <Route path="/attendance" element={<AttendancePage />} />
           <Route path="/accounting/*" element={<AccountingApp />} />
           <Route path="/texting-number" element={<TextingNumberPage />} />
+          <Route path="/texting" element={<Navigate to="/texting-number" replace />} />
           <Route path="/reported-messages" element={<ReportedMessagesPage />} />
           <Route path="/online-giving" element={<OnlineGivingPage />} />
           <Route path="/churchtrac-import" element={<ChurchTracImportPage />} />

@@ -136,7 +136,7 @@ export const SendNotificationDialog: React.FC<Props> = (props) => {
       <Alert severity={preview.eligibleCount > 0 ? "info" : "warning"} sx={{ mb: 2 }}>
         {isEveryone
           ? <>{Locale.label("groups.sendNotificationDialog.eligibleEveryone", "{eligible} of {total} people using the app have push enabled.").replace("{eligible}", String(preview.eligibleCount)).replace("{total}", String(preview.totalMembers))}</>
-          : <>{Locale.label("groups.sendNotificationDialog.eligibleGroup", "{eligible} of {total} members have B1App PWA push enabled.").replace("{eligible}", String(preview.eligibleCount)).replace("{total}", String(preview.totalMembers))}</>}
+          : <>{Locale.label("groups.sendNotificationDialog.eligibleGroup", "{eligible} of {total} members have Flock & Fund app notifications turned on.").replace("{eligible}", String(preview.eligibleCount)).replace("{total}", String(preview.totalMembers))}</>}
         {preview.excludedSenderCount > 0 && <><br />{Locale.label("groups.sendNotificationDialog.senderExcluded", "The sender is excluded.")}</>}
         {!isEveryone && preview.noDeviceCount > 0 && <><br />{Locale.label("groups.sendNotificationDialog.noDevice", "{count} members do not have a registered PWA push device.").replace("{count}", String(preview.noDeviceCount))}</>}
         {preview.pushDisabledCount > 0 && <><br />{(isEveryone ? Locale.label("groups.sendNotificationDialog.pushDisabledPeople", "{count} people have push disabled.") : Locale.label("groups.sendNotificationDialog.pushDisabledMembers", "{count} members have push disabled.")).replace("{count}", String(preview.pushDisabledCount))}</>}

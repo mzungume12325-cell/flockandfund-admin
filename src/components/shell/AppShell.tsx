@@ -15,6 +15,7 @@ import { usePendingApprovalsCount, usePendingJoinRequestsCount } from "../../hoo
 import { acctGet } from "../../accounting/api";
 import { canSeeAccounting } from "../../accounting/access";
 import { PREPARED_CHANGED } from "../../accounting/smart/bookkeeper/keeper";
+import { numberCall } from "../../texting/TextingNumberPage";
 import { buildAreas, findCurrent, GROUP_LABELS, L, type NavArea, type NavLeaf } from "./navAreas";
 import "./shell.css";
 
@@ -24,7 +25,7 @@ import "./shell.css";
 
 const COLLAPSE_KEY = "ff-side-collapsed";
 // Material icon names for the same areas in the Ctrl K menu.
-const GLYPHS: Record<string, string> = { home: "home", people: "person", groups: "groups", giving: "volunteer_activism", accounting: "account_balance", serving: "assignment", calendar: "calendar_month", sermons: "live_tv", website: "language", mobile: "phone_iphone", settings: "settings" };
+const GLYPHS: Record<string, string> = { home: "home", people: "person", groups: "groups", giving: "volunteer_activism", accounting: "account_balance", serving: "assignment", calendar: "calendar_month", sermons: "live_tv", website: "language", mobile: "phone_iphone", texting: "sms", settings: "settings" };
 const WIDE = "(min-width: 1024px)";
 
 const readCollapsed = () => { try { return localStorage.getItem(COLLAPSE_KEY) === "1"; } catch { return false; } };
@@ -59,11 +60,12 @@ const useNav = () => {
   const canImport = canImportMissingGifts(gateways.data);
   const churchId = context?.userChurch?.church?.id;
   const prepared = usePreparedCount(churchId);
+  const texting = useTextingOn(churchId);
   const areas = React.useMemo(
-    () => buildAreas({ formPermission, isFormMember, isMinistryMember, canImport, failedGifts, joinRequests, approvals, prepared }),
+    () => buildAreas({ formPermission, isFormMember, isMinistryMember, canImport, failedGifts, joinRequests, approvals, prepared, texting }),
     // churchId: permissions change with the church.
     [
-      formPermission, isFormMember, isMinistryMember, canImport, failedGifts, joinRequests, approvals, prepared, churchId
+      formPermission, isFormMember, isMinistryMember, canImport, failedGifts, joinRequests, approvals, prepared, texting, churchId
     ]
   );
   const current = findCurrent(areas, location.pathname);
@@ -82,6 +84,18 @@ const usePreparedCount = (churchId?: string) => {
     return () => { live = false; window.removeEventListener(PREPARED_CHANGED, load); };
   }, [churchId]);
   return n;
+};
+
+/** Texting with our own numbers: on when the server offers it to this church or the church already has a number. */
+const useTextingOn = (churchId?: string) => {
+  const [on, setOn] = React.useState(false);
+  React.useEffect(() => {
+    if (!churchId || !UserHelper.checkAccess(Permissions.messagingApi.texting.send)) { setOn(false); return; }
+    let live = true;
+    numberCall("GET").then((s) => { if (live) setOn(s.available || s.status !== "none"); }).catch(() => { if (live) setOn(false); });
+    return () => { live = false; };
+  }, [churchId]);
+  return on;
 };
 
 const Count: React.FC<{ n?: number }> = ({ n }) => (n ? <span className="ff-count" aria-label={L("nav.waiting", "{n} waiting").replace("{n}", String(n))}>{n}</span> : null);

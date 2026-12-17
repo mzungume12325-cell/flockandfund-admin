@@ -2,7 +2,7 @@ import React from "react";
 import { Locale, Permissions, UserHelper } from "@churchapps/apphelper";
 import {
   AccountBalanceOutlined, AssignmentOutlined, CalendarTodayOutlined, FavoriteBorder, HomeOutlined,
-  LanguageOutlined, OndemandVideoOutlined, PeopleOutline, PersonOutline, PhoneIphoneOutlined, TuneOutlined
+  LanguageOutlined, OndemandVideoOutlined, SmsOutlined, PeopleOutline, PersonOutline, PhoneIphoneOutlined, TuneOutlined
 } from "@mui/icons-material";
 import { SecondaryMenuHelper, type SecondaryMenuData } from "../../helpers/SecondaryMenuHelper";
 import { hasAllGroupsAccess, hasPlansEditAccess } from "../../helpers";
@@ -34,6 +34,8 @@ export interface NavFlags extends SecondaryMenuData {
   approvals?: number;
   /** Smart plan: things prepared and waiting for the treasurer. */
   prepared?: number;
+  /** Texting with our own numbers is switched on for this church (the server answers available or has a number). */
+  texting?: boolean;
 }
 
 export const GROUP_LABELS: Record<Exclude<NavGroup, "main" | "bottom">, () => string> = {
@@ -107,6 +109,11 @@ export const buildAreas = (f: NavFlags): NavArea[] => {
   }
   if (contentEdit || can(Permissions.membershipApi.settings.edit)) {
     areas.push({ key: "mobile", label: L("nav.mobile", "Mobile app"), url: "/mobile", icon: <PhoneIphoneOutlined />, group: "online", prefixes: ["/mobile"], children: leaves(SecondaryMenuHelper.getMobileMenu("/mobile").menuItems) });
+  }
+
+  // Texting: only once the server has it switched on for this church, and only for people who may send texts.
+  if (f.texting && can(Permissions.messagingApi.texting.send)) {
+    areas.push({ key: "texting", label: L("nav.texting", "Texting"), url: "/texting-number", icon: <SmsOutlined />, group: "online", prefixes: ["/texting-number", "/texting"], children: [] });
   }
 
   const settingsUrl = can(Permissions.membershipApi.settings.edit) ? "/settings" : can(Permissions.membershipApi.roles.view) ? "/settings/roles" : "";
