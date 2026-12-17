@@ -106,7 +106,7 @@ export const DeviceAuthPage: React.FC = () => {
 
   // If not authenticated, redirect to login with state for return
   if (!ApiHelper.isAuthenticated) {
-    return <Navigate to="/login" state={{ from: location }} replace />;
+    return <Navigate to={location.pathname && location.pathname !== "/" ? "/login?returnUrl=" + encodeURIComponent(location.pathname + location.search) : "/login"} state={{ from: location }} replace />;
   }
 
   const handleCodeSubmit = async (e: React.FormEvent) => {

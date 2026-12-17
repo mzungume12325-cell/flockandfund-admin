@@ -18,3 +18,6 @@ if (fs.existsSync(dir)) {
 
 // Flock & Fund: Connect giving needs the form to name the church's Stripe account.
 require("./connect-giving-form.cjs");
+
+// Flock & Fund: apphelper's website pieces must keep our own server addresses.
+require("./own-servers-apphelper.cjs");
